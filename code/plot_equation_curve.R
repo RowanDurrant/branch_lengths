@@ -1,0 +1,71 @@
+#this script plots mean branch length against proportion of cases sequenced
+
+library(seqinr)
+library(ape)
+set.seed(745)
+
+#how many different proportions of cases to sequence 
+proportions = c(0.01, 0.02, 0.05, 0.07, 0.1,
+                0.15, 0.2, 0.25, 0.3, 0.4, 0.5,
+                0.6, 0.7, 0.8, 0.9)
+
+#which simulated outbreaks to use
+seeds = 1
+branches = 1:273
+
+#variables
+perTimeRates = c(2*10^-3, 2*10^-4, 2*10^-6) #subs/site/year
+R0s = c(1.05)
+
+#set up vectors for df
+mean_branchlength = c()
+proportion_seqd = c()
+outbreak_size = c()
+outbreak_R0 = c()
+outbreak_subrate = c()
+
+for(k in seeds){
+  for(r in R0s){
+    for(g in branches){
+      for(perTimeRate in perTimeRates){
+        if(file.exists(paste0("output/simulation_output/simFullCases_perTime_",r,"_",k,"_",perTimeRate,"_",g,".csv"))){
+          
+          epidata = read.csv(paste0("output/simulation_output/simFullCases_perTime_",r,"_",k,"_",perTimeRate,"_",g,".csv"))
+          
+          for(proportion in proportions){ 
+            if(file.exists(paste0("output/simulation_trees/simSubsampled_",r,"_",k,"_",perTimeRate,"_",g,"_",proportion,".fasta.treefile"))){
+              
+              mytree = read.tree(paste0("output/simulation_trees/simSubsampled_",r,"_",k,"_",perTimeRate,"_",g,"_",proportion,".fasta.treefile"))
+              
+              mean_branchlength = append(mean_branchlength, mean(mytree$edge.length))
+              proportion_seqd = append(proportion_seqd, (length(mytree$tip.label)/nrow(epidata)))
+              outbreak_size = append(outbreak_size, nrow(epidata))
+              outbreak_subrate = append(outbreak_subrate, perTimeRate)
+              outbreak_R0 = append(outbreak_R0, r)
+              
+              }
+            }
+          }
+        }
+      }
+    }
+}
+
+library(dplyr)
+df = data.frame(cbind(proportion_seqd, mean_branchlength, 
+                      outbreak_size, outbreak_subrate, outbreak_R0))
+df = mutate_all(df, function(x) as.numeric(as.character(x)))
+
+library(ggplot2)
+
+ggplot(data = df, aes(x = proportion_seqd, 
+                           y = mean_branchlength,
+                           colour = outbreak_size))+
+  geom_point(alpha = 0.5) + 
+  scale_colour_viridis_c(name = "Outbreak size")+
+  ylab("Mean branch length") + xlab("Proportion of cases sequenced") +
+  theme_bw()+
+  facet_wrap(~outbreak_subrate) +
+  ggtitle(paste(outbreak_subrate,"subs/site/yr, R0 =", outbreak_R0))+
+  stat_function(fun = function(x) (outbreak_subrate*(26.7/365))/(2*sqrt(x)), colour = "black")
+
