@@ -19,6 +19,7 @@ R0s = c(1.05)
 
 #set up vectors for df
 mean_branchlength = c()
+var_branchlength = c()
 proportion_seqd = c()
 outbreak_size = c()
 outbreak_R0 = c()
@@ -38,6 +39,7 @@ for(k in seeds){
               mytree = read.tree(paste0("output/simulation_trees/simSubsampled_",r,"_",k,"_",perTimeRate,"_",g,"_",proportion,".fasta.treefile"))
               
               mean_branchlength = append(mean_branchlength, mean(mytree$edge.length))
+              var_branchlength = append(var_branchlength, var(mytree$edge.length))
               proportion_seqd = append(proportion_seqd, (length(mytree$tip.label)/nrow(epidata)))
               outbreak_size = append(outbreak_size, nrow(epidata))
               outbreak_subrate = append(outbreak_subrate, perTimeRate)
@@ -65,7 +67,8 @@ ggplot(data = df, aes(x = proportion_seqd,
   scale_colour_viridis_c(name = "Outbreak size")+
   ylab("Mean branch length") + xlab("Proportion of cases sequenced") +
   theme_bw()+
-  facet_wrap(~outbreak_subrate) +
+  scale_y_log10()+
+  facet_wrap(~outbreak_subrate, scales = "free") +
   ggtitle(paste(outbreak_subrate,"subs/site/yr, R0 =", outbreak_R0))+
   stat_function(fun = function(x) (outbreak_subrate*(26.7/365))/(2*sqrt(x)), colour = "black")
 
