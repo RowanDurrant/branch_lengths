@@ -1,6 +1,6 @@
 #this script plots mean branch length against proportion of cases sequenced
-
-library(seqinr)
+library(ggplot2)
+library(viridis)
 library(ape)
 set.seed(745)
 
@@ -54,18 +54,19 @@ for(k in seeds){
 }
 
 library(dplyr)
-df = data.frame(cbind(proportion_seqd, mean_branchlength, 
+df_curve = data.frame(cbind(proportion_seqd, mean_branchlength, 
                       outbreak_size, outbreak_subrate, outbreak_R0))
-df = mutate_all(df, function(x) as.numeric(as.character(x)))
+df_curve = mutate_all(df_curve, function(x) as.numeric(as.character(x)))
 
 library(ggplot2)
 
-ggplot(data = df, aes(x = proportion_seqd, 
+ggplot(data = df_curve, aes(x = proportion_seqd, 
                            y = mean_branchlength,
                            colour = outbreak_size))+
-  geom_point(alpha = 0.5) + 
-  scale_colour_viridis_c(name = "Outbreak size")+
+  geom_point() + 
   ylab("Mean branch length") + xlab("Proportion of cases sequenced") +
+  labs(colour = "Outbreak size")+
+  scale_color_viridis_c() +
   theme_bw()+
   scale_y_log10()+
   facet_wrap(~outbreak_subrate, scales = "free") +
