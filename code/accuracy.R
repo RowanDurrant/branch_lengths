@@ -30,10 +30,11 @@ for(k in seeds){
   for(r in R0s){
     for(g in branches){
       for(perTimeRate in perTimeRates){
-        MR = perTimeRate*(26.7/365)
+
         if(file.exists(paste0("output/simulation_output/simFullCases_perTime_",r,"_",k,"_",perTimeRate,"_",g,".csv"))){
           
           epidata = read.csv(paste0("output/simulation_output/simFullCases_perTime_",r,"_",k,"_",perTimeRate,"_",g,".csv"))
+          MR = perTimeRate*(mean(epidata$transD-epidata$infD)/365)
           
           for(proportion in proportions){ 
             if(file.exists(paste0("output/simulation_trees/simSubsampled_",r,"_",k,"_",perTimeRate,"_",g,"_",proportion,".fasta.treefile"))){
