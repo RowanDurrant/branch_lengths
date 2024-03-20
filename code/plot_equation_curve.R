@@ -70,7 +70,7 @@ p1=ggplot(data = df_curve[df_curve$outbreak_subrate == 2e-04,],
   theme_bw()+
   scale_y_log10()+
   ggtitle("2e-04 subs/site/yr, R0 = 1.05")+
-  stat_function(fun = function(x) (2e-04*(28/365))/(2*sqrt(x)), colour = "black")
+  stat_function(fun = function(x) (2e-04*(26.8/365))/(2*sqrt(x)), colour = "black")
 
 p2=ggplot(data = df_curve[df_curve$outbreak_subrate == 0.002,], 
           aes(x = proportion_seqd, y = mean_branchlength, colour = outbreak_size))+
@@ -81,7 +81,7 @@ p2=ggplot(data = df_curve[df_curve$outbreak_subrate == 0.002,],
   theme_bw()+
   scale_y_log10()+
   ggtitle("0.002 subs/site/yr, R0 = 1.05")+
-  stat_function(fun = function(x) (0.002*(28/365))/(2*sqrt(x)), colour = "black")
+  stat_function(fun = function(x) (0.002*(26.8/365))/(2*sqrt(x)), colour = "black")
 
 p3=ggplot(data = df_curve[df_curve$outbreak_subrate == 2e-06,], 
           aes(x = proportion_seqd, y = mean_branchlength, colour = outbreak_size))+
@@ -92,7 +92,8 @@ p3=ggplot(data = df_curve[df_curve$outbreak_subrate == 2e-06,],
   theme_bw()+
   scale_y_log10()+
   ggtitle("2e-06 subs/site/yr, R0 = 1.05")+
-  stat_function(fun = function(x) (2e-06*(28/365))/(2*sqrt(x)), colour = "black")
+  stat_function(fun = function(x) (2e-06*(26.8/365))/(2*sqrt(x)), colour = "black")
 
 
-ggarrange(p2,p1,p3,nrow = 1, common.legend = T)
+ggarrange(p2,p1,p3,nrow = 1, common.legend = T,
+          legend = "bottom")

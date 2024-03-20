@@ -8,18 +8,16 @@ library(ggpubr)
 proportions = c(0.01, 0.02, 0.05, 0.07, 0.1,
                 0.15, 0.2, 0.25, 0.3, 0.4, 0.5,
                 0.6, 0.7, 0.8, 0.9)
-
-epidata1 = read.csv(paste0("output/simulation_output/simFullCases_perTime_1.05_1_0.002_115.csv"))
-mean_GI1 = mean(epidata1$transD-epidata1$infD)
-est_total_diversity1 = nrow(epidata1)*0.002*(mean_GI1/365)
-
 total_branchlength = c()
 proportion_seqd = c()
+epidata1 = read.csv(paste0("output/simulation_output/simFullCases_perTime_1.05_1_2e-04_55.csv"))
+mean_GI1 = mean(epidata1$transD-epidata1$infD)
+est_total_diversity1 = nrow(epidata1)*0.0002*(mean_GI1/365)
 
 for(proportion in proportions){ 
-  if(file.exists(paste0("output/simulation_trees/simSubsampled_1.05_1_0.002_115_",proportion,".fasta.treefile"))){
+  if(file.exists(paste0("output/simulation_trees/simSubsampled_1.05_1_2e-04_55_",proportion,".fasta.treefile"))){
     
-    mytree1 = read.tree(paste0("output/simulation_trees/simSubsampled_1.05_1_0.002_115_",proportion,".fasta.treefile"))
+    mytree1 = read.tree(paste0("output/simulation_trees/simSubsampled_1.05_1_2e-04_55_",proportion,".fasta.treefile"))
     
     total_branchlength = append(total_branchlength, sum(mytree1$edge.length))
     proportion_seqd = append(proportion_seqd, (length(mytree1$tip.label)/nrow(epidata1)))
@@ -35,7 +33,7 @@ p1 = ggplot(data = df_total_diversity1, aes(x = proportion_seqd, y = total_branc
   stat_function(fun = function(x) est_total_diversity1*sqrt(x), colour = "black")+
   theme_bw()+
   ylab("Sum of branch lengths") + xlab("Proportion of cases sequenced")+
-  ggtitle("R=1.05 outbreak")
+  ggtitle("R0=1.05 outbreak")
 
 #star outbreak -------------------------
 epidata2 = read.csv(paste0("output/star_outbreak/star_outbreak.csv"))
@@ -131,7 +129,7 @@ p4 = ggplot(data = df_total_diversity4, aes(x = proportion_seqd, y = total_branc
   stat_function(fun = function(x) est_total_diversity4*sqrt(x), colour = "black")+
   theme_bw()+
   ylab("Sum of branch lengths") + xlab("Proportion of cases sequenced")+
-  ggtitle("R0 = 1.7 outbreak")
+  ggtitle("R0=1.7 outbreak")
 
 
 ggarrange(p1,p4,p2,p3, nrow = 2, ncol = 2)
