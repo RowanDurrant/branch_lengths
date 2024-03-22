@@ -1,4 +1,6 @@
 # branch_lengths
+NOTE: some FASTA and tree files are too big for GitHub!
+
 ## input
 Elaine's simulation output; parameters for site-specific mutation model
 
