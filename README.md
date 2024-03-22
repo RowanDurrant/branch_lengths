@@ -5,7 +5,7 @@ Elaine's simulation output; parameters for site-specific mutation model
 ## code
 Base simulations: either Elaine's output (found in input folder) or an outbreak generated using the weird outbreak generator.R script (this makes the "line" and "star" outbreaks; I will change the name to something sensible at some point) or the deterministic.R script (all cases get the same number of mutations; this script includes the mutation generation step so the next part can be skipped)
 
-Mutation models: either simulate_branches_time_sites.R, which is used for Elaine's simulation output and introduces mutations per unit time with site-specific rates, or simulate_branches_time_weird.R, which does the same thing but for the "star" and "line outbreaks". Both use a function defined in mutation_function_time_sites.R.
+Mutation models: either simulate_branches_time_sites.R, which is used for Elaine's simulation output and introduces mutations per unit time with site-specific rates, or simulate_branches_time_weird.R, which does the same thing but for the "star" and "line outbreaks". Both should use a function defined in mutation_function_time_sites.R; the weird outbreaks script currently used simulate_branches_time.R and needs updating/rerunning.
 
 Subsampling.R takes the output FASTA file and downsamples the sequences.
 
