@@ -45,3 +45,4 @@ for(i in 2:nrow(outbreak)){
 write.fasta(as.list(outbreak$sequence), outbreak$caseID,
             file.out = "output/deterministic/deterministic.fasta",
             open = "w", nbchar = 60, as.string = F)
+write.csv(outbreak, "output/deterministic/deterministic.csv")
