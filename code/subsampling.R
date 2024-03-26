@@ -15,7 +15,7 @@ branches = 1:273
 
 #variables
 perTimeRates = c(2*10^-3, 2*10^-4, 2*10^-6) #subs/site/year
-R0s = c(1.05)
+R0s = c(1.7)
 
 for(k in seeds){
   for(r in R0s){

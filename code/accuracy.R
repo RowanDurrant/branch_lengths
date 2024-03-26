@@ -75,6 +75,7 @@ df_accuracy = data.frame(cbind(estimate_seqd_meanbranch,
 
 p3 = ggplot(df_accuracy, aes(x = proportion_seqd_all,
                y = estimate_seqd_meanbranch,
+               shape = as.factor(outbreak_R0),
                colour = as.factor(outbreak_subrate)))+
   scale_color_manual(values = c("grey75", "black"),
                      labels = c(2e-04, 0.002))  +
@@ -87,6 +88,7 @@ p3 = ggplot(df_accuracy, aes(x = proportion_seqd_all,
 library(scales)
 p4 = ggplot(df_accuracy, aes(x = proportion_seqd_all,
                              y = accuracy_ratio,
+                             shape = as.factor(outbreak_R0),
                              colour = as.factor(outbreak_subrate)))+
   scale_color_manual(values = c("grey75", "black"),
                      labels = c(2e-04, 0.002)) +

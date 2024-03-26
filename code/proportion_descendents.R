@@ -28,7 +28,7 @@ branches = 1:273
 
 #variables
 perTimeRates = c(2 * 10 ^ -4) #subs/site/year
-R0s = c(1.05)
+R0s = c(1.05, 1.7)
 
 #set up vectors for df
 mean_branchlength = c()
@@ -40,6 +40,7 @@ outbreak_subrate = c()
 prop_seq_child = c()
 prop_seq_parent = c()
 prop_seq_descendent = c()
+prop_int_ext = c()
 
 for (k in seeds) {
   for (r in R0s) {
@@ -128,13 +129,18 @@ for (k in seeds) {
                       any_descendent = append(any_descendent, 0)
                     }
                   }
-                  
+
                 }
                 else{
                   any_descendent = append(any_descendent, 0)
                 }
-                
+
               }
+              
+              prop_int_ext = append(prop_int_ext, 
+                                    mean(mytree$edge.length[mytree$edge[,2] > Ntip(mytree)])/
+                                      mean(mytree$edge.length[mytree$edge[,2] <= Ntip(mytree)]))
+              
               prop_seq_descendent = append(prop_seq_descendent, mean(any_descendent))
               mean_branchlength = append(mean_branchlength, mean(mytree$edge.length))
               proportion_seqd = append(proportion_seqd, (length(mytree$tip.label) /
@@ -158,16 +164,26 @@ df_curve = data.frame(
     outbreak_size,
     outbreak_subrate,
     outbreak_R0,
-    prop_seq_descendent
+    prop_seq_descendent,
+    prop_int_ext
   )
 )
 df_curve = mutate_all(df_curve, function(x)
   as.numeric(as.character(x)))
 
 ggplot(data = df_curve,
-       aes(x = proportion_seqd, y = prop_seq_descendent, colour = outbreak_size)) +
+       aes(x = proportion_seqd, y = prop_seq_descendent, colour =outbreak_R0)) +
   geom_point() +
   ylab("Proportion of sequenced cases with a sequenced descendent") +
+  xlab("Proportion of cases sequenced") +
+  labs(colour = "Outbreak size") +
+  scale_color_viridis_c() +
+  theme_bw() 
+
+ggplot(data = df_curve,
+       aes(x = proportion_seqd, y = prop_int_ext, colour = outbreak_R0)) +
+  geom_point() +
+  ylab("Ratio internal:external branch lengths") +
   xlab("Proportion of cases sequenced") +
   labs(colour = "Outbreak size") +
   scale_color_viridis_c() +
