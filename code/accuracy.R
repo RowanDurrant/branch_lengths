@@ -16,7 +16,7 @@ branches = 1:273
 
 #variables
 perTimeRates = c(2*10^-4, 2*10^-3) #subs/site/year
-R0s = c(1.05)
+R0s = c(1.05, 1.7)
 
 #set up vectors for df
 trueSize_all = c()

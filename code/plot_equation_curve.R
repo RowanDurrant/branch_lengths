@@ -15,7 +15,7 @@ branches = 1:273
 
 #variables
 perTimeRates = c(2*10^-3, 2*10^-4, 2*10^-6) #subs/site/year
-R0s = c(1.05)
+R0s = c(1.05, 1.7)
 
 #set up vectors for df
 mean_branchlength = c()
@@ -61,7 +61,7 @@ df_curve = mutate_all(df_curve, function(x) as.numeric(as.character(x)))
 library(ggplot2)
 library(ggpubr)
 
-p1=ggplot(data = df_curve[df_curve$outbreak_subrate == 2e-04,], 
+p1=ggplot(data = df_curve[df_curve$outbreak_subrate == 2e-04 & df_curve$outbreak_R0 == 1.05,], 
           aes(x = proportion_seqd, y = mean_branchlength, colour = outbreak_size))+
   geom_point() + 
   ylab("Mean branch length") + xlab("Proportion of cases sequenced") +
@@ -72,7 +72,7 @@ p1=ggplot(data = df_curve[df_curve$outbreak_subrate == 2e-04,],
   ggtitle("2e-04 subs/site/yr, R0 = 1.05")+
   stat_function(fun = function(x) (2e-04*(26.8/365))/(2*sqrt(x)), colour = "black")
 
-p2=ggplot(data = df_curve[df_curve$outbreak_subrate == 0.002,], 
+p2=ggplot(data = df_curve[df_curve$outbreak_subrate == 0.002 & df_curve$outbreak_R0 == 1.05,], 
           aes(x = proportion_seqd, y = mean_branchlength, colour = outbreak_size))+
   geom_point() + 
   ylab("Mean branch length") + xlab("Proportion of cases sequenced") +
@@ -83,7 +83,7 @@ p2=ggplot(data = df_curve[df_curve$outbreak_subrate == 0.002,],
   ggtitle("0.002 subs/site/yr, R0 = 1.05")+
   stat_function(fun = function(x) (0.002*(26.8/365))/(2*sqrt(x)), colour = "black")
 
-p3=ggplot(data = df_curve[df_curve$outbreak_subrate == 2e-06,], 
+p3=ggplot(data = df_curve[df_curve$outbreak_subrate == 2e-06 & df_curve$outbreak_R0 == 1.05,], 
           aes(x = proportion_seqd, y = mean_branchlength, colour = outbreak_size))+
   geom_point() + 
   ylab("Mean branch length") + xlab("Proportion of cases sequenced") +
@@ -94,6 +94,38 @@ p3=ggplot(data = df_curve[df_curve$outbreak_subrate == 2e-06,],
   ggtitle("2e-06 subs/site/yr, R0 = 1.05")+
   stat_function(fun = function(x) (2e-06*(26.8/365))/(2*sqrt(x)), colour = "black")
 
+p4=ggplot(data = df_curve[df_curve$outbreak_subrate == 2e-04 & df_curve$outbreak_R0 == 1.7,], 
+          aes(x = proportion_seqd, y = mean_branchlength, colour = outbreak_size))+
+  geom_point() + 
+  ylab("Mean branch length") + xlab("Proportion of cases sequenced") +
+  labs(colour = "Outbreak size")+
+  scale_color_viridis_c() +
+  theme_bw()+
+  scale_y_log10()+
+  ggtitle("2e-04 subs/site/yr, R0 = 1.7")+
+  stat_function(fun = function(x) (2e-04*(26.8/365))/(2*sqrt(x)), colour = "black")
 
-ggarrange(p2,p1,p3,nrow = 1, common.legend = T,
+p5=ggplot(data = df_curve[df_curve$outbreak_subrate == 0.002 & df_curve$outbreak_R0 == 1.7,], 
+          aes(x = proportion_seqd, y = mean_branchlength, colour = outbreak_size))+
+  geom_point() + 
+  ylab("Mean branch length") + xlab("Proportion of cases sequenced") +
+  labs(colour = "Outbreak size")+
+  scale_color_viridis_c() +
+  theme_bw()+
+  scale_y_log10()+
+  ggtitle("0.002 subs/site/yr, R0 = 1.7")+
+  stat_function(fun = function(x) (0.002*(26.8/365))/(2*sqrt(x)), colour = "black")
+
+p6=ggplot(data = df_curve[df_curve$outbreak_subrate == 2e-06 & df_curve$outbreak_R0 == 1.7,], 
+          aes(x = proportion_seqd, y = mean_branchlength, colour = outbreak_size))+
+  geom_point() + 
+  ylab("Mean branch length") + xlab("Proportion of cases sequenced") +
+  labs(colour = "Outbreak size")+
+  scale_color_viridis_c() +
+  theme_bw()+
+  scale_y_log10()+
+  ggtitle("2e-06 subs/site/yr, R0 = 1.7")+
+  stat_function(fun = function(x) (2e-06*(26.8/365))/(2*sqrt(x)), colour = "black")
+
+ggarrange(p2,p1,p3,p5,p4,p6,nrow = 2, ncol = 3, common.legend = T,
           legend = "bottom")
