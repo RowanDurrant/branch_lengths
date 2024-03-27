@@ -2,7 +2,7 @@
 library(ggplot2)
 library(ggpubr)
 library(ape)
-
+library(scales)
 set.seed(745)
 
 #how many different proportions of cases to sequence 
@@ -77,27 +77,30 @@ p3 = ggplot(df_accuracy, aes(x = proportion_seqd_all,
                y = estimate_seqd_meanbranch,
                shape = as.factor(outbreak_R0),
                colour = as.factor(outbreak_subrate)))+
-  scale_color_manual(values = c("grey75", "black"),
+  scale_color_manual(values = c("red", "blue"),
                      labels = c(2e-04, 0.002))  +
+  scale_shape_manual(values = c(17, 16),
+                     labels = c("1.05", "1.7"))+
   geom_abline(a=0, b = 1) + 
-  geom_point(alpha = 0.8) + theme_bw() +
+  geom_point(alpha = 0.5, size = 2) + theme_bw() +
   xlim(0,1)+ ylim(0,1)+
   xlab("True proportion sequenced") + ylab("Estimated proportion sequenced")+ 
-  labs(colour = "Substitution rate")
+  labs(colour = "Substitution rate", shape = "R0")
 
-library(scales)
 p4 = ggplot(df_accuracy, aes(x = proportion_seqd_all,
                              y = accuracy_ratio,
                              shape = as.factor(outbreak_R0),
                              colour = as.factor(outbreak_subrate)))+
-  scale_color_manual(values = c("grey75", "black"),
+  scale_color_manual(values = c("red", "blue"),
                      labels = c(2e-04, 0.002)) +
+  scale_shape_manual(values = c(17, 16),
+                     labels = c("1.05", "1.7"))+
   geom_hline(yintercept = 1) + 
-  geom_point(alpha = 0.8) + theme_bw() +
+  geom_point(alpha = 0.5, size = 2) + theme_bw() +
   scale_y_continuous(trans = log_trans(), 
                      breaks = c(0,0.125,0.25,0.5,1,2,4),
                      limits = c(0.25,4))+
   xlab("True proportion sequenced") + ylab("Accuracy (ratio, log scaled)")+ 
-  labs(colour = "Substitution rate")
+  labs(colour = "Substitution rate", shape = "R0")
 
 ggarrange(p3,p4, common.legend = T, legend = "bottom")

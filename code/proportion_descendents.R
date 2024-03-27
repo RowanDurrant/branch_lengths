@@ -172,19 +172,19 @@ df_curve = mutate_all(df_curve, function(x)
   as.numeric(as.character(x)))
 
 ggplot(data = df_curve,
-       aes(x = proportion_seqd, y = prop_seq_descendent, colour =outbreak_R0)) +
+       aes(x = proportion_seqd, y = prop_seq_descendent, colour = as.factor(outbreak_R0))) +
   geom_point() +
   ylab("Proportion of sequenced cases with a sequenced descendent") +
   xlab("Proportion of cases sequenced") +
-  labs(colour = "Outbreak size") +
-  scale_color_viridis_c() +
+  labs(colour = "Outbreak R0") +
+  scale_color_viridis_d() +
   theme_bw() 
 
-ggplot(data = df_curve,
-       aes(x = proportion_seqd, y = prop_int_ext, colour = outbreak_R0)) +
-  geom_point() +
-  ylab("Ratio internal:external branch lengths") +
-  xlab("Proportion of cases sequenced") +
-  labs(colour = "Outbreak size") +
-  scale_color_viridis_c() +
-  theme_bw()
+# ggplot(data = df_curve,
+#        aes(x = proportion_seqd, y = prop_int_ext, colour = outbreak_R0)) +
+#   geom_point() +
+#   ylab("Ratio internal:external branch lengths") +
+#   xlab("Proportion of cases sequenced") +
+#   labs(colour = "Outbreak size") +
+#   scale_color_viridis_c() +
+#   theme_bw()
