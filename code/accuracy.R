@@ -104,3 +104,6 @@ p4 = ggplot(df_accuracy, aes(x = proportion_seqd_all,
   labs(colour = "Substitution rate", shape = "R0")
 
 ggarrange(p3,p4, common.legend = T, legend = "bottom")
+
+length(rootsquare[rootsquare < 10])/length(rootsquare)
+sqrt(mean(percent_seqd_meanbranch^2))
