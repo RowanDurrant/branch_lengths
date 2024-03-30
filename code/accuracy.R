@@ -83,7 +83,7 @@ p3 = ggplot(df_accuracy, aes(x = proportion_seqd_all,
                      labels = c("1.05", "1.7"))+
   geom_abline(a=0, b = 1) + 
   geom_point(alpha = 0.5, size = 2) + theme_bw() +
-  xlim(0,1)+ ylim(0,1)+
+  xlim(0,1.05)+ ylim(0,1.05)+
   xlab("True proportion sequenced") + ylab("Estimated proportion sequenced")+ 
   labs(colour = "Substitution rate", shape = "R0")
 
@@ -105,5 +105,6 @@ p4 = ggplot(df_accuracy, aes(x = proportion_seqd_all,
 
 ggarrange(p3,p4, common.legend = T, legend = "bottom")
 
+rootsquare = sqrt(percent_seqd_meanbranch^2)
 length(rootsquare[rootsquare < 10])/length(rootsquare)
 sqrt(mean(percent_seqd_meanbranch^2))
