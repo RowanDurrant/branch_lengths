@@ -54,6 +54,7 @@ p9 = ggplot(data = df8, aes(x = proportion,
                             colour = outbreak_size))+
   geom_point(alpha = 0.8) + 
   scale_colour_viridis_c()+
+  ggtitle("Line outbreak")+
   ylab("Mean branch length") + xlab("proportion cases sequenced") +
   theme_bw()+
   stat_function(fun = function(x) (subrate)/(2*sqrt(x)), colour = "black")+
@@ -62,6 +63,7 @@ p9 = ggplot(data = df8, aes(x = proportion,
 
 mytree = read.tree("output/line_outbreak/line_outbreak_1_10.fasta.treefile")
 p10 = ggtree(mytree) +
+  ggtitle("")+
   theme_tree2() + xlab(" ")+
   geom_tippoint(color = "black", size = 1)
 

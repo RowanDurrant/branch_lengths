@@ -37,23 +37,28 @@ for(k in reps){
   
 }
 
-df8 = data.frame(cbind(proportion, mean_branchlength, sd_branchlength, outbreak_size, outbreak_length))
-df8 = mutate_all(df8, function(x) as.numeric(as.character(x)))
+df9 = data.frame(cbind(proportion, mean_branchlength, sd_branchlength, outbreak_size, outbreak_length))
+df9 = mutate_all(df9, function(x) as.numeric(as.character(x)))
 
-p9 = ggplot(data = df8, aes(x = proportion, 
+p11 = ggplot(data = df9, aes(x = proportion, 
                             y = mean_branchlength,
                             colour = outbreak_size))+
   geom_point(alpha = 0.8) + 
   scale_colour_viridis_c()+
   ylab("Mean branch length") + xlab("proportion cases sequenced") +
+  ggtitle("Rabies outbreak (R0 = 1.05)")+
   theme_bw()+
   stat_function(fun = function(x) (subrate)/(2*sqrt(x)), colour = "black")+
   theme(legend.position = "none")+
   scale_y_log10()
 
 mytree = read.tree("output/simulation_trees/simSubsampled_1.05_1_2e-04_43_0.1.fasta.treefile")
-p10 = ggtree(mytree) +
+p12 = ggtree(mytree) +
   theme_tree2() + xlab(" ")+
+  ggtitle("")+
   geom_tippoint(color = "black", size = 1)
 
-ggarrange(p9,p10)
+ggarrange(p11,p12)
+
+ggarrange(p7,p8,p9,p10,p11,p12,
+          ncol = 2, nrow = 3)
