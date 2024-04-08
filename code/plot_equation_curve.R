@@ -127,5 +127,5 @@ p6=ggplot(data = df_curve[df_curve$outbreak_subrate == 2e-06 & df_curve$outbreak
   ggtitle("2e-06 subs/site/yr, R0 = 1.7")+
   stat_function(fun = function(x) (2e-06*(26.8/365))/(2*sqrt(x)), colour = "black")
 
-ggarrange(p2,p1,p3,p4,p6,nrow = 2, ncol = 3, common.legend = T,
+ggarrange(p2,p1,p3,p5,p4,p6,nrow = 2, ncol = 3, common.legend = T,
           legend = "bottom")
