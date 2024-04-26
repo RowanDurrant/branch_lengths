@@ -261,3 +261,27 @@ output/simulation_subsampled/simSubsampled_1.7_1_2e-06_91_0.7.fasta
 output/simulation_subsampled/simSubsampled_1.7_1_2e-06_97_0.9.fasta
 output/simulation_subsampled/simSubsampled_1.7_1_2e-06_9_0.9.fasta
 output/simulation_subsampled/simSubsampled_1.7_1_2e-06_9_0.8.fasta
+output/star_outbreak/._.DS_Store
+plots/._.DS_Store
+code/._.DS_Store
+._.DS_Store
+code/._make_trees.sh
+code/._mutations_function_time_sites.R
+code/._subsampling.R
+input/af1b_trees/._AL_Cosmopolitan_AF1b_whole_genome_nucleotide_alignment.fasta
+input/af1b_trees/._AL_Cosmopolitan_AF1b_whole_genome_nucleotide_alignment.fasta.log
+input/._KR906741_init.txt
+input/R01.7/._seed1.rds
+input/R01.7/._seed2.rds
+input/R01.7/._seed4.rds
+input/R01.7/._seed3.rds
+output/deterministic/._19_cases.fasta.treefile
+output/deterministic/._24_cases.fasta.treefile
+output/deterministic/._5_cases.fasta.treefile
+output/simulation_output/._simFullCases_perTime_1.05_1_0.002_43.csv
+plots/extras/._proportion_descendants_r0.png
+plots/extras/._proportion_descendants_deterministic.png
+plots/extras/._proportion descendents.png
+plots/extras/._prob_case_has_N_descendants.png
+plots/extras/._prop_with_N_descendents.png
+plots/extras/._ratio internal external branch lengths.png
