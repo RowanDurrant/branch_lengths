@@ -6,7 +6,7 @@ while(saved == 0){
   library(seqinr)
   max = 1000
   
-  R0 = 2
+  R0 = 1.05
   
   outbreak = data.frame(caseID = 1,
                         parentID = 0)
@@ -29,15 +29,15 @@ while(saved == 0){
     
   if(nrow(outbreak) > 1000){
     Z = 1
-    initialSeq = paste0(rep("A", 999), collapse = "")
+    initialSeq = paste0(rep("A", 10000), collapse = "")
     outbreak$sequence = NA
     outbreak$sequence[outbreak$caseID == 1] = initialSeq
   
     for(i in 2:nrow(outbreak)){
       oldSeq = outbreak$sequence[outbreak$caseID == outbreak$parentID[outbreak$caseID == i]]
       splitSeq = strsplit(oldSeq, split = "")[[1]]
-      replaceBases = sample(1:length(splitSeq), 1, replace = F)
-      splitSeq[replaceBases] = sample(c("A", "T", "C", "G"), 1)
+      replaceBases = sample(which(splitSeq == "A"), 1, replace = F)
+      splitSeq[replaceBases] = sample(c("T", "C", "G"), 1)
       newSeq = paste(splitSeq, collapse = "")
       outbreak$sequence[outbreak$caseID == i] = newSeq
     }
