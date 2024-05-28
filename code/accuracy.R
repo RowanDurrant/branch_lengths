@@ -27,13 +27,13 @@ estSize_sumsnps = c()
 estimate_seqd_sumsnps = c()
 outbreak_R0 = c()
 outbreak_subrate = c()
+outbreak_id = c()
 
 for(k in seeds){
   for(r in R0s){
     for(g in branches){
       for(perTimeRate in perTimeRates){
         if(file.exists(paste0("output/simulation_output/simFullCases_perTime_",r,"_",k,"_",perTimeRate,"_",g,".csv"))){
-          
           epidata = read.csv(paste0("output/simulation_output/simFullCases_perTime_",r,"_",k,"_",perTimeRate,"_",g,".csv"))
           MR = perTimeRate*(mean(epidata$transD - epidata$infD)/365)
           
@@ -42,6 +42,7 @@ for(k in seeds){
               
               mytree = read.tree(paste0("output/simulation_trees/simSubsampled_",r,"_",k,"_",perTimeRate,"_",g,"_",proportion,".fasta.treefile"))
               
+              outbreak_id = append(outbreak_id, paste0(r,"_",g))
               trueSize_all = append(trueSize_all, nrow(epidata))
               proportion_seqd_all = append(proportion_seqd_all, length(mytree$tip.label)/nrow(epidata))
               mean_branchlength = mean(mytree$edge.length)
@@ -64,7 +65,8 @@ accuracy_seqd_meanbranch = log(estimate_seqd_meanbranch/proportion_seqd_all)
 accuracy_ratio = estimate_seqd_meanbranch/proportion_seqd_all
 percent_seqd_meanbranch = ((estimate_seqd_meanbranch-proportion_seqd_all)/proportion_seqd_all)*100
 
-df_accuracy = data.frame(cbind(estimate_seqd_meanbranch,
+df_accuracy = data.frame(cbind(outbreak_id,
+                      estimate_seqd_meanbranch,
                       proportion_seqd_all,
                       accuracy_seqd_meanbranch,
                       percent_seqd_meanbranch,
@@ -73,8 +75,17 @@ df_accuracy = data.frame(cbind(estimate_seqd_meanbranch,
                       outbreak_subrate,
                       outbreak_R0))
 
-p1 = ggplot(df_accuracy[df_accuracy$outbreak_R0 == 1.05,], aes(x = proportion_seqd_all,
-                             y = estimate_seqd_meanbranch,
+`%!in%` = Negate(`%in%`)
+
+for(i in df_accuracy$outbreak_id[df_accuracy$outbreak_subrate == 0.0002]){
+  if(i %!in% df_accuracy$outbreak_id[df_accuracy$outbreak_subrate == 0.002]){
+    to_remove = append(to_remove, i)
+  }
+}
+df_accuracy = df_accuracy[df_accuracy$outbreak_id %!in% to_remove,]
+
+p1 = ggplot(df_accuracy[df_accuracy$outbreak_R0 == 1.05,], aes(x = as.numeric(proportion_seqd_all),
+                             y = as.numeric(estimate_seqd_meanbranch),
                              colour = as.factor(outbreak_subrate)))+
   scale_color_manual(values = c("red", "blue"),
                      labels = c(2e-04, 0.002))  +
@@ -85,8 +96,8 @@ p1 = ggplot(df_accuracy[df_accuracy$outbreak_R0 == 1.05,], aes(x = proportion_se
   xlab("True proportion sequenced") + ylab("Estimated proportion sequenced")+ 
   labs(colour = "Substitution rate", shape = "R0")
 
-p2 = ggplot(df_accuracy[df_accuracy$outbreak_R0 == 1.05,], aes(x = proportion_seqd_all,
-                             y = accuracy_ratio,
+p2 = ggplot(df_accuracy[df_accuracy$outbreak_R0 == 1.05,], aes(x = as.numeric(proportion_seqd_all),
+                             y = as.numeric(accuracy_ratio),
                              colour = as.factor(outbreak_subrate)))+
   scale_color_manual(values = c("red", "blue"),
                      labels = c(2e-04, 0.002)) +
@@ -99,8 +110,8 @@ p2 = ggplot(df_accuracy[df_accuracy$outbreak_R0 == 1.05,], aes(x = proportion_se
   xlab("True proportion sequenced") + ylab("Accuracy (ratio, log scaled)")+ 
   labs(colour = "Substitution rate", shape = "R0")
 
-p3 = ggplot(df_accuracy[df_accuracy$outbreak_R0 == 1.7,], aes(x = proportion_seqd_all,
-                                                              y = estimate_seqd_meanbranch,
+p3 = ggplot(df_accuracy[df_accuracy$outbreak_R0 == 1.7,], aes(x = as.numeric(proportion_seqd_all),
+                                                              y = as.numeric(estimate_seqd_meanbranch),
                                                               colour = as.factor(outbreak_subrate)))+
   scale_color_manual(values = c("red", "blue"),
                      labels = c(2e-04, 0.002))  +
@@ -111,8 +122,8 @@ p3 = ggplot(df_accuracy[df_accuracy$outbreak_R0 == 1.7,], aes(x = proportion_seq
   xlab("True proportion sequenced") + ylab("Estimated proportion sequenced")+ 
   labs(colour = "Substitution rate", shape = "R0")
 
-p4 = ggplot(df_accuracy[df_accuracy$outbreak_R0 == 1.7,], aes(x = proportion_seqd_all,
-                                                              y = accuracy_ratio,
+p4 = ggplot(df_accuracy[df_accuracy$outbreak_R0 == 1.7,], aes(x = as.numeric(proportion_seqd_all),
+                                                              y = as.numeric(accuracy_ratio),
                                                               colour = as.factor(outbreak_subrate)))+
   scale_color_manual(values = c("red", "blue"),
                      labels = c(2e-04, 0.002)) +
@@ -128,6 +139,6 @@ p4 = ggplot(df_accuracy[df_accuracy$outbreak_R0 == 1.7,], aes(x = proportion_seq
 ggarrange(p1,p2,p3,p4, 
           nrow = 2, ncol = 2, common.legend = T, legend = "bottom")
 
-rootsquare = sqrt(percent_seqd_meanbranch^2)
+rootsquare = sqrt(as.numeric(df_accuracy$percent_seqd_meanbranch)^2)
 length(rootsquare[rootsquare < 10])/length(rootsquare)
-sqrt(mean(percent_seqd_meanbranch^2))
+sqrt(mean(as.numeric(df_accuracy$percent_seqd_meanbranch)^2))

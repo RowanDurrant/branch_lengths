@@ -30,9 +30,15 @@ df_total_diversity1 = mutate_all(df_total_diversity1, function(x) as.numeric(as.
 
 p1 = ggplot(data = df_total_diversity1, aes(x = proportion_seqd, y = total_branchlength))+
   geom_point()+
-  stat_function(fun = function(x) est_total_diversity1*sqrt(x), colour = "black")+
+  stat_function(fun = function(x) est_total_diversity1*sqrt(x), 
+                aes(colour = "T*sqrt(p)"))+
   stat_function(fun = function(x) est_total_diversity1*((1.05*x)/(1.05+x-1)), 
-                colour = "blue")+
+                aes(colour = "T*((R*p)/(R+p-1))"))+
+  stat_function(fun = function(x) est_total_diversity1*(x^(1-(1/1.05))), 
+                aes(colour = "T*(p^(1-1/R))"))+
+  theme_bw()+ ylim(0.05,0.4)+
+  scale_colour_manual(values = c("red", "blue", "black"),
+                      name = "line")+
   theme_bw()+ ylim(0.04,0.15)+
   ylab("Sum of branch lengths") + xlab("Proportion of cases sequenced")+
   ggtitle("R0=1.05 outbreak")
@@ -62,8 +68,15 @@ df_total_diversity2 = mutate_all(df_total_diversity2, function(x) as.numeric(as.
 
 p2 = ggplot(data = df_total_diversity2, aes(x = proportion_seqd, y = total_branchlength))+
   geom_point()+
-  stat_function(fun = function(x) est_total_diversity2*sqrt(x), colour = "black")+
-  stat_function(fun = function(x) est_total_diversity2*((1.5*x)/(1.5+x-1)), colour = "blue")+
+  stat_function(fun = function(x) est_total_diversity2*sqrt(x), 
+                aes(colour = "T*sqrt(p)"))+
+  stat_function(fun = function(x) est_total_diversity2*((1.5*x)/(1.5+x-1)), 
+                aes(colour = "T*((R*p)/(R+p-1))"))+
+  stat_function(fun = function(x) est_total_diversity2*(x^(1-(1/1.5))), 
+                aes(colour = "T*(p^(1-1/R))"))+
+  theme_bw()+ ylim(0.05,0.4)+
+  scale_colour_manual(values = c("red", "blue", "black"),
+                      name = "line")+
   theme_bw()+ ylim(0.04,0.16)+
   ylab("Sum of branch lengths") + xlab("Proportion of cases sequenced")+
   ggtitle("R0=1.5 outbreak")
@@ -97,14 +110,53 @@ p3 = ggplot(data = df_total_diversity3, aes(x = proportion_seqd, y = total_branc
   stat_function(fun = function(x) est_total_diversity3*sqrt(x), 
                 aes(colour = "T*sqrt(p)"))+
   stat_function(fun = function(x) est_total_diversity3*((2*x)/(2+x-1)), 
-                aes(colour = "T*((R*p)/(2+p-1))"))+
-  theme_bw()+ ylim(0.04,0.255)+
-  scale_colour_manual(values = c("blue", "black"),
+                aes(colour = "T*((R*p)/(R+p-1))"))+
+  stat_function(fun = function(x) est_total_diversity3*(x^(1-(1/2))), 
+                aes(colour = "T*(p^(1-1/R))"))+
+  theme_bw()+ ylim(0.05,0.4)+
+  scale_colour_manual(values = c("red", "blue", "black"),
                       name = "line")+
   ylab("Sum of branch lengths") + xlab("Proportion of cases sequenced")+
   ggtitle("R0=2 outbreak")
 
+#R0 = 3
+
+total_branchlength = c()
+proportion_seqd = c()
+epidata4 = read.csv(paste0("output/deterministic/deterministic_3.csv"))
+mytree4 = read.tree("output/deterministic/deterministic_3.fasta.treefile")
+est_total_diversity4 = sum(mytree4$edge.length)
+
+for(proportion in proportions){ 
+  if(file.exists(paste0("output/deterministic/",proportion,"_3.fasta.treefile"))){
+    
+    mytree4 = read.tree(paste0("output/deterministic/",proportion,"_3.fasta.treefile"))
+    
+    total_branchlength = append(total_branchlength, sum(mytree4$edge.length))
+    proportion_seqd = append(proportion_seqd, 
+                             (length(mytree4$tip.label)/nrow(epidata4)))
+    
+  }
+}
+
+df_total_diversity4 = data.frame(cbind(proportion_seqd, total_branchlength))
+df_total_diversity4 = mutate_all(df_total_diversity4, function(x) as.numeric(as.character(x)))
+
+p4 = ggplot(data = df_total_diversity4, aes(x = proportion_seqd, y = total_branchlength))+
+  geom_point()+
+  stat_function(fun = function(x) est_total_diversity4*sqrt(x), 
+                aes(colour = "T*sqrt(p)"))+
+  stat_function(fun = function(x) est_total_diversity4*((3*x)/(3+x-1)), 
+                aes(colour = "T*((R*p)/(R+p-1))"))+
+  stat_function(fun = function(x) est_total_diversity4*(x^(1-(1/3))), 
+                aes(colour = "T*(p^(1-1/R))"))+
+  theme_bw()+ ylim(0.05,0.4)+
+  scale_colour_manual(values = c("red", "blue", "black"),
+                      name = "line")+
+  ylab("Sum of branch lengths") + xlab("Proportion of cases sequenced")+
+  ggtitle("R0=3 outbreak")
+
 
 library(ggpubr)
-ggarrange(p1,p2,p3, nrow = 1,
+ggarrange(p1,p2,p3,p4, nrow = 2, ncol = 2,
           common.legend = T, legend = "bottom")
