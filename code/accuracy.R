@@ -77,6 +77,7 @@ df_accuracy = data.frame(cbind(outbreak_id,
 
 `%!in%` = Negate(`%in%`)
 
+to_remove = c()
 for(i in df_accuracy$outbreak_id[df_accuracy$outbreak_subrate == 0.0002]){
   if(i %!in% df_accuracy$outbreak_id[df_accuracy$outbreak_subrate == 0.002]){
     to_remove = append(to_remove, i)
