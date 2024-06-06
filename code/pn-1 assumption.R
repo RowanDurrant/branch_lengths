@@ -25,14 +25,14 @@ ggplot(data = df, aes(x = N, y = p,
                       z = z))+
   geom_contour_filled(binwidth  = 0.05)+
   theme_minimal() +
-  xlab("outbreak size (N)") + ylab("proportion sequenced (p)")+
-  scale_fill_viridis_d(name = "ratio (1/p):(N-1)/(pN-1)")+
+  xlab("outbreak size (N)") + ylab("proportion sequenced (\u03C1)")+
+  scale_fill_viridis_d(name = "ratio (1/\u03C1):(N-1)/(\u03C1N-1)")+
   stat_function(fun = function(x) (20/x), colour = "black",
                 lty = "dotted")+
   stat_function(fun = function(x) (10/x), colour = "black",
                 lty = "dashed")+
-  annotate("text", x = 900, y = 0.03, label = "pN=20")+
-  annotate("text", x = 500, y = 0.03, label = "pN=10")+
+  annotate("text", x = 900, y = 0.03, label = "\u03C1N=20")+
+  annotate("text", x = 500, y = 0.03, label = "\u03C1N=10")+
   scale_x_continuous(breaks = round(seq(min(df$N), max(df$N), by = 50),1),
                      limits = c(50,1000)) +
   scale_y_continuous(breaks = seq(min(df$p), max(df$p), by = 0.01),
