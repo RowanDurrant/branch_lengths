@@ -63,69 +63,81 @@ library(ggpubr)
 
 p1=ggplot(data = df_curve[df_curve$outbreak_subrate == 2e-04 & df_curve$outbreak_R0 == 1.05,], 
           aes(x = proportion_seqd, y = mean_branchlength, colour = outbreak_size))+
-  geom_point(alpha = 0.75) + 
+  geom_point(alpha = 0.9) + 
   ylab("Mean branch length") + xlab("Proportion of cases sequenced") +
   labs(colour = "Outbreak size")+
-  scale_color_viridis_c(trans = "log", breaks = c(2500, 5000, 10000)) +
+  scale_color_viridis_c(trans = "log10", breaks = c(1500, 3000, 6000, 12000)) +
   theme_bw()+
   scale_y_log10()+
   ggtitle("2e-04 subs/site/yr, R0 = 1.05")+
-  stat_function(fun = function(x) (2e-04*(26.8/365))/(2*sqrt(x)), colour = "black")
+  stat_function(fun = function(x) (2e-04*(26.8/365))/(2*sqrt(x)), 
+                colour = "black", linetype = "dashed")+ 
+  theme(legend.key.width=unit(2,"cm"))
 
 p2=ggplot(data = df_curve[df_curve$outbreak_subrate == 0.002 & df_curve$outbreak_R0 == 1.05,], 
           aes(x = proportion_seqd, y = mean_branchlength, colour = outbreak_size))+
-  geom_point(alpha = 0.75) + 
+  geom_point(alpha = 0.9) + 
   ylab("Mean branch length") + xlab("Proportion of cases sequenced") +
   labs(colour = "Outbreak size")+
-  scale_color_viridis_c(trans = "log", breaks = c(2500, 5000, 10000)) +
+  scale_color_viridis_c(trans = "log10", breaks = c(1500, 3000, 6000, 12000)) +
   theme_bw()+
   scale_y_log10()+
   ggtitle("0.002 subs/site/yr, R0 = 1.05")+
-  stat_function(fun = function(x) (0.002*(26.8/365))/(2*sqrt(x)), colour = "black")
+  stat_function(fun = function(x) (0.002*(26.8/365))/(2*sqrt(x)), 
+                colour = "black", linetype = "dashed")+ 
+  theme(legend.key.width=unit(2,"cm"))
 
 p3=ggplot(data = df_curve[df_curve$outbreak_subrate == 2e-06 & df_curve$outbreak_R0 == 1.05,], 
           aes(x = proportion_seqd, y = mean_branchlength, colour = outbreak_size))+
-  geom_point(alpha = 0.75) + 
+  geom_point(alpha = 0.9) + 
   ylab("Mean branch length") + xlab("Proportion of cases sequenced") +
   labs(colour = "Outbreak size")+
-  scale_color_viridis_c(trans = "log", breaks = c(2500, 5000, 10000)) +
+  scale_color_viridis_c(trans = "log10", breaks = c(1500, 3000, 6000, 12000)) +
   theme_bw()+
   scale_y_log10()+
   ggtitle("2e-06 subs/site/yr, R0 = 1.05")+
-  stat_function(fun = function(x) (2e-06*(26.8/365))/(2*sqrt(x)), colour = "black")
+  stat_function(fun = function(x) (2e-06*(26.8/365))/(2*sqrt(x)), 
+                colour = "black", linetype = "dashed")+ 
+  theme(legend.key.width=unit(2,"cm"))
 
 p4=ggplot(data = df_curve[df_curve$outbreak_subrate == 2e-04 & df_curve$outbreak_R0 == 1.7,], 
           aes(x = proportion_seqd, y = mean_branchlength, colour = outbreak_size))+
-  geom_point(alpha = 0.75) + 
+  geom_point(alpha = 0.9) + 
   ylab("Mean branch length") + xlab("Proportion of cases sequenced") +
   labs(colour = "Outbreak size")+
-  scale_color_viridis_c(trans = "log", breaks = c(2500, 5000, 10000)) +
+  scale_color_viridis_c(trans = "log10", breaks = c(1500, 3000, 6000, 12000)) +
   theme_bw()+
   scale_y_log10()+
   ggtitle("2e-04 subs/site/yr, R0 = 1.7")+
-  stat_function(fun = function(x) (2e-04*(26.8/365))/(2*sqrt(x)), colour = "black")
+  stat_function(fun = function(x) (2e-04*(26.8/365))/(2*sqrt(x)), 
+                colour = "black", linetype = "dashed")+ 
+  theme(legend.key.width=unit(2,"cm"))
 
 p5=ggplot(data = df_curve[df_curve$outbreak_subrate == 0.002 & df_curve$outbreak_R0 == 1.7,], 
           aes(x = proportion_seqd, y = mean_branchlength, colour = outbreak_size))+
-  geom_point(alpha = 0.75) + 
+  geom_point(alpha = 0.9) + 
   ylab("Mean branch length") + xlab("Proportion of cases sequenced") +
   labs(colour = "Outbreak size")+
-  scale_color_viridis_c(trans = "log", breaks = c(2500, 5000, 10000)) +
+  scale_color_viridis_c(trans = "log10", breaks = c(1500, 3000, 6000, 12000)) +
   theme_bw()+
   scale_y_log10()+
   ggtitle("0.002 subs/site/yr, R0 = 1.7")+
-  stat_function(fun = function(x) (0.002*(26.8/365))/(2*sqrt(x)), colour = "black")
+  stat_function(fun = function(x) (0.002*(26.8/365))/(2*sqrt(x)), 
+                colour = "black", linetype = "dashed")+ 
+  theme(legend.key.width=unit(2,"cm"))
 
 p6=ggplot(data = df_curve[df_curve$outbreak_subrate == 2e-06 & df_curve$outbreak_R0 == 1.7,], 
           aes(x = proportion_seqd, y = mean_branchlength, colour = outbreak_size))+
-  geom_point(alpha = 0.75) + 
+  geom_point(alpha = 0.9) + 
   ylab("Mean branch length") + xlab("Proportion of cases sequenced") +
   labs(colour = "Outbreak size")+
-  scale_color_viridis_c(trans = "log", breaks = c(2500, 5000, 10000)) +
+  scale_color_viridis_c(trans = "log10", breaks = c(1500, 3000, 6000, 12000)) +
   theme_bw()+
   scale_y_log10()+
   ggtitle("2e-06 subs/site/yr, R0 = 1.7")+
-  stat_function(fun = function(x) (2e-06*(26.8/365))/(2*sqrt(x)), colour = "black")
+  stat_function(fun = function(x) (2e-06*(26.8/365))/(2*sqrt(x)), 
+                colour = "black", linetype = "dashed")+ 
+  theme(legend.key.width=unit(2,"cm"))
 
 ggarrange(p2,p1,p3,p5,p4,p6,nrow = 2, ncol = 3, common.legend = T,
           legend = "bottom")

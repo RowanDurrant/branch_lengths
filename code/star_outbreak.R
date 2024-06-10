@@ -49,23 +49,23 @@ for(k in reps){
 df7 = data.frame(cbind(proportion, mean_branchlength, sd_branchlength, outbreak_size, outbreak_length))
 df7 = mutate_all(df7, function(x) as.numeric(as.character(x)))
 
-p7 = ggplot(data = df7, aes(x = proportion, 
-                            y = mean_branchlength,
-                            colour = outbreak_size))+
-  geom_point(alpha = 0.8) + 
-  scale_colour_viridis_c()+
-  ylab("Mean branch length") + xlab("proportion cases sequenced") +
-  theme_bw()+
-  ggtitle("Star outbreak")+
-  stat_function(fun = function(x) (subrate)/(2*sqrt(x)), colour = "black")+
-  theme(legend.position = "none")+
-  scale_y_log10()
-
-p7
-mytree = read.tree("output/star_outbreak/star_outbreak_1_10.fasta.treefile")
-p8 = ggtree(mytree) +
-  ggtitle("")+
-  theme_tree2() + xlab(" ")+
-  geom_tippoint(color = "black", size = 1)
-
-ggarrange(p7,p8)
+# p7 = ggplot(data = df7, aes(x = proportion, 
+#                             y = mean_branchlength,
+#                             colour = outbreak_size))+
+#   geom_point(alpha = 0.8) + 
+#   scale_colour_viridis_c()+
+#   ylab("Mean branch length") + xlab("proportion cases sequenced") +
+#   theme_bw()+
+#   ggtitle("Star outbreak")+
+#   stat_function(fun = function(x) (subrate)/(2*sqrt(x)), colour = "black")+
+#   theme(legend.position = "none")+
+#   scale_y_log10()
+# 
+# p7
+# mytree = read.tree("output/star_outbreak/star_outbreak_1_10.fasta.treefile")
+# p8 = ggtree(mytree) +
+#   ggtitle("")+
+#   theme_tree2() + xlab(" ")+
+#   geom_tippoint(color = "black", size = 1)
+# 
+# ggarrange(p7,p8)

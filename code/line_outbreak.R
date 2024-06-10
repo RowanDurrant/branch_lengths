@@ -49,22 +49,22 @@ sd_branchlength = c()
 df8 = data.frame(cbind(proportion, mean_branchlength, sd_branchlength, outbreak_size, outbreak_length))
 df8 = mutate_all(df8, function(x) as.numeric(as.character(x)))
 
-p9 = ggplot(data = df8, aes(x = proportion, 
-                            y = mean_branchlength,
-                            colour = outbreak_size))+
-  geom_point(alpha = 0.8) + 
-  scale_colour_viridis_c()+
-  ggtitle("Line outbreak")+
-  ylab("Mean branch length") + xlab("proportion cases sequenced") +
-  theme_bw()+
-  stat_function(fun = function(x) (subrate)/(2*sqrt(x)), colour = "black")+
-  theme(legend.position = "none")+
-  scale_y_log10()
-
-mytree = read.tree("output/line_outbreak/line_outbreak_1_10.fasta.treefile")
-p10 = ggtree(mytree) +
-  ggtitle("")+
-  theme_tree2() + xlab(" ")+
-  geom_tippoint(color = "black", size = 1)
-
-ggarrange(p9,p10)
+# p9 = ggplot(data = df8, aes(x = proportion, 
+#                             y = mean_branchlength,
+#                             colour = outbreak_size))+
+#   geom_point(alpha = 0.8) + 
+#   scale_colour_viridis_c()+
+#   ggtitle("Line outbreak")+
+#   ylab("Mean branch length") + xlab("proportion cases sequenced") +
+#   theme_bw()+
+#   stat_function(fun = function(x) (subrate)/(2*sqrt(x)), colour = "black")+
+#   theme(legend.position = "none")+
+#   scale_y_log10()
+# 
+# mytree = read.tree("output/line_outbreak/line_outbreak_1_10.fasta.treefile")
+# p10 = ggtree(mytree) +
+#   ggtitle("")+
+#   theme_tree2() + xlab(" ")+
+#   geom_tippoint(color = "black", size = 1)
+# 
+# ggarrange(p9,p10)
