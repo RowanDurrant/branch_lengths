@@ -1,4 +1,6 @@
 library(ape)
+library("plotrix")
+library(data.table)
 # back of the envelope Romblon calculations-----------------------------------
 tmtree_consensus = read.csv("../outbreak_romblon_PHL/output/tm_trees/links_consensus_consistent.csv")
 SI = mean(tmtree_consensus$t_diff_median_days, na.rm=T)/365  #95CI 27.32037 30.07385
@@ -43,9 +45,9 @@ logPost <- function(dat, psamps){
   sigsamp <- sig*rchisq(psamps, n)/n
   return(exp(musamp+sigsamp^2/2))
 }
-library("plotrix")
+
 set.seed(27354)
-library(data.table)
+
 ##this log file is the one generated from all WGS by Essel- 
 ##looks like the ESS for clock rate is v low though which might be causing problems
 clock_posterior = fread("../../../Macintosh HD/Users/rowandurrant/Downloads/3_ph_wg_299.c.nc_gtrFIG4_3partn_unreexp_coBayeSky.log.txt", 
