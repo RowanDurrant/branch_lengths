@@ -2,11 +2,12 @@ library(ggplot2)
 library(dplyr)
 library(ape)
 library(ggpubr)
+library(viridis)
 
 #R0 = 1.05 outbreak ----------------------------
   proportions = c(0.1, 0.2, 0.3, 0.4, 0.5,
                   0.6, 0.7, 0.8, 0.9)
-  R0s = c(1.05, 2, 3, 8)
+  R0s = c(1.05, 1.5, 2, 3, 4, 6, 8)
   total_branchlength = c()
   proportion_seqd = c()
   outbreak_r0 = c()
@@ -58,21 +59,26 @@ df_total_diversity1$total_branchlength = df_total_diversity1$total_branchlength
 df_total_diversity1$mean_branchlength = df_total_diversity1$mean_branchlength/10000
 df_total_diversity1$prop_total = df_total_diversity1$total_branchlength/df_total_diversity1$est_total
 
-ggplot(data = df_total_diversity1, 
-            aes(x = proportion_seqd, y = prop_total))+
-  geom_point()+
+p1 = ggplot(data = df_total_diversity1, 
+            aes(x = proportion_seqd, y = prop_total, 
+                color = as.factor(outbreak_r0), group = as.factor(outbreak_r0)))+
   stat_function(fun = function(x) sqrt(x), 
-                colour = "red")+
-  theme_bw()+
-  ylab("Tree length (proportion of total)") + xlab("Proportion of cases sequenced")+
-  facet_wrap(~outbreak_r0)
+                colour = "grey", linetype = "dashed")+
+  geom_point()+ geom_line()+
 
-ggplot(data = df_total_diversity1, 
-       aes(x = proportion_seqd, y = mean_branchlength))+
-  geom_point()+
+  scale_colour_viridis_d(name = "Outbreak R0") +
+  theme_bw()+
+  ylab("Tree length (proportion of total)") + xlab("Proportion of cases sequenced")
+
+p2 = ggplot(data = df_total_diversity1, 
+       aes(x = proportion_seqd, y = mean_branchlength, 
+           color = as.factor(outbreak_r0), group = as.factor(outbreak_r0)))+
   stat_function(fun = function(x) (1/10000)/(2*sqrt(x)), 
-                colour = "red")+
+                colour = "grey", linetype = "dashed")+
+  geom_point()+ geom_line()+
   theme_bw()+
-  ylab("Tree length (proportion of total)") + xlab("Proportion of cases sequenced")+
-  facet_wrap(~outbreak_r0)
+  scale_colour_viridis_d(name = "Outbreak R0")+
+  ylab("Mean branch length") + xlab("Proportion of cases sequenced")
 
+ggarrange(p1, p2, labels = c("A", "B"), 
+          common.legend = T, legend = "bottom")
