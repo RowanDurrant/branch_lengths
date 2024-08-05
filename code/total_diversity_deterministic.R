@@ -41,7 +41,7 @@ for(R0 in R0s){
       }
       print(length(unique(muts)))
       total_branchlength = append(total_branchlength, length(unique(muts)))
-      mean_branchlength = append(mean_branchlength, length(unique(muts))/(2*length(mytree1) - 2))
+      mean_branchlength = append(mean_branchlength, (length(unique(muts))/(2*length(mytree1) - 2))/10000)
       proportion_seqd = append(proportion_seqd, proportion)
       outbreak_r0 = append(outbreak_r0, R0)
       est_total = append(est_total, est_total_diversity1)
@@ -55,8 +55,7 @@ for(R0 in R0s){
 df_total_diversity1 = data.frame(cbind(proportion_seqd, total_branchlength, 
                                        outbreak_r0, est_total, mean_branchlength))
 df_total_diversity1 = mutate_all(df_total_diversity1, function(x) as.numeric(as.character(x)))
-df_total_diversity1$total_branchlength = df_total_diversity1$total_branchlength
-df_total_diversity1$mean_branchlength = df_total_diversity1$mean_branchlength/10000
+df_total_diversity1$mean_branchlength = df_total_diversity1$mean_branchlength
 df_total_diversity1$prop_total = df_total_diversity1$total_branchlength/df_total_diversity1$est_total
 
 p1 = ggplot(data = df_total_diversity1, 
@@ -68,7 +67,9 @@ p1 = ggplot(data = df_total_diversity1,
 
   scale_colour_viridis_d(name = "Outbreak R0") +
   theme_bw()+
-  ylab("Tree length (proportion of total)") + xlab("Proportion of cases sequenced")
+  ylab("Tree length (proportion of total)") + xlab("Proportion of cases sequenced")+
+  scale_y_continuous(breaks = proportions)+
+  scale_x_continuous(breaks = proportions)
 
 p2 = ggplot(data = df_total_diversity1, 
        aes(x = proportion_seqd, y = mean_branchlength, 
@@ -78,7 +79,10 @@ p2 = ggplot(data = df_total_diversity1,
   geom_point()+ geom_line()+
   theme_bw()+
   scale_colour_viridis_d(name = "Outbreak R0")+
-  ylab("Mean branch length") + xlab("Proportion of cases sequenced")
+  ylab("Mean branch length") + xlab("Proportion of cases sequenced")+
+  scale_x_continuous(breaks = proportions)+
+  scale_y_continuous(breaks = c(0.00004,0.00006,0.00008,0.0001,
+                     0.00012,0.00014,0.00016,0.00018))
 
 ggarrange(p1, p2, labels = c("A", "B"), 
           common.legend = T, legend = "bottom")
