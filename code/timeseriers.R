@@ -29,16 +29,45 @@ MR = 0.002*(mean(sub_data$transD - sub_data$infD)/365)
 mean_branchlength = mean(subsampled$edge.length)
 predProp = (MR / (2*mean_branchlength))^2
 
-predCI = c(0.0025, 0.0125) ##HYPOTHETICAL!
-
-pred_count = c()
+obs_count = c()
 startWindow = 0
 startMonth = 1
 while(startWindow < maxDate){
-  pred_count = append(pred_count, nrow(sub_data[sub_data$transD >= startWindow &
-                                                   sub_data$transD < startWindow+30,])/predProp)
+  obs_count = append(obs_count, nrow(sub_data[sub_data$transD >= startWindow &
+                                                   sub_data$transD < startWindow+30,]))
 
   startWindow = startWindow + 30
 }
 
-points(pred_count ~ month, col = "red")
+##Katie's stuff
+sim_surveillance = function(pD, D){
+  detected = undetected = 0
+  while(detected < D+1){
+    obs = ifelse(rbinom(1, 1, pD) == 1, 1, 0)
+    detected = detected + obs
+    undetected = undetected + 1
+  }
+  return(undetected)
+}
+
+# you could perhaps concatenate with timeseries of cases that took place after sequencing)?
+QIs <- c(0.025, 0.5, 0.975) # quantiles that you want to pull out - 95% plus median for checking!
+case_range <- data.frame(LPI = rep(NA, length(obs_count)), 
+                         med = rep(NA, length(obs_count)), 
+                         UPI = rep(NA, length(obs_count)))
+
+for(i in 1:length(obs_count)){
+  sim_cases <- replicate(1000, sim_surveillance(predProp, obs_count[i]))
+  case_range[i,] <- quantile(sim_cases, QIs)
+}
+
+case_range
+plot(1:length(obs_count), obs_count, col="red", lwd=1, pch = 20, ylim=c(0,max(case_range$UPI)), 
+     ylab = "Sequenced (red) & predicted cases (grey)", xlab = "month")
+points(1:length(obs_count), case_range$med, col = "grey", pch=20)
+lines(1:length(obs_count), case_range$LPI, col = "light grey", pch=21)
+lines(1:length(obs_count), case_range$UPI, col = "light grey", pch=21)
+points(true_count ~ month,
+     col = "blue")
+
+
