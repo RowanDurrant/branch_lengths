@@ -2,6 +2,7 @@ library(ape)
 library("plotrix")
 library(data.table)
 library(castor)
+
 # back of the envelope Romblon calculations-----------------------------------
 tmtree_consensus = read.csv("romblon_data/links_consensus_consistent.csv")
 SI = mean(tmtree_consensus$t_diff_median_days, na.rm=T)/365  #95CI 27.32037 30.07385
@@ -19,6 +20,7 @@ est1 = (MR/(2*mean(mean_branch_lengths)))^2 #0.1485333
 14/est1 #94.25493
 24/est1 #total outbreak size 161.5799 if no bias in detection prob between clusters
 
+##Confidence interval -----------------------------------------------------------
 
 ##Jonathan's function
 logPost <- function(dat, psamps){

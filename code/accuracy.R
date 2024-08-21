@@ -143,7 +143,9 @@ ggarrange(p1,p2,p3,p4,
 
 sqrt(mean(as.numeric(df_accuracy$percent_seqd_meanbranch)^2))
 hist(as.numeric(df_accuracy$percent_seqd_meanbranch), breaks = 100)
-
 quantile(as.numeric(df_accuracy$percent_seqd_meanbranch), probs = c(0.025, 0.975))
-quantile(as.numeric(df_accuracy$percent_seqd_meanbranch), probs = c(0.05, 0.95))
-quantile(as.numeric(df_accuracy$percent_seqd_meanbranch), probs = c(0.25, 0.75))
+
+sqrt(mean(as.numeric(df_accuracy$accuracy_ratio)^2))
+quantile(sqrt(as.numeric(df_accuracy$percent_seqd_meanbranch)^2), probs = c(0.95))
+hist(as.numeric(df_accuracy$accuracy_ratio), breaks = 100)
+quantile(as.numeric(df_accuracy$accuracy_ratio), probs = c(0.025, 0.975))
