@@ -55,8 +55,8 @@ ggplot(data = df_total_diversity1,
                                   "purple")) +
   theme_bw()+
   ylab("Tree length (proportion of total)") + xlab("Proportion of cases sequenced")+
-  scale_y_continuous(breaks = proportions, trans = "log")+
-  scale_x_continuous(breaks = proportions, trans = "log")
+  scale_y_continuous(breaks = proportions)+
+  scale_x_continuous(breaks = proportions)
 
 plot(c(0.611829, 0.5167257, 0.4312341, 0.3173189, 0.2470588,
        0.1660043, 0.1246466) ~
