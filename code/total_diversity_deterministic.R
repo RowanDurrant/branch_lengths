@@ -4,7 +4,6 @@ library(ape)
 library(ggpubr)
 library(viridis)
 
-#R0 = 1.05 outbreak ----------------------------
   proportions = c(0.1, 0.2, 0.3, 0.4, 0.5,
                   0.6, 0.7, 0.8, 0.9)
   R0s = c(1.05, 1.5, 2, 3, 4, 6, 8)
