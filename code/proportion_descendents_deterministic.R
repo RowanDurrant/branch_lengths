@@ -87,7 +87,7 @@ ggplot(data = df_total_diversity1,
                 colour = "#004D40", linetype = "dashed")+
   stat_function(fun = function(x) x^(1-0.2470588), 
                 colour = "grey", linetype = "dashed")+
-  geom_point()+ geom_line()+
+  geom_point()+ #geom_line()+
   scale_colour_manual(name = "Outbreak R0",
                       values = c("#D81B60", "#1E88E5",
                                   "#FFC107", "#004D40", "grey")) +
@@ -110,7 +110,7 @@ ggplot(data = df_total_diversity1,
                 colour = "#004D40", linetype = "dashed")+
   stat_function(fun = function(x) (1/10000)/(2*(x^0.2470588)), 
                 colour = "grey", linetype = "dashed")+
-  geom_point()+ geom_line()+
+  geom_point()+ #geom_line()+
   theme_bw()+
   scale_colour_manual(name = "Outbreak R0",
                       values = c("#D81B60", "#1E88E5",
