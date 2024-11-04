@@ -1,6 +1,6 @@
 #this script subsamples the fasta files to simulate differing sequencing coverage
 
-R0 = 1.05
+R0 = 6
 
 library(seqinr)
 library(ape)
