@@ -28,6 +28,7 @@ estimate_seqd_sumsnps = c()
 outbreak_R0 = c()
 outbreak_subrate = c()
 outbreak_id = c()
+tips = c()
 
 for(k in seeds){
   for(r in R0s){
@@ -46,13 +47,27 @@ for(k in seeds){
               trueSize_all = append(trueSize_all, nrow(epidata))
               proportion_seqd_all = append(proportion_seqd_all, length(mytree$tip.label)/nrow(epidata))
               mean_branchlength = mean(mytree$edge.length)
-              estimate_meanbranch = (MR / (2*mean_branchlength))^2
+              
+              n_seqs = length(mytree$tip.label)
+              N_hypothetical = n_seqs:20000
+              e_values = c()
+              for(N in N_hypothetical){
+                p = n_seqs/N
+                possible_error = (1/p)/((N - 1)/((p*N)-1))
+                e_values = append(e_values, possible_error)
+              }
+              
+              error_int = mean(e_values)
+              
+              estimate_meanbranch = (MR / (2*error_int*mean_branchlength))^2
               estimate_seqd_meanbranch = append(estimate_seqd_meanbranch, estimate_meanbranch)
               estSize_meanbranch = append(estSize_meanbranch, 
                                           length(mytree$tip.label)/estimate_meanbranch)
               outbreak_subrate = append(outbreak_subrate, perTimeRate)
               outbreak_R0 = append(outbreak_R0, r)
+              tips = append(tips, length(mytree$tip.label))
               
+              print(paste0(r,"_",k,"_",perTimeRate,"_",g))
             }
           }
         }
@@ -91,7 +106,7 @@ p1 = ggplot(df_accuracy[df_accuracy$outbreak_R0 == 1.05,], aes(x = as.numeric(pr
   scale_color_manual(values = c("#ffcf20FF", "#219aa0FF"),
                      labels = c(2e-04, 0.002))  +
   geom_abline(a=0, b = 1) + 
-  geom_point(alpha = 0.5, size = 2) + theme_bw() +
+  geom_point(alpha = 0.2, size = 2) + theme_bw() +
   xlim(0,1)+ ylim(0,1.05)+
   ggtitle("R0 = 1.05") +
   xlab("True proportion sequenced") + ylab("Estimated proportion sequenced")+ 
@@ -104,7 +119,7 @@ p2 = ggplot(df_accuracy[df_accuracy$outbreak_R0 == 1.05,], aes(x = as.numeric(pr
                      labels = c(2e-04, 0.002)) +
   ggtitle("") +
   geom_hline(yintercept = 1) + 
-  geom_point(alpha = 0.5, size = 2) + theme_bw() +
+  geom_point(alpha = 0.2, size = 2) + theme_bw() +
   scale_y_continuous(trans = log_trans(), 
                      breaks = c(0,0.125,0.25,0.5,1,2,4),
                      limits = c(0.25,4))+
@@ -118,7 +133,7 @@ p3 = ggplot(df_accuracy[df_accuracy$outbreak_R0 == 1.7,], aes(x = as.numeric(pro
                      labels = c(2e-04, 0.002))  +
   ggtitle("R0 = 1.7") +
   geom_abline(a=0, b = 1) + 
-  geom_point(alpha = 0.5, size = 2) + theme_bw() +
+  geom_point(alpha = 0.2, size = 2) + theme_bw() +
   xlim(0,1)+ ylim(0,1.05)+
   xlab("True proportion sequenced") + ylab("Estimated proportion sequenced")+ 
   labs(colour = "Substitution rate", shape = "R0")
@@ -129,7 +144,7 @@ p4 = ggplot(df_accuracy[df_accuracy$outbreak_R0 == 1.7,], aes(x = as.numeric(pro
   scale_color_manual(values = c("#ffcf20FF", "#219aa0FF"),
                      labels = c(2e-04, 0.002)) +
   geom_hline(yintercept = 1) + 
-  geom_point(alpha = 0.5, size = 2) + theme_bw() +
+  geom_point(alpha = 0.2, size = 2) + theme_bw() +
   ggtitle("") +
   scale_y_continuous(trans = log_trans(), 
                      breaks = c(0,0.125,0.25,0.5,1,2,4),

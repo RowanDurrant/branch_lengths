@@ -42,20 +42,30 @@ par(mfrow = c(1,2))
 hist(SI_posterior)
 hist(clock_posterior)
 
+#assumption error -----------------------------
+source("code/introduced_error_calc.R")
+e_values = introduced_error(14, 10000)
+mean(e_values)
+
 #bootstrap
 combined_all = c()
 for(b in 1:10000){
   choose_SI = sample(SI_posterior, 1)
   choose_SR = sample(clock_posterior, 1)
   choose_BL = sample(mean_branch_lengths, 1)
-  
+  choose_e = sample(e_values, 1)
   combined_all = append(combined_all, 
-                        ((choose_SI*choose_SR)/(2*choose_BL))^2)
+                        ((choose_SI*choose_SR)/(2*choose_e*choose_BL))^2)
 }
 
 hist(combined_all)
-mean(combined_all) #0.1523978
-quantile(combined_all, c(.025, 0.975)) #0.1163125, 0.1967551
+mean(combined_all) #0.1762298
+quantile(combined_all, c(.025, 0.975)) #0.1352079 0.2280969
 
-14/quantile(combined_all, c(.025, 0.975)) #71.15444, 120.36538, cluster 1
-24/quantile(combined_all, c(.025, 0.975)) #121.9790 206.3407, whole outbreak
+14/quantile(combined_all, c(.025, 0.975)) #103.54425  61.37744, cluster 1
+24/quantile(combined_all, c(.025, 0.975)) #177.5044 105.2185, whole outbreak
+
+14/mean(combined_all) #79.44171
+24/mean(combined_all) #136.1858
+
+45/(24/mean(combined_all)) #0.3304309 detection rate

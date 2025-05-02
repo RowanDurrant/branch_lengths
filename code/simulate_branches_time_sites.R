@@ -8,6 +8,7 @@ source("code/mutations_function_time_sites.R")
 set.seed(758)
 
 #which simulated outbreaks to use
+#each outbreak is seeded by 273 introductions, so I split them up into 273 chains
 seeds = 1
 branches = 1:273
 
@@ -61,7 +62,7 @@ for(k in seeds){
         #make sure the 1% sample has at least 5 cases and that the 
         #R0 = 1.7 sims still have similar sizes to the base sims
         #(R0=1.05 sim longest chain is 15,287 cases)
-        #but this causes way too many huge outbreaks at 1.7
+
         if(nrow(branchCases) >= 500 & nrow(branchCases) <= 15287){
           branchCases$sequence[branchCases$caseID == g] = initialSeq
           allCases = branchCases$caseID[order(branchCases$caseID)]
