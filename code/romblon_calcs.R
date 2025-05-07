@@ -11,12 +11,17 @@ clock_posterior = fread("romblon_data/run4_4_ph_wg_299.c.nc_gtrFIG4_3partn_unrel
                         select = "meanRate")$meanRate
 clock_posterior = clock_posterior[round(length(clock_posterior)*0.1):length(clock_posterior)]
 clock_rate_philippines = mean(clock_posterior)
+
+source("code/introduced_error_calc.R")
+e_values = introduced_error(14, 10000)
+e = mean(e_values)
+
 MR = clock_rate_philippines*SI
 
 #cluster 1 only
 mean_branch_lengths = read.csv("romblon_data/romblon_lengths.csv")$branch_length
 
-est1 = (MR/(2*mean(mean_branch_lengths)))^2 #0.1485333
+est1 = (MR/(2*e*mean(mean_branch_lengths)))^2 #0.1485333
 14/est1 #94.25493
 24/est1 #total outbreak size 161.5799 if no bias in detection prob between clusters
 
@@ -43,10 +48,6 @@ hist(SI_posterior)
 hist(clock_posterior)
 
 #assumption error -----------------------------
-source("code/introduced_error_calc.R")
-e_values = introduced_error(14, 10000)
-mean(e_values)
-
 #bootstrap
 combined_all = c()
 for(b in 1:10000){
