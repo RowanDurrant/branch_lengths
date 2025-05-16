@@ -59,11 +59,9 @@ for(k in seeds){
         
         branchCases = outMatrix[outMatrix$caseID %in% descendents,]
         
-        #make sure the 1% sample has at least 5 cases and that the 
-        #R0 = 1.7 sims still have similar sizes to the base sims
         #(R0=1.05 sim longest chain is 15,287 cases)
 
-        if(nrow(branchCases) >= 500 & nrow(branchCases) <= 15287){
+        if(nrow(branchCases) <= 15287){
           branchCases$sequence[branchCases$caseID == g] = initialSeq
           allCases = branchCases$caseID[order(branchCases$caseID)]
           

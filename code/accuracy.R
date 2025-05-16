@@ -164,3 +164,16 @@ sqrt(mean(as.numeric(df_accuracy$accuracy_ratio)^2))
 quantile(sqrt(as.numeric(df_accuracy$percent_seqd_meanbranch)^2), probs = c(0.95))
 hist(as.numeric(df_accuracy$accuracy_ratio), breaks = 100)
 quantile(as.numeric(df_accuracy$accuracy_ratio), probs = c(0.025, 0.975))
+
+sqrt(mean(as.numeric(df_accuracy[df_accuracy$outbreak_R0  == 1.7,]$percent_seqd_meanbranch)^2))
+sqrt(mean(as.numeric(df_accuracy[df_accuracy$outbreak_R0  == 1.05,]$percent_seqd_meanbranch)^2))
+
+mean(as.numeric(df_accuracy[df_accuracy$outbreak_R0  == 1.7,]$percent_seqd_meanbranch))
+mean(as.numeric(df_accuracy[df_accuracy$outbreak_R0  == 1.05,]$percent_seqd_meanbranch))
+
+
+sqrt(mean(as.numeric(df_accuracy[df_accuracy$outbreak_subrate == 2e-04,]$percent_seqd_meanbranch)^2))
+sqrt(mean(as.numeric(df_accuracy[df_accuracy$outbreak_subrate == 2e-03,]$percent_seqd_meanbranch)^2))
+
+mean(as.numeric(df_accuracy[df_accuracy$outbreak_subrate == 2e-04,]$percent_seqd_meanbranch))
+mean(as.numeric(df_accuracy[df_accuracy$outbreak_subrate == 2e-03,]$percent_seqd_meanbranch))
