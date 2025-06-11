@@ -12,18 +12,22 @@ clock_posterior = fread("romblon_data/run4_4_ph_wg_299.c.nc_gtrFIG4_3partn_unrel
 clock_posterior = clock_posterior[round(length(clock_posterior)*0.1):length(clock_posterior)]
 clock_rate_philippines = mean(clock_posterior)
 
-source("code/introduced_error_calc.R")
-e_values = introduced_error(14, 10000)
-e = mean(e_values)
-
 MR = clock_rate_philippines*SI
 
 #cluster 1 only
 mean_branch_lengths = read.csv("romblon_data/romblon_lengths.csv")$branch_length
+mean_branchlength = mean(mean_branch_lengths)
+tips = 14
 
-est1 = (MR/(2*e*mean(mean_branch_lengths)))^2 #0.1485333
-14/est1 #94.25493
-24/est1 #total outbreak size 161.5799 if no bias in detection prob between clusters
+f = function(p, m = MR, 
+             S = tips, L = mean_branchlength){
+  2*L*sqrt(p) - (m*(S-p)/(S-1))
+  
+}
+
+est1 = tryCatch(uniroot(f, c(0,1.5))$root, error=function(err) NA) #0.1681504
+14/est1 #83.25882
+24/est1 #total outbreak size 142.7294 if no bias in detection prob between clusters
 
 ##Confidence interval -----------------------------------------------------------
 
@@ -51,22 +55,20 @@ hist(clock_posterior)
 #bootstrap
 combined_all = c()
 for(b in 1:10000){
-  choose_SI = sample(SI_posterior, 1)
-  choose_SR = sample(clock_posterior, 1)
-  choose_BL = sample(mean_branch_lengths, 1)
-  choose_e = sample(e_values, 1)
+  MR = sample(SI_posterior, 1)*sample(clock_posterior, 1)
+  mean_branchlength = sample(mean_branch_lengths, 1)
   combined_all = append(combined_all, 
-                        ((choose_SI*choose_SR)/(2*choose_e*choose_BL))^2)
+            tryCatch(uniroot(f, c(0,1.5))$root, error=function(err) NA))
 }
 
 hist(combined_all)
-mean(combined_all) #0.1762298
-quantile(combined_all, c(.025, 0.975)) #0.1352079 0.2280969
+mean(combined_all) #0.1723442
+quantile(combined_all, c(.025, 0.975)) #0.1323520 0.2210407
 
-14/quantile(combined_all, c(.025, 0.975)) #103.54425  61.37744, cluster 1
-24/quantile(combined_all, c(.025, 0.975)) #177.5044 105.2185, whole outbreak
+14/quantile(combined_all, c(.025, 0.975)) #105.77855  63.33676, cluster 1
+24/quantile(combined_all, c(.025, 0.975)) #181.3347 108.5773 , whole outbreak
 
-14/mean(combined_all) #79.44171
-24/mean(combined_all) #136.1858
+14/mean(combined_all) #81.23277
+24/mean(combined_all) #139.2562
 
-45/(24/mean(combined_all)) #0.3304309 detection rate
+45/(24/mean(combined_all)) #0.3231454 detection rate

@@ -1,9 +1,9 @@
 #this script subsamples the fasta files to simulate differing sequencing coverage
 library(seqinr)
 library(ape)
-set.seed(745)
+set.seed(2324)
 
-R0s = c(1.05,2,3,8)
+R0s = c(1,1.05,1.2,1.5,1.7,2,3,4,5,6)
 
 for(R0 in R0s){
   

@@ -6,7 +6,7 @@ library(viridis)
 
   proportions = c(0.1, 0.2, 0.3, 0.4, 0.5,
                   0.6, 0.7, 0.8, 0.9)
-  R0s = c(1.05, 1.5, 2, 3, 4, 6, 8)
+  R0s = c(1.05,1.2,1.5,1.7,2,3,4,5,6)
   total_branchlength = c()
   proportion_seqd = c()
   outbreak_r0 = c()
@@ -85,3 +85,19 @@ p2 = ggplot(data = df_total_diversity1,
 
 ggarrange(p1, p2, labels = c("A", "B"), 
           common.legend = T, legend = "bottom")
+
+
+###Trying the proportion of cases with no descendants thing
+###But by trying to figure that out from R0 (unsuccessful)
+ggplot(data = df_total_diversity1, 
+       aes(x = proportion_seqd, y = prop_total, 
+           color = as.factor(outbreak_r0), group = as.factor(outbreak_r0)))+
+  stat_function(fun = function(x) (x)^((2^0 * exp(-2)) / factorial(0)), 
+                colour = "grey", linetype = "dashed")+
+  geom_point()+ geom_line()+
+  
+  scale_colour_viridis_d(name = "Outbreak R0") +
+  theme_bw()+
+  ylab("Tree length (proportion of total)") + xlab("Proportion of cases sequenced")+
+  scale_y_continuous(breaks = proportions)+
+  scale_x_continuous(breaks = proportions)

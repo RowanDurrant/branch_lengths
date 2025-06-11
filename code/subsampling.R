@@ -15,7 +15,7 @@ branches = 1:273
 
 #variables
 perTimeRates = c(2*10^-3, 2*10^-4, 2*10^-6) #subs/site/year
-R0s = c(1.7)
+R0s = c(1.05,1.7)
 
 for(k in seeds){
   for(r in R0s){
@@ -33,11 +33,11 @@ for(k in seeds){
               subset = seq_data[names(seq_data) %in% sampled_ids]
   
               write.fasta(subset, names = as.character(sampled_ids[order(sampled_ids)]), 
-                        file.out = paste0("output/simulation_subsampled/simSubsampled_",r,"_",k,"_",perTimeRate,"_",g,"_",proportion,".fasta"), 
+                        file.out = paste0("output/simulation_subsampled/new/simSubsampled_",r,"_",k,"_",perTimeRate,"_",g,"_",proportion,".fasta"), 
                         open = "w", nbchar = 60, as.string = F)
                 
               subset_meta = epi_data[epi_data$caseID %in% sampled_ids,]
-              write.csv(subset_meta, paste0("output/simulation_subsampled/simSubsampled_",r,"_",k,"_",perTimeRate,"_",g,"_",proportion,".csv"), 
+              write.csv(subset_meta, paste0("output/simulation_subsampled/new/simSubsampled_",r,"_",k,"_",perTimeRate,"_",g,"_",proportion,".csv"), 
                         row.names = FALSE)
             
               }

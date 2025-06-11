@@ -1,0 +1,570 @@
+IQ-TREE multicore version 1.6.12 for Mac OS X 64-bit built Aug 15 2019
+Developed by Bui Quang Minh, Nguyen Lam Tung, Olga Chernomor,
+Heiko Schmidt, Dominik Schrempf, Michael Woodhams.
+
+Host:    Rowans-MacBook-Pro.local (SSE4.2, 18 GB RAM)
+Command: iqtree -s other_outbreaks/Cambodia_N.fasta
+Seed:    608682 (Using SPRNG - Scalable Parallel Random Number Generator)
+Time:    Tue May 27 16:35:50 2025
+Kernel:  SSE2 - 1 threads (11 CPU cores detected)
+
+HINT: Use -nt option to specify number of threads because your CPU has 11 cores!
+HINT: -nt AUTO will automatically determine the best number of threads to use.
+
+Reading alignment file other_outbreaks/Cambodia_N.fasta ... Fasta format detected
+Alignment most likely contains DNA/RNA sequences
+Alignment has 209 sequences with 1353 columns, 223 distinct patterns
+145 parsimony-informative, 89 singleton sites, 1119 constant sites
+          Gap/Ambiguity  Composition  p-value
+   1  EU086167    0.00%    passed     99.75%
+   2  EU086168    0.00%    passed     99.86%
+   3  EU086169    0.00%    passed     99.86%
+   4  EU086171    0.00%    passed     99.96%
+   5  EU086172    0.00%    passed     99.89%
+   6  KX148249    0.00%    passed     99.70%
+   7  KX148250    0.00%    passed     99.99%
+   8  KX148251    0.00%    passed     99.86%
+   9  KX148252    0.00%    passed     99.75%
+  10  KX148253    0.00%    passed     99.96%
+  11  OP515147    0.00%    passed     99.95%
+  12  OP515148    0.00%    passed     99.68%
+  13  OP515149    0.00%    passed     99.92%
+  14  OP515150    0.00%    passed     99.98%
+  15  OP515151    0.00%    passed     99.13%
+  16  OP515152    0.00%    passed     99.39%
+  17  OP515153    0.00%    passed     99.99%
+  18  OP515154    0.00%    passed     99.88%
+  19  OP515155    0.00%    passed     99.85%
+  20  OP515156    0.00%    passed     99.88%
+  21  OP515157    0.00%    passed     99.99%
+  22  OP515158    0.00%    passed     99.94%
+  23  OP515159    0.00%    passed     99.96%
+  24  OP515160    0.00%    passed     99.62%
+  25  OP515161    0.00%    passed     99.84%
+  26  OP515162    0.00%    passed     98.47%
+  27  OP515163    0.00%    passed     99.85%
+  28  OP515164    0.00%    passed     99.88%
+  29  OP515165    0.00%    passed     99.77%
+  30  OP515166    0.00%    passed     99.98%
+  31  OP515167    0.00%    passed     99.95%
+  32  OP515168    0.00%    passed     99.39%
+  33  OP515169    0.00%    passed     99.85%
+  34  OP515170    0.00%    passed     99.99%
+  35  OP515171    0.00%    passed     98.56%
+  36  OP515172    0.00%    passed     99.99%
+  37  OP515173    0.00%    passed     99.88%
+  38  OP515174    0.00%    passed     99.98%
+  39  OP515175    0.00%    passed     99.22%
+  40  OP515176    0.00%    passed     96.04%
+  41  OP515177    0.00%    passed     99.88%
+  42  OP515178    0.00%    passed     99.95%
+  43  OP515179    0.00%    passed     99.99%
+  44  OP515180    0.00%    passed     99.71%
+  45  OP515181    0.00%    passed     99.95%
+  46  OP515182    0.00%    passed     99.99%
+  47  OP515183    0.00%    passed     98.58%
+  48  OP515184    0.00%    passed     99.88%
+  49  OP515185    0.00%    passed     99.99%
+  50  OP515186    0.00%    passed     99.95%
+  51  OP515187    0.00%    passed     99.94%
+  52  OP515188    0.00%    passed     99.97%
+  53  OP515189    0.00%    passed     99.95%
+  54  OP515190    0.00%    passed     99.92%
+  55  OP515191    0.00%    passed     99.77%
+  56  OP515192    0.00%    passed     99.81%
+  57  OP515193    0.00%    passed     99.10%
+  58  OP515194    0.00%    passed     99.86%
+  59  OP515195    0.00%    passed     99.98%
+  60  OP515196    0.00%    passed     99.77%
+  61  OP515197    0.00%    passed     99.10%
+  62  OP515198    0.00%    passed     99.99%
+  63  OP515199    0.00%    passed     99.10%
+  64  OP515200    0.00%    passed     99.22%
+  65  OP515201    0.00%    passed     99.82%
+  66  OP515202    0.00%    passed     99.88%
+  67  OP515203    0.00%    passed     99.99%
+  68  OP515204    0.00%    passed     99.81%
+  69  OP515205    0.00%    passed     99.99%
+  70  OP515206    0.00%    passed     99.88%
+  71  OP515207    0.00%    passed     99.77%
+  72  OP515208    0.00%    passed     99.88%
+  73  OP515209    0.00%    passed     99.27%
+  74  OP515210    0.00%    passed     99.88%
+  75  OP515211    0.00%    passed     99.72%
+  76  OP515212    0.00%    passed     99.85%
+  77  OP515213    0.00%    passed     99.85%
+  78  OP515214    0.00%    passed     97.78%
+  79  OP515215    0.00%    passed     99.76%
+  80  OP515216    0.00%    passed     99.17%
+  81  OP515217    0.00%    passed     99.88%
+  82  OP515218    0.00%    passed     97.77%
+  83  OP515219    0.00%    passed     99.88%
+  84  OP515220    0.00%    passed     99.99%
+  85  OP515221    0.00%    passed     99.86%
+  86  OP515222    0.00%    passed     99.84%
+  87  OP515223    0.00%    passed     98.08%
+  88  OP515224    0.00%    passed     99.96%
+  89  OP515225    0.00%    passed     99.94%
+  90  OP515226    0.00%    passed     99.80%
+  91  OP515227    0.00%    passed     99.95%
+  92  OP515228    0.00%    passed     99.62%
+  93  OP515229    0.00%    passed     98.58%
+  94  OP515230    0.00%    passed     99.31%
+  95  OP515231    0.00%    passed     99.68%
+  96  OP515232    0.00%    passed     99.76%
+  97  OP515233    0.00%    passed     97.78%
+  98  OP515234    0.00%    passed     99.99%
+  99  OP515235    0.00%    passed     99.54%
+ 100  OP515236    0.00%    passed     99.91%
+ 101  OP515237    0.00%    passed     99.99%
+ 102  OP515238    0.00%    passed     99.99%
+ 103  OP515239    0.00%    passed     99.88%
+ 104  OP515240    0.00%    passed     99.99%
+ 105  OP515241    0.00%    passed     99.70%
+ 106  OP515242    0.00%    passed     99.95%
+ 107  OP515243    0.00%    passed     99.99%
+ 108  OP515244    0.00%    passed     99.43%
+ 109  OP515245    0.00%    passed     99.99%
+ 110  OP515246    0.00%    passed     99.99%
+ 111  OP515247    0.00%    passed     99.84%
+ 112  OP515248    0.00%    passed     98.89%
+ 113  OP515249    0.00%    passed     99.85%
+ 114  OP515250    0.00%    passed     99.99%
+ 115  OP515251    0.00%    passed     99.95%
+ 116  OP515252    0.00%    passed     99.94%
+ 117  OP515253    0.00%    passed     99.88%
+ 118  OP515254    0.00%    passed     99.99%
+ 119  OP515255    0.00%    passed     99.99%
+ 120  OP515256    0.00%    passed     99.96%
+ 121  OP515257    0.00%    passed     99.84%
+ 122  OP515258    0.00%    passed     99.86%
+ 123  OP515259    0.00%    passed     99.88%
+ 124  OP515260    0.00%    passed     99.31%
+ 125  OP515261    0.00%    passed     99.99%
+ 126  OP515262    0.00%    passed     99.85%
+ 127  OP515263    0.00%    passed     99.94%
+ 128  OP515264    0.00%    passed     99.39%
+ 129  OP515265    0.00%    passed     99.71%
+ 130  OP515266    0.00%    passed     99.85%
+ 131  OP515267    0.00%    passed     99.96%
+ 132  OP515268    0.00%    passed     99.77%
+ 133  OP515269    0.00%    passed     99.99%
+ 134  OP515270    0.00%    passed     99.84%
+ 135  OP515271    0.00%    passed     99.99%
+ 136  OP515272    0.00%    passed     99.96%
+ 137  OP515273    0.00%    passed     99.99%
+ 138  OP515274    0.00%    passed     97.77%
+ 139  OP515275    0.00%    passed     99.94%
+ 140  OP515276    0.00%    passed     99.99%
+ 141  OP515277    0.00%    passed     99.71%
+ 142  OP515278    0.00%    passed     99.96%
+ 143  OP515279    0.00%    passed     99.77%
+ 144  OP515280    0.00%    passed     99.69%
+ 145  OP515281    0.00%    passed     99.17%
+ 146  OP515282    0.00%    passed     98.28%
+ 147  OP515283    0.00%    passed     99.88%
+ 148  OP515284    0.00%    passed     99.85%
+ 149  OP515285    0.00%    passed     99.84%
+ 150  OP515286    0.00%    passed     99.10%
+ 151  OP515287    0.00%    passed     99.93%
+ 152  OP515288    0.00%    passed     99.17%
+ 153  OP515289    0.00%    passed     99.99%
+ 154  OP515290    0.00%    passed     99.84%
+ 155  OP515291    0.00%    passed     99.99%
+ 156  OP515292    0.00%    passed     99.95%
+ 157  OP515293    0.00%    passed     99.85%
+ 158  OP515294    0.00%    passed     99.85%
+ 159  OP515295    0.00%    passed     99.99%
+ 160  OP515296    0.00%    passed     99.39%
+ 161  OP515297    0.00%    passed     98.28%
+ 162  OP515298    0.00%    passed     99.94%
+ 163  OP515299    0.00%    passed     99.88%
+ 164  OP515300    0.00%    passed     99.96%
+ 165  OP515301    0.00%    passed     99.95%
+ 166  OP515302    0.00%    passed     99.99%
+ 167  OP515303    0.00%    passed     99.39%
+ 168  OP515304    0.00%    passed     99.46%
+ 169  OP515305    0.00%    passed     99.99%
+ 170  OP515306    0.00%    passed     99.94%
+ 171  OP515307    0.00%    passed     99.99%
+ 172  OP515308    0.00%    passed     99.39%
+ 173  OP515309    0.00%    passed     99.96%
+ 174  OP515310    0.00%    passed     99.99%
+ 175  OP515311    0.00%    passed     99.98%
+ 176  OP515312    0.00%    passed     99.99%
+ 177  OP515313    0.00%    passed     99.39%
+ 178  OP515314    0.00%    passed     99.96%
+ 179  OP515315    0.00%    passed     99.17%
+ 180  OP515316    0.00%    passed     99.08%
+ 181  OP515317    0.00%    passed     99.68%
+ 182  OP515318    0.00%    passed     99.98%
+ 183  OP515319    0.00%    passed     99.84%
+ 184  OP515320    0.00%    passed     98.56%
+ 185  OP515321    0.00%    passed     99.53%
+ 186  OP515322    0.00%    passed     99.72%
+ 187  OP515323    0.00%    passed     99.94%
+ 188  OP515324    0.00%    passed     99.63%
+ 189  OP515325    0.00%    passed     99.45%
+ 190  OP515326    0.00%    passed     99.99%
+ 191  OP515327    0.00%    passed     99.96%
+ 192  OP515328    0.00%    passed     99.95%
+ 193  OP515329    0.00%    passed     99.85%
+ 194  OP515330    0.00%    passed     99.99%
+ 195  OP515331    0.00%    passed     98.56%
+ 196  OP515332    0.00%    passed     99.94%
+ 197  OP515333    0.00%    passed     99.39%
+ 198  OP515334    0.00%    passed     99.94%
+ 199  OP515335    0.00%    passed     99.53%
+ 200  OP515336    0.00%    passed     99.88%
+ 201  OP515337    0.00%    passed     99.71%
+ 202  OP515338    0.00%    passed     99.96%
+ 203  OP515339    0.00%    passed     98.89%
+ 204  OP515340    0.00%    passed     99.99%
+ 205  OP515341    0.00%    passed     99.85%
+ 206  OP515342    0.00%    passed     99.76%
+ 207  OP515343    0.00%    passed     99.80%
+ 208  OP515344    0.00%    passed     99.37%
+ 209  OP515345    0.00%    passed     99.39%
+****  TOTAL       0.00%  0 sequences failed composition chi2 test (p-value<5%; df=3)
+NOTE: KX148251 is identical to EU086168 but kept for subsequent analysis
+NOTE: OP515166 is identical to OP515150 but kept for subsequent analysis
+NOTE: OP515168 is identical to OP515152 but kept for subsequent analysis
+NOTE: OP515170 is identical to OP515153 but kept for subsequent analysis
+NOTE: OP515164 is identical to OP515156 but kept for subsequent analysis
+NOTE: OP515212 is identical to OP515163 but kept for subsequent analysis
+NOTE: OP515191 is identical to OP515165 but kept for subsequent analysis
+NOTE: OP515331 is identical to OP515171 but kept for subsequent analysis
+NOTE: OP515243 is identical to OP515182 but kept for subsequent analysis
+NOTE: OP515227 is identical to OP515189 but kept for subsequent analysis
+NOTE: OP515204 is identical to OP515192 but kept for subsequent analysis
+NOTE: OP515197 is identical to OP515193 but kept for subsequent analysis
+NOTE: OP515238 is identical to OP515205 but kept for subsequent analysis
+NOTE: OP515322 is identical to OP515211 but kept for subsequent analysis
+NOTE: OP515281 is identical to OP515216 but kept for subsequent analysis
+NOTE: OP515274 is identical to OP515218 but kept for subsequent analysis
+NOTE: OP515261 is identical to OP515220 but kept for subsequent analysis
+NOTE: OP515258 is identical to OP515221 but kept for subsequent analysis
+NOTE: OP515257 is identical to OP515222 but kept for subsequent analysis
+NOTE: OP515260 is identical to OP515230 but kept for subsequent analysis
+NOTE: OP515289 is identical to OP515234 but kept for subsequent analysis
+NOTE: OP515273 is identical to OP515246 but kept for subsequent analysis
+NOTE: OP515271 is identical to OP515254 but kept for subsequent analysis
+NOTE: OP515309 is identical to OP515256 but kept for subsequent analysis
+NOTE: OP515277 is identical to OP515265 but kept for subsequent analysis
+NOTE: OP515279 is identical to OP515268 but kept for subsequent analysis
+NOTE: OP515298 is identical to OP515275 but kept for subsequent analysis
+NOTE: OP515297 is identical to OP515282 but kept for subsequent analysis
+NOTE: OP515332 is identical to OP515306 but kept for subsequent analysis
+NOTE: 44 identical sequences (see below) will be ignored for subsequent analysis
+NOTE: OP515174 (identical to OP515150) is ignored but added at the end
+NOTE: OP515195 (identical to OP515150) is ignored but added at the end
+NOTE: OP515264 (identical to OP515152) is ignored but added at the end
+NOTE: OP515308 (identical to OP515152) is ignored but added at the end
+NOTE: OP515313 (identical to OP515152) is ignored but added at the end
+NOTE: OP515305 (identical to OP515153) is ignored but added at the end
+NOTE: OP515330 (identical to OP515153) is ignored but added at the end
+NOTE: OP515177 (identical to OP515156) is ignored but added at the end
+NOTE: OP515184 (identical to OP515156) is ignored but added at the end
+NOTE: OP515202 (identical to OP515156) is ignored but added at the end
+NOTE: OP515206 (identical to OP515156) is ignored but added at the end
+NOTE: OP515208 (identical to OP515156) is ignored but added at the end
+NOTE: OP515217 (identical to OP515156) is ignored but added at the end
+NOTE: OP515219 (identical to OP515156) is ignored but added at the end
+NOTE: OP515239 (identical to OP515156) is ignored but added at the end
+NOTE: OP515253 (identical to OP515156) is ignored but added at the end
+NOTE: OP515259 (identical to OP515156) is ignored but added at the end
+NOTE: OP515283 (identical to OP515156) is ignored but added at the end
+NOTE: OP515299 (identical to OP515156) is ignored but added at the end
+NOTE: OP515336 (identical to OP515156) is ignored but added at the end
+NOTE: OP515213 (identical to OP515163) is ignored but added at the end
+NOTE: OP515249 (identical to OP515163) is ignored but added at the end
+NOTE: OP515284 (identical to OP515163) is ignored but added at the end
+NOTE: OP515293 (identical to OP515163) is ignored but added at the end
+NOTE: OP515196 (identical to OP515165) is ignored but added at the end
+NOTE: OP515207 (identical to OP515165) is ignored but added at the end
+NOTE: OP515251 (identical to OP515189) is ignored but added at the end
+NOTE: OP515292 (identical to OP515189) is ignored but added at the end
+NOTE: OP515301 (identical to OP515189) is ignored but added at the end
+NOTE: OP515199 (identical to OP515193) is ignored but added at the end
+NOTE: OP515245 (identical to OP515205) is ignored but added at the end
+NOTE: OP515250 (identical to OP515205) is ignored but added at the end
+NOTE: OP515269 (identical to OP515205) is ignored but added at the end
+NOTE: OP515276 (identical to OP515205) is ignored but added at the end
+NOTE: OP515295 (identical to OP515205) is ignored but added at the end
+NOTE: OP515288 (identical to OP515216) is ignored but added at the end
+NOTE: OP515315 (identical to OP515216) is ignored but added at the end
+NOTE: OP515312 (identical to OP515220) is ignored but added at the end
+NOTE: OP515270 (identical to OP515222) is ignored but added at the end
+NOTE: OP515285 (identical to OP515222) is ignored but added at the end
+NOTE: OP515291 (identical to OP515246) is ignored but added at the end
+NOTE: OP515307 (identical to OP515246) is ignored but added at the end
+NOTE: OP515310 (identical to OP515254) is ignored but added at the end
+NOTE: OP515326 (identical to OP515254) is ignored but added at the end
+
+For your convenience alignment with unique sequences printed to other_outbreaks/Cambodia_N.fasta.uniqueseq.phy
+
+
+Create initial parsimony tree by phylogenetic likelihood library (PLL)... 0.005 seconds
+NOTE: ModelFinder requires 12 MB RAM!
+ModelFinder will test 286 DNA models (sample size: 1353) ...
+ No. Model         -LnL         df  AIC          AICc         BIC
+  1  JC            4414.422     327 9482.843     9692.123     11186.539
+  2  JC+I          4390.705     328 9437.409     9648.175     11146.315
+  3  JC+G4         4391.624     328 9439.247     9650.013     11148.153
+  4  JC+I+G4       4391.629     329 9441.257     9653.515     11155.373
+  5  JC+R2         4392.380     329 9442.759     9655.017     11156.875
+  6  JC+R3         4392.327     331 9446.654     9661.917     11171.190
+ 14  F81+F         4405.120     330 9470.240     9683.998     11189.566
+ 15  F81+F+I       4381.812     331 9425.625     9640.888     11150.161
+ 16  F81+F+G4      4382.725     331 9427.449     9642.713     11151.986
+ 17  F81+F+I+G4    4382.710     332 9429.419     9646.195     11159.165
+ 18  F81+F+R2      4383.180     332 9430.361     9647.137     11160.107
+ 19  F81+F+R3      4383.127     334 9434.254     9654.077     11174.421
+ 27  K2P           4229.218     328 9114.435     9325.201     10823.341
+ 28  K2P+I         4205.303     329 9068.606     9280.864     10782.722
+ 29  K2P+G4        4206.195     329 9070.389     9282.647     10784.505
+ 30  K2P+I+G4      4206.206     330 9072.412     9286.170     10791.739
+ 31  K2P+R2        4206.582     330 9073.165     9286.922     10792.491
+ 32  K2P+R3        4206.488     332 9076.976     9293.753     10806.723
+ 40  HKY+F         4219.612     331 9101.223     9316.487     10825.760
+ 41  HKY+F+I       4195.691     332 9055.382     9272.158     10785.128
+ 42  HKY+F+G4      4196.553     332 9057.107     9273.883     10786.853
+ 43  HKY+F+I+G4    4196.552     333 9059.104     9277.400     10794.060
+ 44  HKY+F+R2      4196.860     333 9059.719     9278.015     10794.676
+ 45  HKY+F+R3      4196.764     335 9063.528     9284.885     10808.905
+ 53  TNe           4227.581     329 9113.162     9325.420     10827.278
+ 54  TNe+I         4204.186     330 9068.371     9282.129     10787.698
+ 55  TNe+G4        4205.035     330 9070.070     9283.827     10789.396
+ 56  TNe+I+G4      4205.027     331 9072.054     9287.318     10796.591
+ 57  TNe+R2        4205.212     331 9072.425     9287.688     10796.961
+ 58  TNe+R3        4205.138     333 9076.276     9294.572     10811.232
+ 66  TN+F          4215.448     332 9094.896     9311.673     10824.643
+ 67  TN+F+I        4192.494     333 9050.989     9269.285     10785.945
+ 68  TN+F+G4       4193.328     333 9052.655     9270.952     10787.612
+ 69  TN+F+I+G4     4193.291     334 9054.582     9274.406     10794.749
+ 70  TN+F+R2       4193.412     334 9054.825     9274.648     10794.991
+ 71  TN+F+R3       4193.362     336 9058.724     9281.621     10809.310
+ 79  K3P           4227.974     329 9113.949     9326.207     10828.065
+ 80  K3P+I         4204.046     330 9068.091     9281.849     10787.417
+ 81  K3P+G4        4204.939     330 9069.878     9283.635     10789.204
+ 82  K3P+I+G4      4204.944     331 9071.888     9287.152     10796.424
+ 83  K3P+R2        4205.109     331 9072.219     9287.482     10796.755
+ 84  K3P+R3        4205.044     333 9076.089     9294.385     10811.045
+ 92  K3Pu+F        4218.265     332 9100.531     9317.307     10830.277
+ 93  K3Pu+F+I      4194.346     333 9054.692     9272.988     10789.648
+ 94  K3Pu+F+G4     4195.207     333 9056.413     9274.709     10791.370
+ 95  K3Pu+F+I+G4   4195.198     334 9058.396     9278.219     10798.563
+ 96  K3Pu+F+R2     4195.339     334 9058.678     9278.501     10798.844
+ 97  K3Pu+F+R3     4195.286     336 9062.572     9285.470     10813.159
+105  TPM2+F        4215.868     332 9095.735     9312.512     10825.482
+106  TPM2+F+I      4191.668     333 9049.336     9267.632     10784.293
+107  TPM2+F+G4     4192.571     333 9051.142     9269.438     10786.098
+108  TPM2+F+I+G4   4192.575     334 9053.150     9272.973     10793.316
+109  TPM2+F+R2     4192.700     334 9053.400     9273.223     10793.566
+110  TPM2+F+R3     4192.653     336 9057.305     9280.203     10807.892
+118  TPM2u+F       4215.872     332 9095.744     9312.521     10825.491
+119  TPM2u+F+I     4191.672     333 9049.345     9267.641     10784.301
+120  TPM2u+F+G4    4192.575     333 9051.151     9269.447     10786.107
+121  TPM2u+F+I+G4  4192.577     334 9053.155     9272.978     10793.321
+122  TPM2u+F+R2    4192.677     334 9053.355     9273.178     10793.521
+123  TPM2u+F+R3    4192.641     336 9057.282     9280.179     10807.868
+131  TPM3+F        4219.044     332 9102.089     9318.865     10831.835
+132  TPM3+F+I      4195.094     333 9056.188     9274.485     10791.145
+133  TPM3+F+G4     4195.957     333 9057.914     9276.211     10792.871
+134  TPM3+F+I+G4   4195.943     334 9059.886     9279.709     10800.053
+135  TPM3+F+R2     4196.017     334 9060.034     9279.858     10800.201
+136  TPM3+F+R3     4195.995     336 9063.990     9286.888     10814.577
+144  TPM3u+F       4219.048     332 9102.096     9318.873     10831.843
+145  TPM3u+F+I     4195.097     333 9056.195     9274.491     10791.151
+146  TPM3u+F+G4    4195.960     333 9057.921     9276.217     10792.877
+147  TPM3u+F+I+G4  4195.945     334 9059.889     9279.712     10800.056
+148  TPM3u+F+R2    4196.005     334 9060.010     9279.834     10800.177
+149  TPM3u+F+R3    4195.991     336 9063.981     9286.879     10814.568
+157  TIMe          4226.342     330 9112.684     9326.441     10832.010
+158  TIMe+I        4202.934     331 9067.867     9283.131     10792.404
+159  TIMe+G4       4203.785     331 9069.570     9284.834     10794.107
+160  TIMe+I+G4     4203.763     332 9071.527     9288.303     10801.273
+161  TIMe+R2       4203.779     332 9071.557     9288.334     10801.304
+162  TIMe+R3       4203.778     334 9075.556     9295.379     10815.722
+170  TIM+F         4214.112     333 9094.223     9312.520     10829.180
+171  TIM+F+I       4191.162     334 9050.324     9270.148     10790.491
+172  TIM+F+G4      4191.995     334 9051.990     9271.813     10792.156
+173  TIM+F+I+G4    4191.943     335 9053.886     9275.243     10799.263
+174  TIM+F+R2      4191.957     335 9053.913     9275.270     10799.290
+175  TIM+F+R3      4191.956     337 9057.911     9282.356     10813.708
+183  TIM2e         4223.200     330 9106.400     9320.157     10825.726
+184  TIM2e+I       4199.309     331 9060.619     9275.882     10785.155
+185  TIM2e+G4      4200.186     331 9062.371     9277.635     10786.908
+186  TIM2e+I+G4    4200.182     332 9064.364     9281.141     10794.111
+187  TIM2e+R2      4200.196     332 9064.392     9281.168     10794.138
+188  TIM2e+R3      4200.192     334 9068.384     9288.207     10808.550
+196  TIM2+F        4211.721     333 9089.442     9307.739     10824.399
+197  TIM2+F+I      4188.482     334 9044.964     9264.787     10785.131
+198  TIM2+F+G4     4189.342     334 9046.684     9266.507     10786.851
+199  TIM2+F+I+G4   4189.300     335 9048.601     9269.958     10793.978
+200  TIM2+F+R2     4189.306     335 9048.612     9269.969     10793.989
+201  TIM2+F+R3     4189.304     337 9052.608     9277.053     10808.405
+209  TIM3e         4227.406     330 9114.812     9328.570     10834.139
+210  TIM3e+I       4204.021     331 9070.042     9285.306     10794.579
+211  TIM3e+G4      4204.876     331 9071.751     9287.015     10796.288
+212  TIM3e+I+G4    4204.844     332 9073.687     9290.464     10803.434
+213  TIM3e+R2      4204.846     332 9073.692     9290.469     10803.439
+214  TIM3e+R3      4204.845     334 9077.689     9297.512     10817.856
+222  TIM3+F        4214.890     333 9095.781     9314.077     10830.738
+223  TIM3+F+I      4191.895     334 9051.789     9271.612     10791.956
+224  TIM3+F+G4     4192.728     334 9053.455     9273.278     10793.622
+225  TIM3+F+I+G4   4192.668     335 9055.336     9276.693     10800.712
+226  TIM3+F+R2     4192.675     335 9055.351     9276.708     10800.728
+227  TIM3+F+R3     4192.675     337 9059.349     9283.794     10815.146
+235  TVMe          4223.286     331 9108.571     9323.835     10833.108
+236  TVMe+I        4198.858     332 9061.717     9278.493     10791.463
+237  TVMe+G4       4199.790     332 9063.580     9280.356     10793.326
+238  TVMe+I+G4     4199.793     333 9065.586     9283.883     10800.543
+239  TVMe+R2       4199.815     333 9065.629     9283.926     10800.586
+240  TVMe+R3       4199.810     335 9069.621     9290.978     10814.997
+248  TVM+F         4213.932     334 9095.864     9315.687     10836.031
+249  TVM+F+I       4189.715     335 9049.430     9270.787     10794.806
+250  TVM+F+G4      4190.621     335 9051.243     9272.600     10796.619
+251  TVM+F+I+G4    4190.602     336 9053.203     9276.101     10803.790
+252  TVM+F+R2      4190.624     336 9053.248     9276.146     10803.835
+253  TVM+F+R3      4190.621     338 9057.241     9283.241     10818.248
+261  SYM           4221.635     332 9107.270     9324.047     10837.017
+262  SYM+I         4197.756     333 9061.511     9279.807     10796.468
+263  SYM+G4        4198.642     333 9063.284     9281.580     10798.240
+264  SYM+I+G4      4198.624     334 9065.249     9285.072     10805.415
+265  SYM+R2        4198.616     334 9065.231     9285.054     10805.398
+266  SYM+R3        4198.614     336 9069.228     9292.125     10819.815
+274  GTR+F         4209.765     335 9089.530     9310.887     10834.907
+275  GTR+F+I       4186.504     336 9045.008     9267.905     10795.594
+276  GTR+F+G4      4187.367     336 9046.734     9269.631     10797.320
+277  GTR+F+I+G4    4187.310     337 9048.620     9273.065     10804.417
+278  GTR+F+R2      4187.307     337 9048.614     9273.060     10804.411
+279  GTR+F+R3      4187.307     339 9052.614     9280.175     10818.831
+Akaike Information Criterion:           TIM2+F+I
+Corrected Akaike Information Criterion: TIM2+F+I
+Bayesian Information Criterion:         K2P+I
+Best-fit model: K2P+I chosen according to BIC
+
+All model information printed to other_outbreaks/Cambodia_N.fasta.model.gz
+CPU time for ModelFinder: 4.240 seconds (0h:0m:4s)
+Wall-clock time for ModelFinder: 4.273 seconds (0h:0m:4s)
+
+NOTE: 1 MB RAM (0 GB) is required!
+Estimate model parameters (epsilon = 0.100)
+1. Initial log-likelihood: -4395.107
+2. Current log-likelihood: -4205.320
+Optimal log-likelihood: -4205.303
+Rate parameters:  A-C: 1.00000  A-G: 13.12619  A-T: 1.00000  C-G: 1.00000  C-T: 13.12619  G-T: 1.00000
+Base frequencies:  A: 0.250  C: 0.250  G: 0.250  T: 0.250
+Proportion of invariable sites: 0.584
+Parameters optimization took 2 rounds (0.030 sec)
+Computing ML distances based on estimated model parameters... 0.058 sec
+Computing BIONJ tree...
+0.011 seconds
+Log-likelihood of BIONJ tree: -4200.607
+--------------------------------------------------------------------
+|             INITIALIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+Generating 98 parsimony trees... 0.404 second
+Computing log-likelihood of 98 initial trees ... 0.666 seconds
+Current best score: -4200.396
+
+Do NNI search on 20 best initial trees
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 1: -4200.386
+BETTER TREE FOUND at iteration 2: -4200.386
+BETTER TREE FOUND at iteration 10: -4200.386
+Iteration 10 / LogL: -4200.386 / Time: 0h:0m:1s
+BETTER TREE FOUND at iteration 14: -4200.386
+Iteration 20 / LogL: -4200.386 / Time: 0h:0m:1s
+Finish initializing candidate tree set (20)
+Current best tree score: -4200.386 / CPU time: 1.583
+Number of iterations: 20
+--------------------------------------------------------------------
+|               OPTIMIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+BETTER TREE FOUND at iteration 22: -4200.385
+Iteration 30 / LogL: -4200.386 / Time: 0h:0m:2s (0h:0m:7s left)
+BETTER TREE FOUND at iteration 32: -4200.384
+Iteration 40 / LogL: -4201.754 / Time: 0h:0m:3s (0h:0m:7s left)
+BETTER TREE FOUND at iteration 44: -4200.382
+Iteration 50 / LogL: -4200.384 / Time: 0h:0m:3s (0h:0m:7s left)
+Iteration 60 / LogL: -4200.385 / Time: 0h:0m:4s (0h:0m:6s left)
+Iteration 70 / LogL: -4239.551 / Time: 0h:0m:5s (0h:0m:5s left)
+BETTER TREE FOUND at iteration 76: -4200.382
+BETTER TREE FOUND at iteration 80: -4200.381
+Iteration 80 / LogL: -4200.381 / Time: 0h:0m:5s (0h:0m:7s left)
+Iteration 90 / LogL: -4217.149 / Time: 0h:0m:6s (0h:0m:6s left)
+BETTER TREE FOUND at iteration 97: -4200.381
+BETTER TREE FOUND at iteration 99: -4200.378
+Iteration 100 / LogL: -4239.026 / Time: 0h:0m:7s (0h:0m:7s left)
+BETTER TREE FOUND at iteration 102: -4200.375
+Iteration 110 / LogL: -4204.040 / Time: 0h:0m:8s (0h:0m:6s left)
+Iteration 120 / LogL: -4205.945 / Time: 0h:0m:8s (0h:0m:6s left)
+Iteration 130 / LogL: -4200.383 / Time: 0h:0m:9s (0h:0m:5s left)
+Iteration 140 / LogL: -4200.377 / Time: 0h:0m:10s (0h:0m:4s left)
+Iteration 150 / LogL: -4200.377 / Time: 0h:0m:10s (0h:0m:3s left)
+Iteration 160 / LogL: -4200.381 / Time: 0h:0m:11s (0h:0m:3s left)
+Iteration 170 / LogL: -4205.084 / Time: 0h:0m:12s (0h:0m:2s left)
+Iteration 180 / LogL: -4200.377 / Time: 0h:0m:13s (0h:0m:1s left)
+BETTER TREE FOUND at iteration 185: -4200.374
+Iteration 190 / LogL: -4200.375 / Time: 0h:0m:13s (0h:0m:6s left)
+Iteration 200 / LogL: -4211.157 / Time: 0h:0m:14s (0h:0m:6s left)
+Iteration 210 / LogL: -4200.379 / Time: 0h:0m:15s (0h:0m:5s left)
+BETTER TREE FOUND at iteration 212: -4200.374
+Iteration 220 / LogL: -4200.378 / Time: 0h:0m:15s (0h:0m:6s left)
+Iteration 230 / LogL: -4200.382 / Time: 0h:0m:16s (0h:0m:5s left)
+Iteration 240 / LogL: -4200.377 / Time: 0h:0m:17s (0h:0m:5s left)
+Iteration 250 / LogL: -4200.386 / Time: 0h:0m:18s (0h:0m:4s left)
+Iteration 260 / LogL: -4200.379 / Time: 0h:0m:18s (0h:0m:3s left)
+Iteration 270 / LogL: -4206.142 / Time: 0h:0m:19s (0h:0m:3s left)
+BETTER TREE FOUND at iteration 272: -4200.374
+Iteration 280 / LogL: -4200.379 / Time: 0h:0m:20s (0h:0m:6s left)
+Iteration 290 / LogL: -4200.377 / Time: 0h:0m:20s (0h:0m:5s left)
+Iteration 300 / LogL: -4217.225 / Time: 0h:0m:21s (0h:0m:5s left)
+Iteration 310 / LogL: -4200.381 / Time: 0h:0m:22s (0h:0m:4s left)
+Iteration 320 / LogL: -4200.376 / Time: 0h:0m:23s (0h:0m:3s left)
+BETTER TREE FOUND at iteration 326: -4200.372
+Iteration 330 / LogL: -4210.563 / Time: 0h:0m:23s (0h:0m:6s left)
+Iteration 340 / LogL: -4205.937 / Time: 0h:0m:24s (0h:0m:6s left)
+BETTER TREE FOUND at iteration 350: -4200.372
+Iteration 350 / LogL: -4200.372 / Time: 0h:0m:25s (0h:0m:7s left)
+Iteration 360 / LogL: -4219.808 / Time: 0h:0m:25s (0h:0m:6s left)
+Iteration 370 / LogL: -4200.381 / Time: 0h:0m:26s (0h:0m:5s left)
+Iteration 380 / LogL: -4200.375 / Time: 0h:0m:27s (0h:0m:5s left)
+Iteration 390 / LogL: -4200.382 / Time: 0h:0m:28s (0h:0m:4s left)
+Iteration 400 / LogL: -4204.036 / Time: 0h:0m:28s (0h:0m:3s left)
+Iteration 410 / LogL: -4200.376 / Time: 0h:0m:29s (0h:0m:2s left)
+Iteration 420 / LogL: -4200.376 / Time: 0h:0m:30s (0h:0m:2s left)
+Iteration 430 / LogL: -4278.927 / Time: 0h:0m:31s (0h:0m:1s left)
+Iteration 440 / LogL: -4200.378 / Time: 0h:0m:31s (0h:0m:0s left)
+Iteration 450 / LogL: -4206.463 / Time: 0h:0m:32s (0h:0m:0s left)
+TREE SEARCH COMPLETED AFTER 451 ITERATIONS / Time: 0h:0m:32s
+
+--------------------------------------------------------------------
+|                    FINALIZING TREE SEARCH                        |
+--------------------------------------------------------------------
+Performs final model parameters optimization
+Estimate model parameters (epsilon = 0.010)
+1. Initial log-likelihood: -4200.372
+Optimal log-likelihood: -4200.372
+Rate parameters:  A-C: 1.00000  A-G: 13.13450  A-T: 1.00000  C-G: 1.00000  C-T: 13.13450  G-T: 1.00000
+Base frequencies:  A: 0.250  C: 0.250  G: 0.250  T: 0.250
+Proportion of invariable sites: 0.584
+Parameters optimization took 1 rounds (0.007 sec)
+BEST SCORE FOUND : -4200.372
+Total tree length: 0.225
+
+Total number of iterations: 451
+CPU time used for tree search: 32.397 sec (0h:0m:32s)
+Wall-clock time used for tree search: 32.506 sec (0h:0m:32s)
+Total CPU time used: 32.515 sec (0h:0m:32s)
+Total wall-clock time used: 32.642 sec (0h:0m:32s)
+
+Analysis results written to: 
+  IQ-TREE report:                other_outbreaks/Cambodia_N.fasta.iqtree
+  Maximum-likelihood tree:       other_outbreaks/Cambodia_N.fasta.treefile
+  Likelihood distances:          other_outbreaks/Cambodia_N.fasta.mldist
+  Screen log file:               other_outbreaks/Cambodia_N.fasta.log
+
+Date and Time: Tue May 27 16:36:27 2025

@@ -1,8 +1,7 @@
 library(seqinr)
 
-#R0s = c(1.05,2,3,8)
-#R0s = c(1.5, 4, 6)
-R0s = c(1.7)
+R0s = c(1,1.05,1.2,1.5,1.7,2,3,4,5,6)
+
 max = 2000 #no. cases reached at generation that simulation cuts off at
 min = 1000 #minimum number of cases in outbreak
 
@@ -16,7 +15,8 @@ for(R0 in R0s){
     outbreak = data.frame(caseID = 1,
                           parentID = 0)
     last_gen = c(1)
-    while(nrow(outbreak) < max & length(last_gen) != 0){
+    no_gens = 0
+    while((nrow(outbreak) < max | no_gens < 5 ) & length(last_gen) != 0){
        for(i in last_gen){
             offspring = rpois(1, lambda = R0)
             if(offspring > 0){
@@ -29,12 +29,12 @@ for(R0 in R0s){
             }
           }
           last_gen = outbreak$caseID[outbreak$caseID > max(last_gen)]
-          
+          no_gens = no_gens + 1
         }
       
     if(nrow(outbreak) > min){
       Z = 1
-      initialSeq = paste0(rep("A", 10000), collapse = "")
+      initialSeq = paste0(rep("A", 15000), collapse = "")
       outbreak$sequence = NA
       outbreak$sequence[outbreak$caseID == 1] = initialSeq
     
