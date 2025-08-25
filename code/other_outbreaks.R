@@ -57,3 +57,10 @@ ggplot(data, aes(fill=name, y=as.numeric(value), x=Outbreak)) +
   theme_bw() + ylab("count")+
   scale_fill_viridis_d(name = "")+
   coord_flip()
+
+names = c()
+for(i in 1:tips[1]){
+  names = append(names, str_split(cambodia_all$tip.label[i], pattern = "_")[[1]][1])
+}
+names = names[order(names)]
+paste0(names, collapse = ", ")
