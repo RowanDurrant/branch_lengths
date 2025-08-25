@@ -1,33 +1,33 @@
 library(ape)
+library(tidyr)
+library(ggplot2)
+library(ggbreak)
+library("scales")
+
 generation_interval = 32/365 #Mike's GI estimate
 
-sub_rate = 0.0003 #Philippines rate?
 sub_rate_siaya = 1.2721E-3 #tempest estimate
-sub_rate_SEA = 3.064*10^-4
-sub_rate_el_pedregal = 6.307E-4
+sub_rate_cambodia = 2.982*10^-4 #from BEAST log file
+sub_rate_el_pedregal = 6.307E-4 #tempest estimate
 
 MR = c()
-MR[c(1,2,3)] = generation_interval*sub_rate_SEA
-MR[4] = generation_interval*sub_rate_siaya
-MR[5] = generation_interval*sub_rate_el_pedregal
+MR[1] = generation_interval*sub_rate_cambodia
+MR[2] = generation_interval*sub_rate_siaya
+MR[3] = generation_interval*sub_rate_el_pedregal
 
-cambodia_N = read.tree("other_outbreaks/Cambodia_N.fasta.treefile")
-cambodia_all = read.tree("other_outbreaks/Cambodia_all.fasta.treefile")
-cambodia_WGS = read.tree("other_outbreaks/Cambodia_WGS.fasta.treefile")
+cambodia_all = read.tree("other_outbreaks/Cambodia_aligned.fasta.treefile")
 siaya = read.tree("other_outbreaks/siaya_af1a_c1.fasta.treefile")
 elpedregal = read.tree("other_outbreaks/el_pedregal.fasta.treefile")
 
-mean_branchlength[1] = mean(cambodia_N$edge.length)
-mean_branchlength[2] = mean(cambodia_all$edge.length)
-mean_branchlength[3] = mean(cambodia_WGS$edge.length)
-mean_branchlength[4] = mean(siaya$edge.length)
-mean_branchlength[5] = mean(elpedregal$edge.length)
+mean_branchlength = c()
+mean_branchlength[1] = mean(cambodia_all$edge.length)
+mean_branchlength[2] = mean(siaya$edge.length)
+mean_branchlength[3] = mean(elpedregal$edge.length)
 
-tips[1] = length(cambodia_N$tip.label)
-tips[2] = length(cambodia_all$tip.label)
-tips[3] = length(cambodia_WGS$tip.label)
-tips[4] = length(siaya$tip.label)
-tips[5] = length(elpedregal$tip.label)
+tips =c()
+tips[1] = length(cambodia_all$tip.label)
+tips[2] = length(siaya$tip.label)
+tips[3] = length(elpedregal$tip.label)
 
 f = function(p, m = MR[i], 
              S = tips[i], L = mean_branchlength[i]){
@@ -40,10 +40,20 @@ for(i in 1:length(tips)){
   prop_ests[i] = tryCatch(uniroot(f, c(0,1.5))$root, error=function(err) NA)
 }
 
-tips[1]/prop_ests[1] #Cambodia N:
-tips[2]/prop_ests[2] #Cambodia all:
-tips[3]/prop_ests[3] #Cambodia WGS:
-tips[4]/prop_ests[4] #Siaya: 3630; 0.004408
-tips[5]/prop_ests[5] #El Pedregal: 119; 0.084
+tips[1]/prop_ests[1] #Cambodia all: 1,001,792; 0.00035
+tips[2]/prop_ests[2] #Siaya: 3,630; 0.00441
+tips[3]/prop_ests[3] #El Pedregal: 119; 0.08411
 
-paste(cambodia_all$tip.label, collapse = ", ")
+Outbreak = c("Romblon,\nPhilippines", "Siaya,\nKenya", "El Pedregal,\nPeru", "Cambodia")
+Sequences = c(24, 16, 10, 351)
+Cases = c(139, 3630, 119, 1001792) - Sequences
+
+data = as.data.frame(cbind(Outbreak, Sequences, Cases))
+data = pivot_longer(data, cols = c(Sequences, Cases))
+
+ggplot(data, aes(fill=name, y=as.numeric(value), x=Outbreak)) + 
+  geom_bar(position="stack", stat="identity") +
+  scale_y_break(c(360,3000))+scale_y_break(c(4000,1001000))+
+  theme_bw() + ylab("count")+
+  scale_fill_viridis_d(name = "")+
+  coord_flip()

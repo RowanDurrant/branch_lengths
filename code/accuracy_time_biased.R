@@ -115,11 +115,10 @@ p1 = ggplot(df_accuracy_limited, aes(x = as.numeric(proportion_seqd_all),
              colour = as.factor(outbreak_year)))+
   scale_color_viridis_d()+
   geom_hline(yintercept = 1) + 
-  geom_point(alpha = 0.5, size = 2) + theme_bw() +
+  geom_point(alpha = 0.6, size = 2) + theme_bw() +
   scale_y_continuous(trans = log_trans(), 
-                     breaks = c(1/256,1/64,1/16,1/4,1,4,16,64,256,1024,4096,
-                                16384,65536,262144),
-                     limits = c(1/8, 40),
+                     breaks = c(1/4,1/2,1,2,4,8,16,32,64),
+                     limits = c(1/4, 40),
                      labels = scales::comma
   )+
   xlab("True proportion sequenced") + ylab("Accuracy (ratio, log scaled)")+ 

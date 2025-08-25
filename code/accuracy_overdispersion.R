@@ -5,13 +5,14 @@ library(ape)
 library(scales)
 set.seed(745)
 
+source("code/accuracy_time_biased.R")
+
 #how many different proportions of cases to sequence 
 proportions = c(0.01, 0.02, 0.05, 0.07, 0.1,
                 0.15, 0.2, 0.25, 0.3, 0.4, 0.5,
                 0.6, 0.7, 0.8, 0.9)
 
 #variables
-perTimeRate = 2*10^-4 #subs/site/year
 R0 = 1.7
 nbinom_sizes = c(0.1,1,10)
 
@@ -107,7 +108,7 @@ df_accuracy = data.frame(cbind(outbreak_id,
 
 df_accuracy_limited = na.omit(df_accuracy)
 
-p1 = ggplot(df_accuracy_limited, aes(x = as.numeric(proportion_seqd_all),
+p2 = ggplot(df_accuracy_limited, aes(x = as.numeric(proportion_seqd_all),
                                      y = as.numeric(accuracy_ratio_uniroot),
                                      colour = as.factor(nbinom_size)))+
   scale_color_viridis_d()+
@@ -122,7 +123,7 @@ p1 = ggplot(df_accuracy_limited, aes(x = as.numeric(proportion_seqd_all),
   labs(colour = "Negative binomial\nsize parameter")+
   theme(legend.position = "none")
 
-p1
+p2
 
 dat <- data.frame(offspring = 0:10,
                   cond = factor(rep(c("0.1","1","10"), each=11)), 
@@ -130,7 +131,7 @@ dat <- data.frame(offspring = 0:10,
                              dnbinom(0:10, size = 1, mu = 1.7),
                              dnbinom(0:10, size = 10, mu = 1.7)))
 
-p2 = ggplot(dat, aes(x=offspring, y = rating, colour = cond)) +
+p3 = ggplot(dat, aes(x=offspring, y = rating, colour = cond)) +
   geom_line()+
   geom_point()+
   scale_colour_viridis_d(name = "Size parameter")+
@@ -138,9 +139,9 @@ p2 = ggplot(dat, aes(x=offspring, y = rating, colour = cond)) +
   xlab("No. secondary cases")+
   ylab("Density")
   
-p2
+p3
 
-p3 = ggplot(df_accuracy_limited, aes(x = as.numeric(proportion_seqd_all),
+p4 = ggplot(df_accuracy_limited, aes(x = as.numeric(proportion_seqd_all),
                                      y = as.numeric(mean_branch_length),
                                      colour = as.factor(nbinom_size)))+
   scale_color_viridis_d()+
@@ -156,7 +157,7 @@ p3 = ggplot(df_accuracy_limited, aes(x = as.numeric(proportion_seqd_all),
   labs(colour = "Negative binomial\nsize parameter")+
   theme(legend.position = "none")
 
-p3
+p4
 
-ggarrange(ggarrange(p1,p3, labels = c("A", "B")),p2, 
-          nrow = 2, common.legend = T, labels = c("A", "C"), legend = "bottom")
+ggarrange(p1, ggarrange(p2,p3, labels = c("B", "C"), common.legend = T, legend = "bottom"),
+          nrow = 2, labels = c("A", "B"), legend = "bottom")
