@@ -125,7 +125,7 @@ for(i in df_accuracy$outbreak_id[df_accuracy$outbreak_subrate == 0.0002]){
 }
 df_accuracy = df_accuracy[df_accuracy$outbreak_id %!in% to_remove,]
 
-df_accuracy_limited = df_accuracy[as.numeric(df_accuracy$trueSize_all) > 50,]
+df_accuracy_limited = df_accuracy[as.numeric(df_accuracy$trueSize_all) > 500,]
 
 nrow(df_accuracy_limited[is.na(df_accuracy_limited$estimate_seqd_meanbranch_uniroot) ==T,])/
   nrow(df_accuracy)*100 #PERCENT!!!
@@ -133,14 +133,15 @@ nrow(df_accuracy_limited[is.na(df_accuracy_limited$estimate_seqd_meanbranch_unir
 df_accuracy_limited = na.omit(df_accuracy_limited)
 #df_accuracy_limited = df_accuracy_limited[df_accuracy_limited$estimate_seqd_meanbranch_simple > 0,]
 
-p1 = ggplot(df_accuracy_limited[df_accuracy_limited$outbreak_R0 == 1.05,], aes(x = as.numeric(proportion_seqd_all),
-                                                               y = as.numeric(accuracy_ratio_uniroot),
-                                                               colour = as.factor(outbreak_subrate)))+
+df_accuracy1 = df_accuracy_limited[df_accuracy_limited$outbreak_R0 == 1.05,]
+p1 = ggplot(df_accuracy1, aes(x = as.numeric(proportion_seqd_all),
+                              y = as.numeric(accuracy_ratio_uniroot),
+                              colour = as.factor(outbreak_subrate)))+
   scale_color_manual(values = c("#ffcf20FF", "#219aa0FF"),
                      labels = c(2e-04, 0.002)) +
   ggtitle(expression(R[0]*" = 1.05; uniroot")) +
   geom_hline(yintercept = 1) + 
-  geom_hline(yintercept = mean(as.numeric(df_accuracy_limited[df_accuracy_limited$outbreak_R0 == 1.05,]$accuracy_ratio_uniroot)),
+  geom_hline(yintercept = mean(as.numeric(df_accuracy1$accuracy_ratio_uniroot)),
              linetype = "dashed", colour = "grey")+
   geom_point(alpha = 0.2, size = 2) + theme_bw() +
   scale_y_continuous(trans = log_trans(), 
@@ -151,14 +152,14 @@ p1 = ggplot(df_accuracy_limited[df_accuracy_limited$outbreak_R0 == 1.05,], aes(x
   xlab("") + ylab("Accuracy (ratio, log scaled)")+ 
   labs(colour = "Substitution rate")
 
-
-p2 = ggplot(df_accuracy_limited[df_accuracy_limited$outbreak_R0 == 1.7,], aes(x = as.numeric(proportion_seqd_all),
-                                                              y = as.numeric(accuracy_ratio_uniroot),
-                                                              colour = as.factor(outbreak_subrate)))+
+df_accuracy2 = df_accuracy_limited[df_accuracy_limited$outbreak_R0 == 1.7,]
+p2 = ggplot(df_accuracy2, aes(x = as.numeric(proportion_seqd_all),
+                              y = as.numeric(accuracy_ratio_uniroot),
+                              colour = as.factor(outbreak_subrate)))+
   scale_color_manual(values = c("#ffcf20FF", "#219aa0FF"),
                      labels = c(2e-04, 0.002)) +
   geom_hline(yintercept = 1) + 
-  geom_hline(yintercept = mean(as.numeric(df_accuracy_limited[df_accuracy_limited$outbreak_R0 == 1.7,]$accuracy_ratio_uniroot)),
+  geom_hline(yintercept = mean(as.numeric(df_accuracy2$accuracy_ratio_uniroot)),
              linetype = "dashed", colour = "grey")+
   geom_point(alpha = 0.2, size = 2) + theme_bw() +
   ggtitle(expression(R[0]*" = 1.7; uniroot")) +
@@ -170,14 +171,15 @@ p2 = ggplot(df_accuracy_limited[df_accuracy_limited$outbreak_R0 == 1.7,], aes(x 
   xlab("") + theme(axis.title.y=element_blank())+ 
   labs(colour = "Substitution rate")
 
-p3 = ggplot(df_accuracy_limited[df_accuracy_limited$outbreak_R0 == 1.05,], aes(x = as.numeric(proportion_seqd_all),
-                                                               y = as.numeric(accuracy_ratio_simple),
-                                                               colour = as.factor(outbreak_subrate)))+
+df_accuracy3 = df_accuracy_limited[df_accuracy_limited$outbreak_R0 == 1.05,]
+p3 = ggplot(df_accuracy3, aes(x = as.numeric(proportion_seqd_all),
+                              y = as.numeric(accuracy_ratio_simple),
+                              colour = as.factor(outbreak_subrate)))+
   scale_color_manual(values = c("#ffcf20FF", "#219aa0FF"),
                      labels = c(2e-04, 0.002)) +
   ggtitle(expression(R[0]*" = 1.05; simple")) +
   geom_hline(yintercept = 1) + 
-  geom_hline(yintercept = mean(as.numeric(df_accuracy_limited[df_accuracy_limited$outbreak_R0 == 1.05,]$accuracy_ratio_simple)),
+  geom_hline(yintercept = mean(as.numeric(df_accuracy3$accuracy_ratio_simple)),
              linetype = "dashed", colour = "grey")+
   geom_point(alpha = 0.2, size = 2) + theme_bw() +
   scale_y_continuous(trans = log_trans(), 
@@ -188,13 +190,14 @@ p3 = ggplot(df_accuracy_limited[df_accuracy_limited$outbreak_R0 == 1.05,], aes(x
   xlab("True proportion sequenced") + ylab("Accuracy (ratio, log scaled)")+ 
   labs(colour = "Substitution rate")
 
-p4 = ggplot(df_accuracy_limited[df_accuracy_limited$outbreak_R0 == 1.7,], aes(x = as.numeric(proportion_seqd_all),
-                                                              y = as.numeric(accuracy_ratio_simple),
-                                                              colour = as.factor(outbreak_subrate)))+
+df_accuracy4 = df_accuracy_limited[df_accuracy_limited$outbreak_R0 == 1.7,]
+p4 = ggplot(df_accuracy4, aes(x = as.numeric(proportion_seqd_all),
+                              y = as.numeric(accuracy_ratio_simple),
+                              colour = as.factor(outbreak_subrate)))+
   scale_color_manual(values = c("#ffcf20FF", "#219aa0FF"),
                      labels = c(2e-04, 0.002)) +
   geom_hline(yintercept = 1) + 
-  geom_hline(yintercept = mean(as.numeric(df_accuracy_limited[df_accuracy_limited$outbreak_R0 == 1.7,]$accuracy_ratio_simple)),
+  geom_hline(yintercept = mean(as.numeric(df_accuracy4$accuracy_ratio_simple)),
              linetype = "dashed", colour = "grey")+
   geom_point(alpha = 0.2, size = 2) + theme_bw() +
   ggtitle(expression(R[0]*" = 1.7; simple")) +
@@ -207,7 +210,7 @@ p4 = ggplot(df_accuracy_limited[df_accuracy_limited$outbreak_R0 == 1.7,], aes(x 
   labs(colour = "Substitution rate")
 
 
-ggarrange(p1,p2,p3,p4, 
+ggpubr::ggarrange(p1,p2,p3,p4, 
           nrow = 2, ncol = 2, common.legend = T, legend = "bottom",
           labels = c("A", "B", "C", "D"))
 
@@ -256,14 +259,6 @@ abline(v = sqrt(mean(log(as.numeric(df_accuracy_limited$accuracy_ratio_uniroot))
 
 sqrt(mean(log(as.numeric(df_accuracy_limited$accuracy_ratio_simple))^2, na.rm = T))
 sqrt(mean(log(as.numeric(df_accuracy_limited$accuracy_ratio_uniroot))^2, na.rm = T))
-
-df_accuracy_small_tips = df_accuracy_limited[as.numeric(df_accuracy_limited$no_seqs) < 20,]
-
-mean(log(as.numeric(df_accuracy_small_tips$accuracy_ratio_simple)), na.rm = T)
-mean(log(as.numeric(df_accuracy_small_tips$accuracy_ratio_uniroot)), na.rm = T)
-
-sqrt(mean(log(as.numeric(df_accuracy_small_tips$accuracy_ratio_simple))^2, na.rm = T))
-sqrt(mean(log(as.numeric(df_accuracy_small_tips$accuracy_ratio_uniroot))^2, na.rm = T))
 
 #comparison to that 2017 method
 mean_estimate = c()
