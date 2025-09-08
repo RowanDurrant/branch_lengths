@@ -145,9 +145,8 @@ p1 = ggplot(df_accuracy1, aes(x = as.numeric(proportion_seqd_all),
              linetype = "dashed", colour = "grey")+
   geom_point(alpha = 0.2, size = 2) + theme_bw() +
   scale_y_continuous(trans = log_trans(), 
-                     breaks = c(1/256,1/64,1/16,1/4,1,4,16,64,256,1024,4096,
-                                16384,65536,262144),
-                     limits = c(1/8, 20),
+                     breaks = c(1/4,1/2,1,2,4),
+                     limits = c(1/4, 4),
                      labels = scales::comma)+
   xlab("") + ylab("Accuracy (ratio, log scaled)")+ 
   labs(colour = "Substitution rate")
@@ -164,9 +163,8 @@ p2 = ggplot(df_accuracy2, aes(x = as.numeric(proportion_seqd_all),
   geom_point(alpha = 0.2, size = 2) + theme_bw() +
   ggtitle(expression(R[0]*" = 1.7; uniroot")) +
   scale_y_continuous(trans = log_trans(), 
-                     breaks = c(1/256,1/64,1/16,1/4,1,4,16,64,256,1024,4096,
-                                16384,65536,262144),
-                     limits = c(1/8, 20),
+                     breaks = c(1/4,1/2,1,2,4),
+                     limits = c(1/4, 4),
                      labels = scales::comma)+
   xlab("") + theme(axis.title.y=element_blank())+ 
   labs(colour = "Substitution rate")
@@ -183,9 +181,8 @@ p3 = ggplot(df_accuracy3, aes(x = as.numeric(proportion_seqd_all),
              linetype = "dashed", colour = "grey")+
   geom_point(alpha = 0.2, size = 2) + theme_bw() +
   scale_y_continuous(trans = log_trans(), 
-                     breaks = c(1/256,1/64,1/16,1/4,1,4,16,64,256,1024,4096,
-                                16384,65536,262144),
-                     limits = c(1/8, 20),
+                     breaks = c(1/4,1/2,1,2,4),
+                     limits = c(1/4, 4),
                      labels = scales::comma)+
   xlab("True proportion sequenced") + ylab("Accuracy (ratio, log scaled)")+ 
   labs(colour = "Substitution rate")
@@ -202,9 +199,8 @@ p4 = ggplot(df_accuracy4, aes(x = as.numeric(proportion_seqd_all),
   geom_point(alpha = 0.2, size = 2) + theme_bw() +
   ggtitle(expression(R[0]*" = 1.7; simple")) +
   scale_y_continuous(trans = log_trans(), 
-                     breaks = c(1/256,1/64,1/16,1/4,1,4,16,64,256,1024,4096,
-                                16384,65536,262144),
-                     limits = c(1/8, 20),
+                     breaks = c(1/4,1/2,1,2,4),
+                     limits = c(1/4, 4),
                      labels = scales::comma)+
   xlab("True proportion sequenced") + theme(axis.title.y=element_blank())+ 
   labs(colour = "Substitution rate")
