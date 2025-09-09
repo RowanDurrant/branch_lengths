@@ -12,9 +12,8 @@ outbreak_length = c()
 mean_branchlength = c()
 sd_branchlength = c()
 
-  epidata = read.csv("output/line_outbreak/line_outbreak.csv")
+epidata = read.csv("output/line_outbreak/line_outbreak.csv")
 
-  subrate = 0.0002*(mean(epidata$transD-epidata$infD)/365)
   
   for(k in reps){
     if(file.exists("output/line_outbreak/line_outbreak.fasta.treefile")){

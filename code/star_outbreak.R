@@ -14,8 +14,6 @@ sd_branchlength = c()
 
 epidata = read.csv("output/star_outbreak/star_outbreak.csv")
 
-subrate = 0.0002*(mean(epidata$transD-epidata$infD)/365)
-
 for(k in reps){
   if(file.exists("output/star_outbreak/star_outbreak.fasta.treefile")){
     
