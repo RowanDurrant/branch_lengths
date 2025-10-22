@@ -1,8 +1,8 @@
 library(splines)
 library(glmmTMB)
-library(scam)
+## library(scam)
 
-set.seed(1001)
+set.seed(1003)
 n <- 1000
 a <- 1
 b <- 3
@@ -40,3 +40,4 @@ points(x, abs(residuals(gtfit)),
        col = adjustcolor("black",  alpha.f = 0.2))
 lines(x, pred_se2, col = 4, lwd = 2)
 
+print(pred_se)
