@@ -70,7 +70,7 @@ p1=ggplot(data = df_curve[df_curve$outbreak_subrate == 2e-04 & df_curve$outbreak
   scale_color_viridis_c(trans = "log10", breaks = c(1500, 3000, 6000, 12000)) +
   theme_bw()+
   scale_y_log10()+
-  ggtitle(expression("2e-04 subs/site/yr, "*R[0]*" = 1.05"))+
+  ggtitle(expression(paste(2%*%10^-4," subs/site/yr, ",R[0]," = 1.05")))+
   stat_function(fun = function(x) (2e-04*(26.8/365))/(2*sqrt(x)), 
                 colour = "black", linetype = "dashed")+ 
   theme(legend.key.width=unit(2,"cm"),
@@ -84,7 +84,7 @@ p2=ggplot(data = df_curve[df_curve$outbreak_subrate == 0.002 & df_curve$outbreak
   scale_color_viridis_c(trans = "log10", breaks = c(1500, 3000, 6000, 12000)) +
   theme_bw()+
   scale_y_log10()+
-  ggtitle(expression("0.002 subs/site/yr, "*R[0]*" = 1.05"))+
+  ggtitle(expression(paste(2%*%10^-3," subs/site/yr, ",R[0]," = 1.05")))+
   stat_function(fun = function(x) (0.002*(26.8/365))/(2*sqrt(x)), 
                 colour = "black", linetype = "dashed")+ 
   theme(legend.key.width=unit(2,"cm"))
@@ -97,7 +97,7 @@ p3=ggplot(data = df_curve[df_curve$outbreak_subrate == 2e-06 & df_curve$outbreak
   scale_color_viridis_c(trans = "log10", breaks = c(1500, 3000, 6000, 12000)) +
   theme_bw()+
   scale_y_log10()+
-  ggtitle(expression("2e-06 subs/site/yr, "*R[0]*" = 1.05"))+
+  ggtitle(expression(paste(2%*%10^-6," subs/site/yr, ",R[0]," = 1.05")))+
   stat_function(fun = function(x) (2e-06*(26.8/365))/(2*sqrt(x)), 
                 colour = "black", linetype = "dashed")+ 
   theme(legend.key.width=unit(2,"cm"),
@@ -111,7 +111,7 @@ p4=ggplot(data = df_curve[df_curve$outbreak_subrate == 2e-04 & df_curve$outbreak
   scale_color_viridis_c(trans = "log10", breaks = c(1500, 3000, 6000, 12000)) +
   theme_bw()+
   scale_y_log10()+
-  ggtitle(expression("2e-04 subs/site/yr, "*R[0]*" = 1.7"))+
+  ggtitle(expression(paste(2%*%10^-4," subs/site/yr, ",R[0]," = 1.7")))+
   stat_function(fun = function(x) (2e-04*(26.8/365))/(2*sqrt(x)), 
                 colour = "black", linetype = "dashed")+ 
   theme(legend.key.width=unit(2,"cm"),
@@ -125,7 +125,7 @@ p5=ggplot(data = df_curve[df_curve$outbreak_subrate == 0.002 & df_curve$outbreak
   scale_color_viridis_c(trans = "log10", breaks = c(1500, 3000, 6000, 12000)) +
   theme_bw()+
   scale_y_log10()+
-  ggtitle(expression("0.002 subs/site/yr, "*R[0]*" = 1.7"))+
+  ggtitle(expression(paste(2%*%10^-3," subs/site/yr, ",R[0]," = 1.7")))+
   stat_function(fun = function(x) (0.002*(26.8/365))/(2*sqrt(x)), 
                 colour = "black", linetype = "dashed")+ 
   theme(legend.key.width=unit(2,"cm"))
@@ -138,7 +138,7 @@ p6=ggplot(data = df_curve[df_curve$outbreak_subrate == 2e-06 & df_curve$outbreak
   scale_color_viridis_c(trans = "log10", breaks = c(1500, 3000, 6000, 12000)) +
   theme_bw()+
   scale_y_log10()+
-  ggtitle(expression("2e-06 subs/site/yr, "*R[0]*" = 1.7"))+
+  ggtitle(expression(paste(2%*%10^-6," subs/site/yr, ",R[0]," = 1.7")))+
   stat_function(fun = function(x) (2e-06*(26.8/365))/(2*sqrt(x)), 
                 colour = "black", linetype = "dashed")+ 
   theme(legend.key.width=unit(2,"cm"),

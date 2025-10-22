@@ -51,7 +51,6 @@ par(mfrow = c(1,2))
 hist(SI_posterior)
 hist(clock_posterior)
 
-#assumption error -----------------------------
 #bootstrap
 combined_all = c()
 for(b in 1:10000){
@@ -72,3 +71,30 @@ quantile(combined_all, c(.025, 0.975)) #0.1323520 0.2210407
 24/mean(combined_all) #139.2562
 
 45/(24/mean(combined_all)) #0.3231454 detection rate
+
+
+##wider cluster 1-----------------------------------------------------
+tmtree_consensus = read.csv("romblon_data/links_consensus_consistent.csv")
+SI = mean(tmtree_consensus$t_diff_median_days, na.rm=T)/365  #95CI 27.32037 30.07385
+
+clock_posterior = fread("romblon_data/run4_4_ph_wg_299.c.nc_gtrFIG4_3partn_unrel_coBayeSky.log.txt", 
+                        select = "meanRate")$meanRate
+clock_posterior = clock_posterior[round(length(clock_posterior)*0.1):length(clock_posterior)]
+clock_rate_philippines = mean(clock_posterior)
+
+MR = clock_rate_philippines*SI
+
+#cluster 1 only
+tree = read.tree("romblon_data/lineages123_20seqs.treefile")
+mean_branchlength = mean(tree$edge.length)
+tips = length(tree$tip.label)
+
+f = function(p, m = MR, 
+             S = tips, L = mean_branchlength){
+  2*L*sqrt(p) - (m*(S-p)/(S-1))
+  
+}
+
+est1 = tryCatch(uniroot(f, c(0,1.5))$root, error=function(err) NA) #0.04114969
+tips/est1 #486
+24/est1 #total outbreak size 583 if no bias in detection prob between clusters

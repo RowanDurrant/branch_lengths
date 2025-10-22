@@ -139,11 +139,11 @@ p1 = ggplot(df_accuracy1, aes(x = as.numeric(proportion_seqd_all),
                               colour = as.factor(outbreak_subrate)))+
   scale_color_manual(values = c("#ffcf20FF", "#219aa0FF"),
                      labels = c(2e-04, 0.002)) +
-  ggtitle(expression(R[0]*" = 1.05; uniroot")) +
+  ggtitle(expression(R[0]*" = 1.05; exact method")) +
   geom_hline(yintercept = 1) + 
   geom_hline(yintercept = mean(as.numeric(df_accuracy1$accuracy_ratio_uniroot)),
              linetype = "dashed", colour = "grey")+
-  geom_point(alpha = 0.2, size = 2) + theme_bw() +
+  geom_point(alpha = 0.5, size = 2) + theme_bw() +
   scale_y_continuous(trans = log_trans(), 
                      breaks = c(1/4,1/2,1,2,4),
                      limits = c(1/4, 4),
@@ -160,13 +160,13 @@ p2 = ggplot(df_accuracy2, aes(x = as.numeric(proportion_seqd_all),
   geom_hline(yintercept = 1) + 
   geom_hline(yintercept = mean(as.numeric(df_accuracy2$accuracy_ratio_uniroot)),
              linetype = "dashed", colour = "grey")+
-  geom_point(alpha = 0.2, size = 2) + theme_bw() +
-  ggtitle(expression(R[0]*" = 1.7; uniroot")) +
+  geom_point(alpha = 0.5, size = 2) + theme_bw() +
+  ggtitle(expression(R[0]*" = 1.7; exact method")) +
   scale_y_continuous(trans = log_trans(), 
                      breaks = c(1/4,1/2,1,2,4),
                      limits = c(1/4, 4),
                      labels = scales::comma)+
-  xlab("") + theme(axis.title.y=element_blank())+ 
+  xlab("True proportion sequenced") + ylab("Accuracy (ratio, log scaled)")+ 
   labs(colour = "Substitution rate")
 
 df_accuracy3 = df_accuracy_limited[df_accuracy_limited$outbreak_R0 == 1.05,]
@@ -175,16 +175,16 @@ p3 = ggplot(df_accuracy3, aes(x = as.numeric(proportion_seqd_all),
                               colour = as.factor(outbreak_subrate)))+
   scale_color_manual(values = c("#ffcf20FF", "#219aa0FF"),
                      labels = c(2e-04, 0.002)) +
-  ggtitle(expression(R[0]*" = 1.05; simple")) +
+  ggtitle(expression(R[0]*" = 1.05; simple method")) +
   geom_hline(yintercept = 1) + 
   geom_hline(yintercept = mean(as.numeric(df_accuracy3$accuracy_ratio_simple)),
              linetype = "dashed", colour = "grey")+
-  geom_point(alpha = 0.2, size = 2) + theme_bw() +
+  geom_point(alpha = 0.5, size = 2) + theme_bw() +
   scale_y_continuous(trans = log_trans(), 
                      breaks = c(1/4,1/2,1,2,4),
                      limits = c(1/4, 4),
                      labels = scales::comma)+
-  xlab("True proportion sequenced") + ylab("Accuracy (ratio, log scaled)")+ 
+  xlab("") + theme(axis.title.y=element_blank())+ 
   labs(colour = "Substitution rate")
 
 df_accuracy4 = df_accuracy_limited[df_accuracy_limited$outbreak_R0 == 1.7,]
@@ -196,8 +196,8 @@ p4 = ggplot(df_accuracy4, aes(x = as.numeric(proportion_seqd_all),
   geom_hline(yintercept = 1) + 
   geom_hline(yintercept = mean(as.numeric(df_accuracy4$accuracy_ratio_simple)),
              linetype = "dashed", colour = "grey")+
-  geom_point(alpha = 0.2, size = 2) + theme_bw() +
-  ggtitle(expression(R[0]*" = 1.7; simple")) +
+  geom_point(alpha = 0.5, size = 2) + theme_bw() +
+  ggtitle(expression(R[0]*" = 1.7; simple method")) +
   scale_y_continuous(trans = log_trans(), 
                      breaks = c(1/4,1/2,1,2,4),
                      limits = c(1/4, 4),
@@ -206,82 +206,42 @@ p4 = ggplot(df_accuracy4, aes(x = as.numeric(proportion_seqd_all),
   labs(colour = "Substitution rate")
 
 
-ggpubr::ggarrange(p1,p2,p3,p4, 
+ggpubr::ggarrange(p1,p3,p2,p4, 
           nrow = 2, ncol = 2, common.legend = T, legend = "bottom",
           labels = c("A", "B", "C", "D"))
 
+# sqrt(mean(log(as.numeric(df_accuracy_limited$accuracy_ratio_simple))^2, na.rm = T))
+# sqrt(mean(log(as.numeric(df_accuracy_limited$accuracy_ratio_uniroot))^2, na.rm = T))
+# 
+# mean(log(as.numeric(df_accuracy_limited$accuracy_ratio_simple)), na.rm = T)
+# mean(log(as.numeric(df_accuracy_limited$accuracy_ratio_uniroot)), na.rm = T)
+# 
+# sqrt(mean(log(as.numeric(df_accuracy_limited$accuracy_ratio_simple[df_accuracy_limited$no_seqs < 20]))^2, na.rm = T))
+# sqrt(mean(log(as.numeric(df_accuracy_limited$accuracy_ratio_uniroot[df_accuracy_limited$no_seqs < 20]))^2, na.rm = T))
+# 
+# mean(log(as.numeric(df_accuracy_limited$accuracy_ratio_simple[df_accuracy_limited$no_seqs < 20])), na.rm = T)
+# mean(log(as.numeric(df_accuracy_limited$accuracy_ratio_uniroot[df_accuracy_limited$no_seqs < 20])), na.rm = T)
 
-##natural log of ratio
-p5 <- hist(log(as.numeric(df_accuracy_limited$accuracy_ratio_simple)), 
-           breaks = seq(-10,15,length.out = 100))                     
-p6 <- hist(log(as.numeric(df_accuracy_limited$accuracy_ratio_uniroot)), 
-           breaks = seq(-10,15,length.out = 100)) 
-##root mean squared
-p7 <- hist(sqrt(log(as.numeric(df_accuracy_limited$accuracy_ratio_simple))^2), 
-           breaks = seq(0,13,length.out = 100))                     
-p8 <- hist(sqrt(log(as.numeric(df_accuracy_limited$accuracy_ratio_uniroot))^2), 
-           breaks = seq(0,13,length.out = 100))  
+sqrt(mean(as.numeric(df_accuracy_limited$accuracy_seqd_meanbranch_simple)^2, na.rm = T))
+sqrt(mean(as.numeric(df_accuracy_limited$accuracy_seqd_meanbranch_uniroot)^2, na.rm = T))
 
+mean(as.numeric(df_accuracy_limited$accuracy_seqd_meanbranch_simple), na.rm = T)
+mean(as.numeric(df_accuracy_limited$accuracy_seqd_meanbranch_uniroot), na.rm = T)
 
-par(mfrow = c(1,2))
-plot( p5, col=rgb(0,0,1,1/4), xlim=c(-3,3), 
-      main = "",
-      xlab = "Natural log")  # first histogram
-plot( p6, col=rgb(1,0,0,1/4), xlim=c(-3,3), 
-      add=T, 
-      main = "",
-      xlab = "")  # second
-legend(x = "topright",
-       legend = c("simple", "uniroot"),
-       fill = c(rgb(0,0,1,1/4), rgb(1,0,0,1/4)))
-abline(v = mean(log(as.numeric(df_accuracy_limited$accuracy_ratio_simple)), na.rm = T), col = "blue")
-abline(v = mean(log(as.numeric(df_accuracy_limited$accuracy_ratio_uniroot)), na.rm = T), col = "red")
+quantile(abs(as.numeric(df_accuracy_limited$accuracy_seqd_meanbranch_simple)), 
+         probs = c(0.95))
+quantile(abs(as.numeric(df_accuracy_limited$accuracy_seqd_meanbranch_uniroot)), 
+         probs = c(0.95))
 
-mean(log(as.numeric(df_accuracy_limited$accuracy_ratio_simple)), na.rm = T)
-mean(log(as.numeric(df_accuracy_limited$accuracy_ratio_uniroot)), na.rm = T)
+sqrt(mean(as.numeric(df_accuracy_limited$accuracy_seqd_meanbranch_simple[df_accuracy_limited$no_seqs < 20])^2, na.rm = T))
+sqrt(mean(as.numeric(df_accuracy_limited$accuracy_seqd_meanbranch_uniroot[df_accuracy_limited$no_seqs < 20])^2, na.rm = T))
 
-plot( p7, col=rgb(0,0,1,1/4), xlim=c(0,3), 
-      main = "",
-      xlab = "Root mean squared log")  # first histogram
-plot( p8, col=rgb(1,0,0,1/4), xlim=c(0,3), 
-      add=T, 
-      main = "",
-      xlab = "")  # second
-legend(x = "topright",
-       legend = c("simple", "uniroot"),
-       fill = c(rgb(0,0,1,1/4), rgb(1,0,0,1/4)))
-abline(v = sqrt(mean(log(as.numeric(df_accuracy_limited$accuracy_ratio_simple))^2, na.rm = T)), col = "blue")
-abline(v = sqrt(mean(log(as.numeric(df_accuracy_limited$accuracy_ratio_uniroot))^2, na.rm = T)), col = "red")
+mean(as.numeric(df_accuracy_limited$accuracy_seqd_meanbranch_simple[df_accuracy_limited$no_seqs < 20]), na.rm = T)
+mean(as.numeric(df_accuracy_limited$accuracy_seqd_meanbranch_uniroot[df_accuracy_limited$no_seqs < 20]), na.rm = T)
 
-sqrt(mean(log(as.numeric(df_accuracy_limited$accuracy_ratio_simple))^2, na.rm = T))
-sqrt(mean(log(as.numeric(df_accuracy_limited$accuracy_ratio_uniroot))^2, na.rm = T))
+quantile(abs(as.numeric(df_accuracy_limited$accuracy_seqd_meanbranch_simple[df_accuracy_limited$no_seqs < 20])), 
+         probs = c(0.95))
+quantile(abs(as.numeric(df_accuracy_limited$accuracy_seqd_meanbranch_uniroot[df_accuracy_limited$no_seqs < 20])), 
+         probs = c(0.95))
 
-#comparison to that 2017 method
-mean_estimate = c()
-ci_lower = c()
-ci_upper = c()
-for(p in proportions){
-  mean_estimate = append(mean_estimate, 
-                mean(as.numeric(df_accuracy_limited[df_accuracy_limited$outbreak_R0 == 1.7 &
-                                                      df_accuracy_limited$outbreak_subrate == 0.0002 &
-                                                      df_accuracy_limited$input_prop == p,]$estimate_seqd_meanbranch_uniroot)))
-  ci_upper = append(ci_upper, 
-                         quantile(as.numeric(df_accuracy_limited[df_accuracy_limited$outbreak_R0 == 1.7 &
-                                                                   df_accuracy_limited$outbreak_subrate == 0.0002 &
-                                                               df_accuracy_limited$input_prop == p,]$estimate_seqd_meanbranch_uniroot), probs = 0.975))
-  ci_lower = append(ci_lower, 
-                    quantile(as.numeric(df_accuracy_limited[df_accuracy_limited$outbreak_R0 == 1.7 &
-                                                              df_accuracy_limited$outbreak_subrate == 0.0002 &
-                                                              df_accuracy_limited$input_prop == p,]$estimate_seqd_meanbranch_uniroot), probs = 0.025))
-}
-
-df_means = as.data.frame(cbind(proportions, mean_estimate, ci_upper, ci_lower))
-
-ggplot(df_means, aes(x = as.numeric(proportions),
-                     y = as.numeric(mean_estimate)))+
-  geom_abline(slope = 1, colour = "grey", linetype = "dashed") + 
-  geom_point(size = 2) + theme_bw() +
-  geom_errorbar(aes(ymin=ci_lower, ymax=ci_upper), colour="black", width=0) +
-  ggtitle("R0 = 1.7; uniroot") +
-  xlab("True proportion sequenced") + ylab("Estimated proportion sequenced")+ 
-  labs(colour = "Substitution rate", shape = "R0")
+write.csv(df_accuracy_limited, "output/accuracy.csv", row.names = F)

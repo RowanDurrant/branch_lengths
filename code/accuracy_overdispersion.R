@@ -14,7 +14,7 @@ proportions = c(0.01, 0.02, 0.05, 0.07, 0.1,
 
 #variables
 R0 = 1.7
-nbinom_sizes = c(0.1,1,10)
+nbinom_sizes = c(0.5,1,2)
 
 #set up vectors for df
 trueSize_all = c()
@@ -107,6 +107,7 @@ df_accuracy = data.frame(cbind(outbreak_id,
 
 
 df_accuracy_limited = na.omit(df_accuracy)
+df_accuracy_limited = df_accuracy_limited[as.numeric(df_accuracy_limited$trueSize_all) > 500,]
 
 p2 = ggplot(df_accuracy_limited, aes(x = as.numeric(proportion_seqd_all),
                                      y = as.numeric(accuracy_ratio_uniroot),
@@ -126,10 +127,10 @@ p2 = ggplot(df_accuracy_limited, aes(x = as.numeric(proportion_seqd_all),
 p2
 
 dat <- data.frame(offspring = 0:10,
-                  cond = factor(rep(c("0.1","1","10"), each=11)), 
-                  rating = c(dnbinom(0:10, size = 0.1, mu = 1.7),
+                  cond = factor(rep(c("0.5","1","2"), each=11)), 
+                  rating = c(dnbinom(0:10, size = 0.5, mu = 1.7),
                              dnbinom(0:10, size = 1, mu = 1.7),
-                             dnbinom(0:10, size = 10, mu = 1.7)))
+                             dnbinom(0:10, size = 2, mu = 1.7)))
 
 p3 = ggplot(dat, aes(x=offspring, y = rating, colour = cond)) +
   geom_line()+

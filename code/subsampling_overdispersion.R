@@ -12,7 +12,7 @@ proportions = c(0.01, 0.02, 0.05, 0.07, 0.1,
 reps = 1:10
 
 #variables
-nbinom_sizes = c(0.1,1,10) #subs/site/year
+nbinom_sizes = c(0.5,2) #subs/site/year
 R0 = 1.7
 
     for(r in reps){

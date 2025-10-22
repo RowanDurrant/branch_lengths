@@ -30,17 +30,18 @@ for(k in seeds){
               
               ids = epi_data$caseID[epi_data$infD >= year*365]
               sampled_ids = sample(ids, round(length(ids)*proportion), replace = F)
+              print(length(sampled_ids))
               
               if(length(sampled_ids) >= 5){
                 subset = seq_data[names(seq_data) %in% sampled_ids]
                 
-                write.fasta(subset, names = as.character(sampled_ids[order(sampled_ids)]), 
-                            file.out = paste0("output/simulation_subsampled/time_biased/simSubsampled_",r,"_",k,"_",perTimeRate,"_",g,"_",proportion,"_",year,".fasta"), 
-                            open = "w", nbchar = 60, as.string = F)
-                
-                subset_meta = epi_data[epi_data$caseID %in% sampled_ids,]
-                write.csv(subset_meta, paste0("output/simulation_subsampled/time_biased/simSubsampled_",r,"_",k,"_",perTimeRate,"_",g,"_",proportion,"_",year,".csv"), 
-                          row.names = FALSE)
+                # write.fasta(subset, names = as.character(sampled_ids[order(sampled_ids)]), 
+                #             file.out = paste0("output/time_biased_subsampling/simSubsampled_",r,"_",k,"_",perTimeRate,"_",g,"_",proportion,"_",year,".fasta"), 
+                #             open = "w", nbchar = 60, as.string = F)
+                # 
+                # subset_meta = epi_data[epi_data$caseID %in% sampled_ids,]
+                # write.csv(subset_meta, paste0("output/time_biased_subsampling/simSubsampled_",r,"_",k,"_",perTimeRate,"_",g,"_",proportion,"_",year,".csv"), 
+                #           row.names = FALSE)
                 
               }
             }

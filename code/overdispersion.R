@@ -1,7 +1,7 @@
 library(seqinr)
 
 R0 = 1.7
-nbinom_sizes = c(0.1,1,10)
+nbinom_sizes = c(0.5,2)
 reps = 10
 
 max = 2000 #no. cases reached at generation that simulation cuts off at
@@ -14,8 +14,6 @@ tab$normalised = tab$Rate/sum(tab$Rate)
 #in order a-c, a-g, a-t, c-g, c-t, g-t - values from IQtree logs
 rates = c(1.33618, 8.65175, 0.55964, 0.18692, 10.68709, 1.00000)
 translv = rates/sum(rates)
-
-translv = rate_params/sum(rate_params)
 
 #earliest full AF1b sequence
 initialSeq = tolower(readChar("input/KR906741_init.txt", nchars=11922))

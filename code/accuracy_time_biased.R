@@ -43,9 +43,9 @@ for(k in seeds){
           
           for(proportion in proportions){ 
             for(year in years_from_start){
-              if(file.exists(paste0("output/simulation_trees/time_biased/simSubsampled_",r,"_",k,"_",perTimeRate,"_",g,"_",proportion,"_",year,".fasta.treefile"))){
+              if(file.exists(paste0("output/time_biased_trees/simSubsampled_",r,"_",k,"_",perTimeRate,"_",g,"_",proportion,"_",year,".fasta.treefile"))){
                 
-                mytree = read.tree(paste0("output/simulation_trees/time_biased/simSubsampled_",r,"_",k,"_",perTimeRate,"_",g,"_",proportion,"_",year,".fasta.treefile"))
+                mytree = read.tree(paste0("output/time_biased_trees/simSubsampled_",r,"_",k,"_",perTimeRate,"_",g,"_",proportion,"_",year,".fasta.treefile"))
                 tips = length(mytree$tip.label)
                 no_seqs = append(no_seqs, tips)
                 outbreak_id = append(outbreak_id, paste0(r,"_",g))
@@ -53,7 +53,7 @@ for(k in seeds){
                 proportion_seqd_all = append(proportion_seqd_all, tips/nrow(epidata))
                 mean_branchlength = mean(mytree$edge.length)
                 mean_branch_length = append(mean_branch_length, mean_branchlength)
-                
+
                 f = function(p, m = MR, 
                              S = tips, L = mean_branchlength){
                   2*L*sqrt(p) - (m*(S-p)/(S-1))
@@ -109,6 +109,7 @@ df_accuracy = data.frame(cbind(outbreak_id,
 
 
 df_accuracy_limited = na.omit(df_accuracy)
+df_accuracy_limited = df_accuracy_limited[as.numeric(df_accuracy_limited$trueSize_all) > 500,]
 
 p1 = ggplot(df_accuracy_limited, aes(x = as.numeric(proportion_seqd_all),
              y = as.numeric(accuracy_ratio_uniroot),
@@ -126,3 +127,5 @@ p1 = ggplot(df_accuracy_limited, aes(x = as.numeric(proportion_seqd_all),
   theme(legend.position = "bottom")
 
 p1
+
+write.csv(df_accuracy_limited, "output/accuracy_time_biased.csv")
