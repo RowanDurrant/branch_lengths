@@ -8,6 +8,7 @@ x <- sort(runif(n, min = 0.01, max = 0.7))
 v <- 10/x
 
 y <- rnormv(n, mean=1, var = v)
+dd <- data.frame(x, y)
 
 plot(y~x)
 
