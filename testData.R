@@ -40,3 +40,4 @@ points(x, abs(residuals(gtfit)),
        col = adjustcolor("black",  alpha.f = 0.2))
 lines(x, pred_se2, col = 4, lwd = 2)
 
+print(pred_se)
