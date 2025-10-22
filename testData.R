@@ -2,7 +2,7 @@ library(splines)
 library(glmmTMB)
 library(scam)
 
-set.seed(1001)
+set.seed(1002)
 n <- 1000
 a <- 1
 b <- 3
