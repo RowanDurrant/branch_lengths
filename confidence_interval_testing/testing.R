@@ -40,8 +40,8 @@ for(i in splines){
         spline = append(spline, i)
         knot = append(knot, j)
         smoothing = append(smoothing, k)
-        fit1 = append(fit1, sqrt(mean((pred_se/sqrt(v))^2)))
-        fit2 = append(fit2, sqrt(mean((pred_se2/sqrt(v))^2)))
+        fit1 = append(fit1, sqrt(mean(log(pred_se/sqrt(v))^2)))
+        fit2 = append(fit2, sqrt(mean(log(pred_se2/sqrt(v))^2)))
       }
       if(i == "ns"){
         gtfit <- glmmTMB(y~ns(x, j)
@@ -69,16 +69,18 @@ for(i in splines){
 
 df = as.data.frame(cbind(spline, knot, smoothing, fit1, fit2))
 
-df[df$fit1 == max(c(df$fit1, df$fit2)) |
-     df$fit2 == max(c(df$fit1, df$fit2)),]
+df[df$fit1 == min(as.numeric(c(df$fit1, df$fit2))) |
+     df$fit2 == min(as.numeric(c(df$fit1, df$fit2))),]
 
-gtfit <- glmmTMB(y~bs(x, 8)
-                 , dispformula = ~bs(x, 8)
+#bs spline w/ 4 knots, no smoothing
+
+gtfit <- glmmTMB(y~bs(x, 4)
+                 , dispformula = ~bs(x, 4)
                  , data = dd
 )
-gtfit <- update(gtfit,
-                 dispformula = ~s(x, bs = "mpd"),
-                 REML = TRUE)
+# gtfit <- update(gtfit,
+#                  dispformula = ~s(x, bs = "mpd"),
+#                  REML = TRUE)
 
 
 pred_se <- predict(gtfit, type = "disp")
@@ -93,3 +95,4 @@ plot(sqrt(v),
      ylab = "fitted variance",
      xlab = "input variance")
 abline(coef = c(0,1), col = "red")
+
