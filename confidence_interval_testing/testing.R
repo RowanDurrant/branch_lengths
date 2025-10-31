@@ -85,7 +85,9 @@ gtfit <- glmmTMB(y~bs(x, 4)
 
 pred_se <- predict(gtfit, type = "disp")
 
-par(mfrow = c(1,2))
+par(mfrow = c(1,3))
+
+plot(y~x)
 
 plot(x, pred_se, type = "l", lwd =2)
 lines(x, sqrt(v), col = "red", lwd = 2)
