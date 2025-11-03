@@ -244,4 +244,4 @@ quantile(abs(as.numeric(df_accuracy_limited$accuracy_seqd_meanbranch_simple[df_a
 quantile(abs(as.numeric(df_accuracy_limited$accuracy_seqd_meanbranch_uniroot[df_accuracy_limited$no_seqs < 20])), 
          probs = c(0.95))
 
-write.csv(df_accuracy_limited, "output/accuracy.csv", row.names = F)
+#write.csv(df_accuracy_limited, "output/accuracy.csv", row.names = F)

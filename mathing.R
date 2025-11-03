@@ -20,10 +20,10 @@ for(j in 1:5){
   points(data = df, T_p ~ t_p, col = j)
   
 }
-curve(sqrt(x), from=0, to=1)
+curve(sqrt(x), from=0, to=1, add = T)
 
 
-prop = function(R, G){
-  (R^G * (1 - R^-1))/(R^G - R^-1)
-}
-prop(7/4, 4)
+# prop = function(R, G){
+#   (R^G * (1 - R^-1))/(R^G - R^-1)
+# }
+# prop(7/4, 4)
