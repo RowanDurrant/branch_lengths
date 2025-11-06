@@ -5,7 +5,7 @@ library(seqinr)
 
 set.seed(895634)
 
-par(mfrow = c(1,3))
+par(mfrow = c(2,2))
 
 # for(j in c(115, 140, 193, 171)){
 #   tree = read.tree(paste0("output/simulation_trees/simSubsampled_1.05_1_0.002_",j,"_0.9.fasta.treefile"))
@@ -58,7 +58,7 @@ for(j in c(1,1.05,1.2,1.5,1.7,2,3,4,5,6,7,8)){
   if(file.exists(paste0("output/deterministic/deterministic_",j,".fasta.treefile"))){
     
     tree = read.tree(paste0("output/deterministic/deterministic_",j,".fasta.treefile"))
-    #plot(tree, show.tip.label = F)
+    plot(tree, show.tip.label = F)
     
     meta = read.csv(paste0("output/deterministic/deterministic_",j,".csv"))
     
