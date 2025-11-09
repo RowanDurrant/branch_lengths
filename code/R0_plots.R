@@ -12,10 +12,11 @@ for(j in 1:length(R0s)){
     for(l in 1:reps){
       tree = read.tree(paste0("output/deterministic/deterministic_",R0s[j],".fasta.treefile"))
       tips = append(tips, Ntip(tree))
+      n = Ntip(tree)
       treelength = append(treelength, sum(tree$edge.length))
       rep = append(rep, l)
       r0 = append(r0, R0s[j])
-      for(i in 1:length(5:tips[1])){
+      for(i in 1:length(5:n)){
         to_remove = sample(tree$tip.label,1)
         tree = drop.tip(tree, to_remove)
         r0 = append(r0, R0s[j])
@@ -29,5 +30,5 @@ for(j in 1:length(R0s)){
 df = data.frame(cbind(r0, rep, tips, treelength, prop_T, p))
 
 ggplot(data = df, aes(x = tips, y = treelength))+
-  geom_point()+facet_wrap(~r0)+
+  geom_point()+facet_wrap(~as.numeric(r0))+
   theme_bw()
