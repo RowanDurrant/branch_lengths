@@ -4,7 +4,7 @@ library(ape)
 library(seqinr)
 
 set.seed(895634)
-
+`%!in%` = Negate(`%in%`)
 par(mfrow = c(2,2))
 
 #deterministic
@@ -38,6 +38,7 @@ for(j in c(1,1.05,1.2,1.5,1.7,2,3,4,5,6,7,8)){
     mean_all = numeric(length(4:Ntip(tree)))
     mean_external = numeric(length(4:Ntip(tree)))
     mean_internal = numeric(length(4:Ntip(tree)))
+    d_1 = numeric(length(4:Ntip(tree)))
     
     ratio[1] = mean(ee)/mean(tree$edge.length)
     tips[1] = Ntip(tree)
@@ -59,6 +60,14 @@ for(j in c(1,1.05,1.2,1.5,1.7,2,3,4,5,6,7,8)){
       ratio[i+1] = mean(ee)/mean(tree$edge.length)
       tips[i+1] = Ntip(tree)
       treelength[i+1] = sum(tree$edge.length)
+      
+      meta_sub = meta[meta$caseID %in% tree$tip.label,]
+      d_1_cases = subset(meta_sub$parentID[meta_sub$parentID %in% meta_sub$caseID], 
+                         !(duplicated(meta_sub$parentID[meta_sub$parentID %in% meta_sub$caseID])|
+                             duplicated(meta_sub$parentID[meta_sub$parentID %in% meta_sub$caseID], 
+                                        fromLast = TRUE)))
+      d_1_cases = append(d_1_cases, meta_sub$caseID[meta_sub$caseID %!in% meta_sub$parentID])
+      d_1[i+1] = length(d_1_cases)/length(tree$tip.label)
     }
     prop_T = treelength/max(treelength)
     p = tips/max(tips)
@@ -68,11 +77,12 @@ for(j in c(1,1.05,1.2,1.5,1.7,2,3,4,5,6,7,8)){
     curve(sqrt(x), from=0, to=1, col = "blue", add = T)
     curve(x^prop_0, from=0, to=1, col = "red", add = T)
     # plot(ratio ~ tips)
-    plot(mean_all*15000~p, ylim = c(0,3))
-    points(mean_external*15000~p, col = "red")
-    points(mean_internal*15000~p, col = "blue")
-    abline(h = prop_0, col = "red")
-    abline(h = 0.5)
+    # plot(mean_all*15000~p, ylim = c(0,3))
+    # points(mean_external*15000~p, col = "red")
+    # points(mean_internal*15000~p, col = "blue")
+    # abline(h = prop_0, col = "red")
+    # abline(h = 0.5)
+    plot(d_1 ~ tips)
   }
  
 }
