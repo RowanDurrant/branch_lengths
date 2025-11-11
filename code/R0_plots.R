@@ -1,34 +1,45 @@
 #deterministic
-R0s = c(1,1.05,1.2,1.5,1.7,2,3,4,5,6)
+R0s = c(1.05,1.2,1.5,1.7,2,3,4,5,6)
 reps = 10
 
 tips = c()
 treelength = c()
 r0 = c()
-rep = c()
+d_0 = c()
 
 for(j in 1:length(R0s)){
   if(file.exists(paste0("output/deterministic/deterministic_",R0s[j],".fasta.treefile"))){
-    for(l in 1:reps){
       tree = read.tree(paste0("output/deterministic/deterministic_",R0s[j],".fasta.treefile"))
+      meta = read.csv(paste0("output/deterministic/deterministic_",R0s[j],".csv"))
       tips = append(tips, Ntip(tree))
+      d_0_init = length(meta$caseID[meta$caseID %!in% meta$parentID])/nrow(meta)
+      d_0 = append(d_0, d_0_init)
       n = Ntip(tree)
       treelength = append(treelength, sum(tree$edge.length))
-      rep = append(rep, l)
       r0 = append(r0, R0s[j])
       for(i in 1:length(5:n)){
         to_remove = sample(tree$tip.label,1)
         tree = drop.tip(tree, to_remove)
         r0 = append(r0, R0s[j])
+        d_0 = append(d_0, d_0_init)
         tips = append(tips, Ntip(tree))
         treelength = append(treelength, sum(tree$edge.length))
       }
     }
   }
+
+df = data.frame(cbind(r0, d_0, tips, treelength))
+df$prop_T = NA
+df$p = NA
+df$pred_curve = NA
+for(k in 1:nrow(df)){
+  df$prop_T[k] = df$treelength[k]/max(df$treelength[df$r0 == df$r0[k]])
+  df$p[k] = df$tips[k]/max(df$tips[df$r0 == df$r0[k]])
+  df$pred_curve[k] = as.numeric(df$p[k])^as.numeric(df$d_0[k])
 }
 
-df = data.frame(cbind(r0, rep, tips, treelength, prop_T, p))
-
-ggplot(data = df, aes(x = tips, y = treelength))+
-  geom_point()+facet_wrap(~as.numeric(r0))+
-  theme_bw()
+ggplot(data = df, aes(x = p, y = prop_T))+
+  geom_point(alpha =0.1, colour = "pink")+facet_wrap(~as.numeric(r0))+
+  theme_bw()+ ylab("Normalised tree length")+
+  xlab("Proportion of cases in sequenced")+
+  geom_line(aes(x = p, y = pred_curve), colour = "black")

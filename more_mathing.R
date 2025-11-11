@@ -39,6 +39,7 @@ for(j in c(1,1.05,1.2,1.5,1.7,2,3,4,5,6,7,8)){
     mean_external = numeric(length(4:Ntip(tree)))
     mean_internal = numeric(length(4:Ntip(tree)))
     d_1 = numeric(length(4:Ntip(tree)))
+    d_0 = numeric(length(4:Ntip(tree)))
     
     ratio[1] = mean(ee)/mean(tree$edge.length)
     tips[1] = Ntip(tree)
@@ -66,8 +67,10 @@ for(j in c(1,1.05,1.2,1.5,1.7,2,3,4,5,6,7,8)){
                          !(duplicated(meta_sub$parentID[meta_sub$parentID %in% meta_sub$caseID])|
                              duplicated(meta_sub$parentID[meta_sub$parentID %in% meta_sub$caseID], 
                                         fromLast = TRUE)))
-      d_1_cases = append(d_1_cases, meta_sub$caseID[meta_sub$caseID %!in% meta_sub$parentID])
+      d_0_cases = meta_sub$caseID[meta_sub$caseID %!in% meta_sub$parentID]
+      d_1_cases = append(d_1_cases, d_0_cases)
       d_1[i+1] = length(d_1_cases)/length(tree$tip.label)
+      d_0[i+1] = length(d_0_cases)/length(tree$tip.label)
     }
     prop_T = treelength/max(treelength)
     p = tips/max(tips)
@@ -83,6 +86,7 @@ for(j in c(1,1.05,1.2,1.5,1.7,2,3,4,5,6,7,8)){
     # abline(h = prop_0, col = "red")
     # abline(h = 0.5)
     plot(d_1 ~ tips)
+    points(d_0 ~ tips, col = "blue")
   }
  
 }
