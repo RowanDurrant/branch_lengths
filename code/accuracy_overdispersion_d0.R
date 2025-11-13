@@ -118,7 +118,7 @@ p2 = ggplot(df_accuracy_limited, aes(x = as.numeric(proportion_seqd_all),
   geom_point(alpha = 0.5, size = 2) + theme_bw() +
   scale_y_continuous(trans = log_trans(), 
                      breaks = c(1/8,1/4,1/2,1,2,4,8,16),
-                     limits = c(1/2, 20),
+                     limits = c(1/8, 20),
                      labels = scales::comma
   )+
   xlab("True proportion sequenced") + ylab("Accuracy (ratio, log scaled)")+ 
