@@ -14,6 +14,7 @@ proportions = c(0.01, 0.02, 0.05, 0.07, 0.1,
 
 #variables
 R0 = 1.7
+perTimeRate = 2e-04
 nbinom_sizes = c(0.5,1,2)
 
 #set up vectors for df
@@ -36,22 +37,22 @@ no_seqs = c()
         if(file.exists(paste0("output/overdispersion/overdispersion",R0,"_",s,"_",r,".csv"))){
           epidata = read.csv(paste0("output/overdispersion/overdispersion",R0,"_",s,"_",r,".csv"))
           
-          MR = perTimeRate * (28/365)
+          MR = 2e-04*(28/365)
           
           for(proportion in proportions){ 
             if(file.exists(paste0("output/overdispersion_trees/overdispersion_",R0,"_",s,"_",r,"_",proportion,".fasta.treefile"))){
               
               mytree = read.tree(paste0("output/overdispersion_trees/overdispersion_",R0,"_",s,"_",r,"_",proportion,".fasta.treefile"))
-              tips = length(mytree$tip.label)
-              no_seqs = append(no_seqs, tips)
-              outbreak_id = append(outbreak_id, paste0(r,"_",g))
+              no_tips = length(mytree$tip.label)
+              no_seqs = append(no_seqs, no_tips)
+              outbreak_id = append(outbreak_id, paste0(r,"_",s))
               trueSize_all = append(trueSize_all, nrow(epidata))
-              proportion_seqd_all = append(proportion_seqd_all, tips/nrow(epidata))
+              proportion_seqd_all = append(proportion_seqd_all, no_tips/nrow(epidata))
               mean_branchlength = mean(mytree$edge.length)
               mean_branch_length = append(mean_branch_length, mean_branchlength)
               
               f = function(p, m = MR, 
-                           S = tips, L = mean_branchlength){
+                           S = no_tips, L = mean_branchlength){
                 2*L*sqrt(p) - (m*(S-p)/(S-1))
                 
               }
@@ -59,17 +60,16 @@ no_seqs = c()
               estimate_meanbranch_uniroot = tryCatch(uniroot(f, c(0,1.5))$root, error=function(err) NA)
               estimate_seqd_meanbranch_uniroot = append(estimate_seqd_meanbranch_uniroot, estimate_meanbranch_uniroot)
               estSize_meanbranch_uniroot = append(estSize_meanbranch_uniroot, 
-                                                  tips/estimate_meanbranch_uniroot)
+                                                  no_tips/estimate_meanbranch_uniroot)
               
               estimate_meanbranch_simple = (MR / (2*mean_branchlength))^2
               estimate_seqd_meanbranch_simple = append(estimate_seqd_meanbranch_simple, estimate_meanbranch_simple)
               estSize_meanbranch_simple = append(estSize_meanbranch_simple, 
-                                                 tips/estimate_meanbranch_simple)
+                                                 no_tips/estimate_meanbranch_simple)
               
               nbinom_size = append(nbinom_size, s)
-              tips = append(tips, tips)
               
-              print(paste0(r,"_",k,"_",perTimeRate,"_",g,"_", year))
+              print(paste0(r,"_",k,"_",perTimeRate,"_", s))
             }
           }
           
