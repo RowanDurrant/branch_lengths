@@ -1,3 +1,7 @@
+library(ape)
+library(ggplot2)
+`%!in%` = Negate(`%in%`)
+
 #deterministic
 R0s = c(1.05,1.2,1.5,1.7,2,3,4,5,6)
 reps = 10
@@ -40,6 +44,9 @@ for(k in 1:nrow(df)){
 
 ggplot(data = df, aes(x = p, y = prop_T))+
   geom_point(alpha =0.1, colour = "pink")+facet_wrap(~as.numeric(r0))+
+  stat_function(fun = function(x) sqrt(x), 
+                colour = "darkgrey", linetype = "dashed")+
   theme_bw()+ ylab("Normalised tree length")+
   xlab("Proportion of cases in sequenced")+
   geom_line(aes(x = p, y = pred_curve), colour = "black")
+
