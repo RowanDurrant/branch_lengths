@@ -42,11 +42,21 @@ for(k in 1:nrow(df)){
   df$pred_curve[k] = as.numeric(df$p[k])^as.numeric(df$d_0[k])
 }
 
+dat_text <- data.frame(
+  label = paste("z =", round(unique(d_0),3)),
+  r0   = R0s,
+  x     = c(0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75),
+  y     = c(0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25)
+)
+
 ggplot(data = df, aes(x = p, y = prop_T))+
   geom_point(alpha =0.1, colour = "pink")+facet_wrap(~as.numeric(r0))+
   stat_function(fun = function(x) sqrt(x), 
                 colour = "darkgrey", linetype = "dashed")+
   theme_bw()+ ylab("Normalised tree length")+
   xlab("Proportion of cases in sequenced")+
-  geom_line(aes(x = p, y = pred_curve), colour = "black")
+  geom_line(aes(x = p, y = pred_curve), colour = "black")+ geom_text(
+    data    = dat_text,
+    mapping = aes(x = x, y = y, label = label)
+  )
 
