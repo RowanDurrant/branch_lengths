@@ -5,21 +5,28 @@ library(seqinr)
 library(scales)
 set.seed(8593693)
 
-prop_sampled = c()
-prop_in_95ci = c()
+point_estimates = c()
+true_values = c()
+upper = c()
+lower = c()
+prop_seqd = c()
+ids = c()
 
-for(k in c(0.05, 0.1, 0.2)){
+for(k in c(0.01, 0.02, 0.05, 0.1, 0.15, 0.2,
+           0.3, 0.4, 0.5)){
   outbreak_size = c()
   in_95ci = c()
   
-  for(j in c(6,9,10,11,32)){
-    if(file.exists(paste0("output/simulation_trees/simSubsampled_1.7_1_2e-04_",j,"_",k,".fasta.treefile"))){
-      df = read.csv(paste0("output/simulation_output/simFullCases_perTime_1.7_1_2e-04_",j,".csv"))
-      seqs = read.fasta(paste0("output/simulation_subsampled/simSubsampled_1.7_1_2e-04_",j,"_",k,".fasta"))
-      mytree = read.tree(paste0("output/simulation_trees/simSubsampled_1.7_1_2e-04_",j,"_",k,".fasta.treefile"))
+  for(j in 1:273){
+    if(file.exists(paste0("output/simulation_trees/simSubsampled_1.7_1_0.002_",j,"_",k,".fasta.treefile"))){
+      df = read.csv(paste0("output/simulation_output/simFullCases_perTime_1.7_1_0.002_",j,".csv"))
+      seqs = read.fasta(paste0("output/simulation_subsampled/old/simSubsampled_1.7_1_0.002_",j,"_",k,".fasta"))
+      mytree = read.tree(paste0("output/simulation_trees/simSubsampled_1.7_1_0.002_",j,"_",k,".fasta.treefile"))
       tips = length(mytree$tip.label)
+      prop_seqd = append(prop_seqd, k); print(k)
+      ids = append(ids, j)
       mean_branchlength = mean(mytree$edge.length)
-      MR = 2e-04 * mean(df$transD - df$infD)/365
+      MR = 0.002 * mean(df$transD - df$infD)/365
       
       f = function(p, m = MR, 
                    S = tips, L = mean_branchlength){
@@ -29,8 +36,8 @@ for(k in c(0.05, 0.1, 0.2)){
       
       estimate_meanbranch_uniroot = tryCatch(uniroot(f, c(0,1.5))$root, error=function(err) NA)
       point_estimate = tips/estimate_meanbranch_uniroot
+      point_estimates = append(point_estimates, point_estimate)
       true_value = nrow(df)
-      outbreak_size = append(outbreak_size, true_value)
       sample_size = c()
       estimate = c()
       for(i in 1:100){
@@ -41,32 +48,22 @@ for(k in c(0.05, 0.1, 0.2)){
         sample_size = append(sample_size, tips)
         prop = tryCatch(uniroot(f, c(0,1.5))$root, error=function(err) NA)
         estimate = append(estimate, tips/prop)
-        
-        subset = seqs[names(seqs) %in% to_keep]
-        write.fasta(subset, names = as.character(to_keep[order(to_keep)]), 
-                    file.out = paste0("confidence_interval_testing/resampling/simSubsampled_1.7_1_2e-04_",j,"_",k,"_",i,".fasta"), 
-                    open = "w", nbchar = 60, as.string = F)
       }
       
       quants = quantile(estimate, c(0.025, 0.975), na.rm = T)
-      
-      # hist(estimate, breaks = 50)
-      # abline(v = point_estimate, col = "red", lty = "dashed")
-      # abline(v = quants, col = "red")
-      # abline(v = true_value, col = "blue")
-      # 
-      # plot(estimate ~ sample_size)
-      # abline(h = true_value, col = "blue")
-      
-      in_95ci = append(in_95ci, (true_value >= unname(quants[1]) & 
-                                   true_value <= unname(quants[2])))
+      true_values = append(true_values, true_value)
+      upper = append(upper, quants[2])
+      lower = append(lower, quants[1])
     }
   }
-  
-  prop_sampled = append(prop_sampled, k)
-  prop_in_95ci = append(prop_in_95ci, length(in_95ci[in_95ci == T])/length(in_95ci))
 }
 
-plot(prop_in_95ci ~ prop_sampled)
+df2 = as.data.frame(cbind(ids, prop_seqd, true_values, point_estimates, upper, lower))
+df2$within_bounds = true_values > lower & true_values < upper
 
-
+ggplot(data = df2, aes(x = point_estimates/true_values, y = as.factor(ids)))+
+  geom_point(aes(colour = within_bounds))+
+  geom_vline(xintercept = 1)+
+  geom_errorbar(aes(xmin=lower/true_values, xmax=upper/true_values, colour = within_bounds), width=.1) +
+  facet_wrap(~prop_seqd)+
+  theme_bw()
