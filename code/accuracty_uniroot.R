@@ -245,3 +245,17 @@ quantile(abs(as.numeric(df_accuracy_limited$accuracy_seqd_meanbranch_uniroot[df_
          probs = c(0.95))
 
 #write.csv(df_accuracy_limited, "output/accuracy.csv", row.names = F)
+
+accuracy = read.csv("output/accuracy.csv")
+
+ggplot(data = accuracy, aes(x = as.numeric(proportion_seqd_all), 
+                                       y = as.numeric(accuracy_ratio_uniroot)))+
+  geom_hline(yintercept = 1) + 
+  geom_point(alpha = 0.6, size = 2, colour = "skyblue")+
+  facet_grid(outbreak_R0 ~ as.numeric(outbreak_subrate))+
+  xlab("True proportion sequenced")+ ylab("Accuracy (ratio, log scaled)")+
+  scale_y_continuous(trans = log_trans(), 
+                     breaks = c(1/4,1/2,1,2,4),
+                     limits = c(1/4, 4),
+                     labels = scales::comma)+
+  theme_bw()
