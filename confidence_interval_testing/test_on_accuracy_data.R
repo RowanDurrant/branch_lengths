@@ -14,7 +14,7 @@ gtfit <- glmmTMB(accuracy_ratio_uniroot~bs(estimate_seqd_meanbranch_uniroot, 4)
 props = c(0.01,0.02,0.05,0.1,
           0.15,0.2,0.25,0.3,0.4,
           0.5,0.6,0.7,0.8,0.9)
-
+ 
 df = data.frame(estimate_seqd_meanbranch_uniroot = props)
 
 #predict standard deviation
