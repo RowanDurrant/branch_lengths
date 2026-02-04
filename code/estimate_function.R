@@ -1,18 +1,14 @@
 library(glmmTMB)
 
-f = function(p, m = MR, 
-             S = tips, L = mean_branchlength){
-  2*L*sqrt(p) - (m*(S-p)/(S-1))
-}
-
 estimate_Size = function(tree, MR, accuracy_data){
-  
   mean_branchlength = mean(tree$edge.length)
   tips = length(tree$tip.label)
-  
-  treelength = sum(tree$edge.length)
-  
+  f = function(p, m = MR, 
+               S = tips, L = mean_branchlength){
+    2*L*sqrt(p) - (m*(S-p)/(S-1))
+  }
   prop_ests = tryCatch(uniroot(f, c(0,1.5))$root, error=function(err) NA)
+  print(prop_ests)
   
   #bring in uncertainty from method itself
   gtfit <- glmmTMB(accuracy_ratio_uniroot~bs(estimate_seqd_meanbranch_uniroot, 4)
