@@ -63,6 +63,14 @@ df_curve = df_curve[df_curve$outbreak_size > 500,]
 library(ggplot2)
 library(ggpubr)
 
+df_curve$subrate_label = NA
+df_curve$R0_label = NA
+
+df_curve$subrate_label[df_curve$outbreak_subrate == 0.002] = "0.002 subs/site/yr"
+df_curve$R0_label[df_curve$outbreak_R0 == 1.05] = "R0 = 1.05"
+df_curve$subrate_label[df_curve$outbreak_subrate == 2e-04] = "0.0002 subs/site/yr"
+df_curve$R0_label[df_curve$outbreak_R0 == 1.7] = "R0 = 1.7"
+
 ggplot(data = df_curve, 
           aes(x = proportion_seqd, y = prop_treelength, colour = outbreak_size))+
   stat_function(fun = function(x) (sqrt(x)), 
@@ -73,4 +81,4 @@ ggplot(data = df_curve,
   scale_color_viridis_c(trans = "log10", direction = -1,
                         breaks = c(1500, 3000, 6000, 12000)) +
   theme_bw()+
-  facet_grid(outbreak_R0 ~ outbreak_subrate)
+  facet_grid(R0_label ~ subrate_label)
