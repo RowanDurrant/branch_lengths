@@ -248,12 +248,17 @@ write.csv(df_accuracy_limited, "output/accuracy_uniroot.csv", row.names = F)
 
 accuracy = read.csv("output/accuracy_uniroot.csv")
 
+accuracy$subrate_label[accuracy$outbreak_subrate == 0.002] = "0.002 subs/site/yr"
+accuracy$R0_label[accuracy$outbreak_R0 == 1.05] = "R0 = 1.05"
+accuracy$subrate_label[accuracy$outbreak_subrate == 2e-04] = "0.0002 subs/site/yr"
+accuracy$R0_label[accuracy$outbreak_R0 == 1.7] = "R0 = 1.7"
+
 ggplot(data = accuracy, aes(x = as.numeric(proportion_seqd_all), 
                             y = as.numeric(accuracy_ratio_uniroot),
                             colour = trueSize_all))+
   geom_hline(yintercept = 1, linetype = "dashed") + 
   geom_point(alpha = 0.6, size = 2)+
-  facet_grid(outbreak_R0 ~ as.numeric(outbreak_subrate))+
+  facet_grid(R0_label ~ subrate_label)+
   xlab("True proportion sequenced")+ ylab("Accuracy (ratio, log scaled)")+
   scale_y_continuous(trans = log_trans(), 
                      breaks = c(1/4,1/2,1,2,4),

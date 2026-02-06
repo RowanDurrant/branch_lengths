@@ -27,11 +27,13 @@ estimate_Size = function(tree, MR, accuracy_data){
     p_2.5_50_97.5 = df$estimate_seqd_meanbranch_uniroot*ci_2.5_50_97.5
     N_2.5_50_97.5 = tips/p_2.5_50_97.5
     
-    df$adjusted_estimate_p = p_2.5_50_97.5[2]
+    df$mean_branch_length = mean_branchlength
+    
+    df$mean_estimate_p = p_2.5_50_97.5[2]
     df$lower_estimate_p = p_2.5_50_97.5[1]
     df$upper_estimate_p = p_2.5_50_97.5[3]
     
-    df$adjusted_estimate_N = N_2.5_50_97.5[2]
+    df$mean_estimate_N = N_2.5_50_97.5[2]
     df$lower_estimate_N = N_2.5_50_97.5[3]
     df$upper_estimate_N = N_2.5_50_97.5[1]
     
@@ -70,7 +72,8 @@ estimate_Size = function(tree, MR, accuracy_data){
     p_2.5_50_97.5 = eval_quantile(combined_dists, c(0.025, 0.5, 0.975))
     N_2.5_50_97.5 = tips/p_2.5_50_97.5
     
-    df2 = data.frame(mean_estimate_p = p_2.5_50_97.5[2],
+    df2 = data.frame(mean_branch_length = mean_branchlength,
+                    mean_estimate_p = p_2.5_50_97.5[2],
                     lower_estimate_p = p_2.5_50_97.5[1],
                     upper_estimate_p = p_2.5_50_97.5[3],
                     mean_estimate_N = N_2.5_50_97.5[2],

@@ -82,3 +82,4 @@ ggplot(data = df_curve,
                         breaks = c(1500, 3000, 6000, 12000)) +
   theme_bw()+
   facet_grid(R0_label ~ subrate_label)
+
