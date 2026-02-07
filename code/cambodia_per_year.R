@@ -5,7 +5,7 @@ library(stringr)
 source("code/estimate_function.R")
 accuracy_df = read.csv("output/accuracy.csv")
 
-seqs = read.fasta("other_outbreaks/Cambodia_aligned.fasta")
+seqs = read.fasta("other_outbreaks/BEAST_DTA_SEA_Cambodian-clade.fasta")
 
 meta = data.frame(seq_name = rep(NA, length(seqs)),
                   date = rep(NA, length(seqs)),
@@ -22,12 +22,13 @@ hist(as.numeric(meta$year), breaks = min(as.numeric(meta$year)):max(as.numeric(m
 min(as.numeric(meta$year))
 max(as.numeric(meta$year))
 
-# for(j in min(as.numeric(meta$year)):max(as.numeric(meta$year))){
-#   seqs_subset = seqs[names(seqs) %in% meta$seq_name[as.numeric(meta$year) <= j]]
-#   print(length(seqs_subset))
-#   write.fasta(seqs_subset, names = names(seqs_subset), file.out = paste0("other_outbreaks/cambodia_up_to_",j,".fasta"))
-# }
+for(j in min(as.numeric(meta$year)):max(as.numeric(meta$year))){
+  seqs_subset = seqs[names(seqs) %in% meta$seq_name[as.numeric(meta$year) <= j]]
+  print(length(seqs_subset))
+  write.fasta(seqs_subset, names = names(seqs_subset), file.out = paste0("other_outbreaks/cambodia_up_to_",j,".fasta"))
+}
 
+#run trees
 
 BEAST_log = read.table("other_outbreaks/BEAST_DTA_SEA.log", header = T)
 #remove burn-in
@@ -38,11 +39,14 @@ generation_interval = 28/365
 mutation_BEAST = mean(BEAST_log$default.meanRate) * generation_interval
 
 tree_list = list()
-years = min(as.numeric(meta$year)):max(as.numeric(meta$year))
+years = min(as.numeric(meta$year)):2014
+tree_lengths = c()
 for(k in 1:length(years)){
-  tree_list[[k]] = read.tree(paste0("other_outbreaks/cambodia_up_to_",years[k],".fasta.treefile"))
-  print(sum(tree_list[[k]]$edge.length))
+  tree_list[[k]] = read.tree(paste0("other_outbreaks/cambodia_up_to_",years[k],"_aligned.fasta.treefile"))
+  tree_lengths [k] = sum(tree_list[[k]]$edge.length)
 }
+
+plot(tree_lengths ~ years)
 
 years_df = data_frame(year = years, n_seqs = NA, 
                       mean_branch_length = NA, raw_est = NA,
@@ -71,7 +75,7 @@ for(i in 1:nrow(years_df)){
   }
   
   years_df$mean_branch_length[i] = ests$mean_branch_length
-  years_df$raw_est[i] = years_df$n_seqs[i]/ests$raw_estimate_p
+  years_df$raw_est[i] = sum(years_df$n_seqs[1:i])/ests$raw_estimate_p
 }
 
 years_df$annual_p_mean = years_df$n_seqs/years_df$annual_mean
@@ -108,3 +112,5 @@ ggarrange(p1,p3,p2,
           nrow = 1)
 
 plot(data = years_df, cumulative_mean ~ year)
+plot(data = years_df, raw_est ~ year)
+plot(data = years_df, mean_branch_length ~ year)
