@@ -32,7 +32,7 @@ mutation_BEAST = mean(BEAST_log$default.meanRate) * generation_interval
 
 years = 2010:min(as.numeric(meta$year))
 
-years_df = data_frame(year = years, n_seqs = NA, 
+years_df = data.frame(year = years, n_seqs = NA, 
                       mean_branch_length = NA,
                       cumulative_mean = NA, 
                       cumulative_lower = NA, cumulative_upper = NA,
