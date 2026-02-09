@@ -19,14 +19,6 @@ for(i in 1:length(seqs)){
 
 hist(as.numeric(meta$year), breaks = min(as.numeric(meta$year)):max(as.numeric(meta$year)))
 
-min(as.numeric(meta$year))
-max(as.numeric(meta$year))
-
-for(j in min(as.numeric(meta$year)):max(as.numeric(meta$year))){
-  seqs_subset = seqs[names(seqs) %in% meta$seq_name[as.numeric(meta$year) <= j]]
-  print(length(seqs_subset))
-  write.fasta(seqs_subset, names = names(seqs_subset), file.out = paste0("other_outbreaks/cambodia_up_to_",j,".fasta"))
-}
 
 #run trees
 
@@ -38,44 +30,40 @@ generation_interval = 28/365
 
 mutation_BEAST = mean(BEAST_log$default.meanRate) * generation_interval
 
-tree_list = list()
-years = min(as.numeric(meta$year)):2014
-tree_lengths = c()
-for(k in 1:length(years)){
-  tree_list[[k]] = read.tree(paste0("other_outbreaks/cambodia_up_to_",years[k],"_aligned.fasta.treefile"))
-  tree_lengths [k] = sum(tree_list[[k]]$edge.length)
-}
-
-plot(tree_lengths ~ years)
+years = 2010:min(as.numeric(meta$year))
 
 years_df = data_frame(year = years, n_seqs = NA, 
-                      mean_branch_length = NA, raw_est = NA,
+                      mean_branch_length = NA,
                       cumulative_mean = NA, 
                       cumulative_lower = NA, cumulative_upper = NA,
                       annual_mean = NA, annual_lower = NA, annual_upper = NA)
 
+full_tree = read.tree("other_outbreaks/Cambodia_aligned.fasta.treefile")
+
 for(i in 1:nrow(years_df)){
-  ests = estimate_Size(tree_list[[i]], mutation_BEAST, accuracy_df)
+  seqs_subset = names(seqs[names(seqs) %in% meta$seq_name[as.numeric(meta$year) > years_df$year[i]]])
+  subtree = drop.tip(full_tree, seqs_subset)
+  ests = estimate_Size(subtree, mutation_BEAST, accuracy_df)
   
   years_df$cumulative_mean[i] = ests$mean_estimate_N
   years_df$cumulative_lower[i] = ests$lower_estimate_N
   years_df$cumulative_upper[i] = ests$upper_estimate_N
   
-  if(i == 1){
-    years_df$n_seqs[i] = length(tree_list[[i]]$tip.label)
+  years_df$mean_branch_length[i] = ests$mean_branch_length
+}
+
+for(i in 1:nrow(years_df)){
+  years_df$n_seqs[i] = nrow(meta[meta$year == years_df$year[i],])
+  if(years_df$year[i] == min(as.numeric(meta$year))){
     years_df$annual_mean[i] = years_df$cumulative_mean[i]
     years_df$annual_lower[i] = years_df$cumulative_lower[i]
     years_df$annual_upper[i] = years_df$cumulative_upper[i]
   }
   else{
-    years_df$n_seqs[i] = length(tree_list[[i]]$tip.label) - sum(years_df$n_seqs[1:i-1])
-    years_df$annual_mean[i] = years_df$cumulative_mean[i] - years_df$cumulative_mean[i-1]
-    years_df$annual_lower[i] = years_df$cumulative_lower[i] - years_df$cumulative_lower[i-1]
-    years_df$annual_upper[i] = years_df$cumulative_upper[i] - years_df$cumulative_upper[i-1]
+    years_df$annual_mean[i] = years_df$cumulative_mean[i] - years_df$cumulative_mean[i+1]
+    years_df$annual_lower[i] = years_df$cumulative_lower[i] - years_df$cumulative_lower[i+1]
+    years_df$annual_upper[i] = years_df$cumulative_upper[i] - years_df$cumulative_upper[i+1]
   }
-  
-  years_df$mean_branch_length[i] = ests$mean_branch_length
-  years_df$raw_est[i] = sum(years_df$n_seqs[1:i])/ests$raw_estimate_p
 }
 
 years_df$annual_p_mean = years_df$n_seqs/years_df$annual_mean
