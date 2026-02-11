@@ -9,10 +9,10 @@ proportions = c(0.01, 0.02, 0.05, 0.07, 0.1,
                 0.15, 0.2, 0.25, 0.3, 0.4, 0.5,
                 0.6, 0.7, 0.8, 0.9)
 
-reps = 1:10
+reps = 1:5
 
 #variables
-nbinom_sizes = c(0.5,2) #subs/site/year
+nbinom_sizes = c(0.5,1,2) #subs/site/year
 R0 = 1.7
 
     for(r in reps){

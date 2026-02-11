@@ -1,11 +1,11 @@
 library(seqinr)
 
 R0 = 1.7
-nbinom_sizes = c(0.5,2)
-reps = 10
+nbinom_sizes = c(0.5,1,2)
+reps = 5
 
-max = 2000 #no. cases reached at generation that simulation cuts off at
-min = 1000 #minimum number of cases in outbreak
+max = 5000 #no. cases reached at generation that simulation cuts off at
+min = 2000 #minimum number of cases in outbreak
 
 #site-specific substitution rates calculated in IQtree
 tab=read.table('input/AL_Cosmopolitan_AF1b_whole_genome_nucleotide_alignment.fasta.rate',header=TRUE)

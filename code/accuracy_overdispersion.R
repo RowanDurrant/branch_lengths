@@ -5,8 +5,6 @@ library(ape)
 library(scales)
 set.seed(745)
 
-source("code/accuracy_time_biased.R")
-
 #how many different proportions of cases to sequence 
 proportions = c(0.01, 0.02, 0.05, 0.07, 0.1,
                 0.15, 0.2, 0.25, 0.3, 0.4, 0.5,
@@ -69,7 +67,7 @@ no_seqs = c()
               
               nbinom_size = append(nbinom_size, s)
               
-              print(paste0(r,"_",k,"_",perTimeRate,"_", s))
+              print(paste0(r,"_",perTimeRate,"_", s))
             }
           }
           
@@ -117,7 +115,6 @@ p2 = ggplot(df_accuracy_limited, aes(x = as.numeric(proportion_seqd_all),
   geom_point(alpha = 0.5, size = 2) + theme_bw() +
   scale_y_continuous(trans = log_trans(), 
                      breaks = c(1/8,1/4,1/2,1,2,4,8,16),
-                     limits = c(1/2, 20),
                      labels = scales::comma
   )+
   xlab("True proportion sequenced") + ylab("Accuracy (ratio, log scaled)")+ 
@@ -142,23 +139,4 @@ p3 = ggplot(dat, aes(x=offspring, y = rating, colour = cond)) +
   
 p3
 
-p4 = ggplot(df_accuracy_limited, aes(x = as.numeric(proportion_seqd_all),
-                                     y = as.numeric(mean_branch_length),
-                                     colour = as.factor(nbinom_size)))+
-  scale_color_viridis_d()+
-  geom_point(alpha = 0.5, size = 2) + theme_bw() +
-  stat_function(fun = function(x) (2e-04*(28/365))/(2*sqrt(x)), 
-                colour = "black", linetype = "dashed")+ 
-  # scale_y_continuous(trans = log_trans(), 
-  #                    breaks = c(1/8,1/4,1/2,1,2,4,8,16),
-  #                    limits = c(1/2, 20),
-  #                    labels = scales::comma
-  # )+
-  xlab("True proportion sequenced") + ylab("Mean branch length")+ 
-  labs(colour = "Negative binomial\nsize parameter")+
-  theme(legend.position = "none")
-
-p4
-
-ggarrange(p1, ggarrange(p2,p3, labels = c("B", "C"), common.legend = T, legend = "bottom"),
-          nrow = 2, labels = c("A", "B"), legend = "bottom")
+ggarrange(p3,p2, labels = "AUTO", common.legend = T, legend = "bottom")
