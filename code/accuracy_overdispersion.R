@@ -112,7 +112,7 @@ p2 = ggplot(df_accuracy_limited, aes(x = as.numeric(proportion_seqd_all),
                                      colour = as.factor(nbinom_size)))+
   scale_color_viridis_d()+
   geom_hline(yintercept = 1) + 
-  geom_point(alpha = 0.5, size = 2) + theme_bw() +
+  geom_point(alpha = 0.6, size = 2) + theme_bw() +
   scale_y_continuous(trans = log_trans(), 
                      breaks = c(1/8,1/4,1/2,1,2,4,8,16),
                      labels = scales::comma
