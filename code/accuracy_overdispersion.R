@@ -35,7 +35,7 @@ no_seqs = c()
         if(file.exists(paste0("output/overdispersion/overdispersion",R0,"_",s,"_",r,".csv"))){
           epidata = read.csv(paste0("output/overdispersion/overdispersion",R0,"_",s,"_",r,".csv"))
           
-          MR = 2e-04*(28/365)
+          MR = perTimeRate*(28/365)
           
           for(proportion in proportions){ 
             if(file.exists(paste0("output/overdispersion_trees/overdispersion_",R0,"_",s,"_",r,"_",proportion,".fasta.treefile"))){
