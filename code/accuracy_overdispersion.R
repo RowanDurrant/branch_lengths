@@ -121,7 +121,6 @@ p2 = ggplot(df_accuracy_limited, aes(x = as.numeric(proportion_seqd_all),
   labs(colour = "Negative binomial\nsize parameter")+
   theme(legend.position = "none")
 
-p2
 
 dat <- data.frame(offspring = 0:10,
                   cond = factor(rep(c("0.5","1","2"), each=11)), 
@@ -136,7 +135,5 @@ p3 = ggplot(dat, aes(x=offspring, y = rating, colour = cond)) +
   theme_bw()+
   xlab("No. secondary cases")+
   ylab("Density")
-  
-p3
 
 ggarrange(p3,p2, labels = "AUTO", common.legend = T, legend = "bottom")
