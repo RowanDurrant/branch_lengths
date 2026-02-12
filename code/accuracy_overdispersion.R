@@ -117,6 +117,7 @@ p2 = ggplot(df_accuracy_limited, aes(x = as.numeric(proportion_seqd_all),
                      breaks = c(1/8,1/4,1/2,1,2,4,8,16),
                      labels = scales::comma
   )+
+  geom_smooth(method = "gam", se = F)+
   xlab("True proportion sequenced") + ylab("Accuracy (ratio, log scaled)")+ 
   labs(colour = "Negative binomial\nsize parameter")+
   theme(legend.position = "none")
