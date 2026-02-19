@@ -98,9 +98,9 @@ summary_df = na.omit(summary_df)
 
 ggplot(data = summary_df, aes(x = as.factor(p), y = ratio, fill = as.factor(year)))+
   geom_hline(yintercept = 1, linetype = "dashed")+
-  geom_boxplot(outlier.size = 0.5, alpha = 0.8)+
+  geom_boxplot(outlier.size = 0.3, alpha = 0.8)+
   scale_y_continuous(trans = log_trans(), 
-                     breaks = c(1/256, 1/64, 1/16, 1/4,1,
+                     breaks = c(1/4096, 1/1024, 1/256, 1/64, 1/16, 1/4,1,
                                 4,16),
                      limits = c(0.00025, NA),
                      labels = scales::comma)+
@@ -110,3 +110,28 @@ ggplot(data = summary_df, aes(x = as.factor(p), y = ratio, fill = as.factor(year
   theme_bw()+
   facet_wrap(~years_removed)
 
+ggplot(data = summary_df, aes(x = p, y = ratio, colour = as.factor(year)))+
+  geom_hline(yintercept = 1, linetype = "dashed")+
+  geom_point( alpha = 0.8)+
+  scale_colour_viridis_d(name = "Year",
+                         direction = -1) +
+  xlab("Proportion of cases sequenced")+ ylab("Accuracy (ratio, log scaled)")+
+  theme_bw() + theme(legend.position = "bottom")+
+  scale_y_continuous(trans = log_trans(),
+                     breaks = c(1/4096, 1/1024, 1/256, 1/64, 1/16, 1/4,1,
+                                4,16),
+                     labels = scales::comma)+
+  facet_wrap(~years_removed)
+
+no_5_df = summary_df[summary_df$year != 5 & summary_df$years_removed == 1,]
+ggplot(data = no_5_df, aes(x = p, y = ratio, colour = as.factor(year)))+
+  geom_hline(yintercept = 1, linetype = "dashed")+
+  geom_point( alpha = 0.7)+
+  scale_colour_viridis_d(name = "Year",
+                         direction = -1) +
+  xlab("Proportion of cases sequenced")+ ylab("Accuracy (ratio, log scaled)")+
+  theme_bw() + theme(legend.position = "bottom")+
+  scale_y_continuous(trans = log_trans(),
+                     breaks = c(1/4096, 1/1024, 1/256, 1/64, 1/16, 1/4,1,
+                                4,16),
+                     labels = scales::comma)

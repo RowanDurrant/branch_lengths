@@ -104,3 +104,15 @@ ggplot(data = accuracy,
                         breaks = c(1500, 3000, 6000, 12000)) +
   theme_bw()+
   facet_grid(R0_label ~ subrate_label)
+
+ggplot(data = accuracy, 
+       aes(x = proportion_seqd_all, y = mean_branch_length, colour = trueSize_all))+
+  # stat_function(fun = function(x) (sqrt(x)), 
+  #               colour = "black", linetype = "dashed")+ 
+  geom_point(alpha = 0.9) + 
+  ylab("Mean branch length") + xlab("Proportion of cases sequenced") +
+  labs(colour = "Outbreak size")+
+  scale_color_viridis_c(trans = "log10", direction = -1,
+                        breaks = c(1500, 3000, 6000, 12000)) +
+  theme_bw()+
+  facet_wrap(R0_label ~ subrate_label, scales = "free")
