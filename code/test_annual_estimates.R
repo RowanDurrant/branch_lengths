@@ -85,7 +85,9 @@ for(seed in seeds){
 }
 
 summary_df$ratio = summary_df$est_N/summary_df$true_N
+summary_df$accuracy = log(summary_df$ratio)
 summary_df = na.omit(summary_df)
+summary_df = summary_df[!is.infinite(rowSums(summary_df)),]
 
 ggplot(data = summary_df, aes(x = as.factor(p), y = ratio, fill = as.factor(year)))+
   geom_hline(yintercept = 1, linetype = "dashed")+
@@ -119,3 +121,13 @@ ggplot(data = summary_df, aes(x = p, y = ratio, colour = as.factor(year)))+
                      breaks = c(1/1024,1/256, 1/64, 1/16, 1/4,1,
                                 4,16, 64),
                      labels = scales::comma)
+
+sqrt(mean(as.numeric(summary_df$accuracy)^2, na.rm = T))
+mean(as.numeric(summary_df$accuracy), na.rm = T)
+quantile(abs(as.numeric(summary_df$accuracy)), 
+         probs = c(0.95))
+
+sqrt(mean(as.numeric(summary_df$accuracy[summary_df$year %in% c(2,3,4)])^2, na.rm = T))
+mean(as.numeric(summary_df$accuracy[summary_df$year %in% c(2,3,4)]), na.rm = T)
+quantile(abs(as.numeric(summary_df$accuracy[summary_df$year %in% c(2,3,4)])), 
+         probs = c(0.95))
