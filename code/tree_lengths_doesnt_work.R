@@ -5,9 +5,11 @@ f = function(p, m = MR,
   2*L*sqrt(p) - (m*(S-p)/(S-1))
 }
 
+## Everyone agrees, and this is the robust, simple version
 f2 = function(p, m = MR, 
-             S = tips, L = treelength){
-  L - (m*((S/p)-1)*sqrt(p))
+             S = tips, T = treelength){
+  ## L - (m*((S/p)-1)*sqrt(p))
+  T*sqrt(p) - m*(S-p)
 }
 
 
