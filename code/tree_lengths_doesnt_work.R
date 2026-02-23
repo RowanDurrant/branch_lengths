@@ -1,3 +1,5 @@
+library(ape)
+
 f = function(p, m = MR, 
              S = tips, L = mean_branchlength){
   2*L*sqrt(p) - (m*(S-p)/(S-1))
