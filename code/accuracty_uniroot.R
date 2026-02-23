@@ -22,13 +22,11 @@ R0s = c(1.05, 1.7)
 input_prop = c()
 trueSize_all = c()
 proportion_seqd_all = c()
-mean_branch_length = c()
+tree_length = c()
 
-estSize_meanbranch_uniroot = c()
-estimate_seqd_meanbranch_uniroot = c()
+estimate_N_uniroot = c()
+estimate_p_uniroot = c()
 
-# estSize_meanbranch_simple = c()
-# estimate_seqd_meanbranch_simple = c()
 
 outbreak_R0 = c()
 outbreak_subrate = c()
@@ -54,25 +52,19 @@ for(k in seeds){
                 outbreak_id = append(outbreak_id, paste0(r,"_",g))
                 trueSize_all = append(trueSize_all, nrow(epidata))
                 proportion_seqd_all = append(proportion_seqd_all, tips/nrow(epidata))
-                mean_branchlength = mean(mytree$edge.length)
-                mean_branch_length = append(mean_branch_length, mean_branchlength)
+                treelength = sum(mytree$edge.length)
+                tree_length = append(tree_length, treelength)
                 
                 f = function(p, m = MR, 
-                             S = tips, L = mean_branchlength){
-                  2*L*sqrt(p) - (m*(S-p)/(S-1))
-                  
+                             S = tips, TL = treelength){
+                  TL*sqrt(p) - m*(S-p)
                 }
                 
-                estimate_meanbranch_uniroot = tryCatch(uniroot(f, c(0,1.5))$root, error=function(err) NA)
-                estimate_seqd_meanbranch_uniroot = append(estimate_seqd_meanbranch_uniroot, estimate_meanbranch_uniroot)
-                estSize_meanbranch_uniroot = append(estSize_meanbranch_uniroot, 
-                                                     tips/estimate_meanbranch_uniroot)
-                
-                # estimate_meanbranch_simple = (MR / (2*mean_branchlength))^2
-                # estimate_seqd_meanbranch_simple = append(estimate_seqd_meanbranch_simple, estimate_meanbranch_simple)
-                # estSize_meanbranch_simple = append(estSize_meanbranch_simple, 
-                #                                    tips/estimate_meanbranch_simple)
-                
+                estimate_uniroot = tryCatch(uniroot(f, c(0,1.5))$root, error=function(err) NA)
+                estimate_p_uniroot = append(estimate_p_uniroot, estimate_uniroot)
+                estimate_N_uniroot = append(estimate_N_uniroot, 
+                                                     tips/estimate_uniroot)
+
                 outbreak_subrate = append(outbreak_subrate, perTimeRate)
                 outbreak_R0 = append(outbreak_R0, r)
                 tips = append(tips, tips)
@@ -89,70 +81,84 @@ for(k in seeds){
   }
 }
 
-accuracy_seqd_meanbranch_uniroot = log(estimate_seqd_meanbranch_uniroot/proportion_seqd_all)
-accuracy_ratio_uniroot = estimate_seqd_meanbranch_uniroot/proportion_seqd_all
-percent_seqd_meanbranch_uniroot = ((estimate_seqd_meanbranch_uniroot-proportion_seqd_all)/proportion_seqd_all)*100
+accuracy_p_uniroot = log(estimate_p_uniroot/proportion_seqd_all)
+accuracy_ratio_uniroot = estimate_p_uniroot/proportion_seqd_all
+percent_p_uniroot = ((estimate_p_uniroot-proportion_seqd_all)/proportion_seqd_all)*100
 
-# accuracy_seqd_meanbranch_simple = log(estimate_seqd_meanbranch_simple/proportion_seqd_all)
-# accuracy_ratio_simple = estimate_seqd_meanbranch_simple/proportion_seqd_all
-# percent_seqd_meanbranch_simple = ((estimate_seqd_meanbranch_simple-proportion_seqd_all)/proportion_seqd_all)*100
-# 
 
 df_accuracy = data.frame(cbind(outbreak_id,
                                input_prop,
                                proportion_seqd_all,
-                               estimate_seqd_meanbranch_uniroot,
-                               #estimate_seqd_meanbranch_simple,
-                               accuracy_seqd_meanbranch_uniroot,
-                               #accuracy_seqd_meanbranch_simple,
-                               percent_seqd_meanbranch_uniroot,
-                               #percent_seqd_meanbranch_simple,
+                               estimate_N_uniroot,
+                               estimate_p_uniroot,
+                               accuracy_p_uniroot,
+                               percent_p_uniroot,
                                accuracy_ratio_uniroot,
-                               #accuracy_ratio_simple,
                                trueSize_all,
                                outbreak_subrate,
                                outbreak_R0,
-                               mean_branch_length,
+                               tree_length,
                                no_seqs))
 
 `%!in%` = Negate(`%in%`)
 
 
-write.csv(df_accuracy_limited, "output/accuracy_uniroot.csv", row.names = F)
+write.csv(df_accuracy, "output/accuracy_uniroot.csv", row.names = F)
 
 accuracy = read.csv("output/accuracy.csv")
 
-df_accuracy_limited = accuracy[as.numeric(accuracy$trueSize_all) > 500,]
+df_accuracy_limited = df_accuracy[as.numeric(df_accuracy$trueSize_all) > 500,]
 
 nrow(df_accuracy_limited[is.na(df_accuracy_limited$estimate_seqd_meanbranch_uniroot) ==T,])/
   nrow(df_accuracy)*100 #PERCENT!!!
 
 df_accuracy_limited = na.omit(df_accuracy_limited)
 
-sqrt(mean(as.numeric(df_accuracy_limited$accuracy_seqd_meanbranch_uniroot)^2, na.rm = T))
-mean(as.numeric(df_accuracy_limited$accuracy_seqd_meanbranch_uniroot), na.rm = T)
-quantile(abs(as.numeric(df_accuracy_limited$accuracy_seqd_meanbranch_uniroot)), 
+sqrt(mean(as.numeric(df_accuracy_limited$accuracy_p_uniroot)^2, na.rm = T))
+mean(as.numeric(df_accuracy_limited$accuracy_p_uniroot), na.rm = T)
+quantile(abs(as.numeric(df_accuracy_limited$accuracy_p_uniroot)), 
          probs = c(0.95))
 
 sqrt(mean(as.numeric(df_accuracy_limited$
-                       accuracy_seqd_meanbranch_uniroot[df_accuracy_limited$outbreak_R0 == 1.05])^2, 
+                       accuracy_p_uniroot[df_accuracy_limited$outbreak_R0 == 1.05])^2, 
           na.rm = T))
 mean(as.numeric(df_accuracy_limited$
-                  accuracy_seqd_meanbranch_uniroot[df_accuracy_limited$outbreak_R0 == 1.05]), na.rm = T)
+                  accuracy_p_uniroot[df_accuracy_limited$outbreak_R0 == 1.05]), na.rm = T)
 quantile(abs(as.numeric(df_accuracy_limited$
-                          accuracy_seqd_meanbranch_uniroot[df_accuracy_limited$outbreak_R0 == 1.05])), 
+                          accuracy_p_uniroot[df_accuracy_limited$outbreak_R0 == 1.05])), 
          probs = c(0.95))
 
 sqrt(mean(as.numeric(df_accuracy_limited$
-                       accuracy_seqd_meanbranch_uniroot[df_accuracy_limited$outbreak_R0 == 1.7])^2, 
+                       accuracy_p_uniroot[df_accuracy_limited$outbreak_R0 == 1.7])^2, 
           na.rm = T))
 mean(as.numeric(df_accuracy_limited$
-                  accuracy_seqd_meanbranch_uniroot[df_accuracy_limited$outbreak_R0 == 1.7]), na.rm = T)
+                  accuracy_p_uniroot[df_accuracy_limited$outbreak_R0 == 1.7]), na.rm = T)
 quantile(abs(as.numeric(df_accuracy_limited$
-                          accuracy_seqd_meanbranch_uniroot[df_accuracy_limited$outbreak_R0 == 1.7])), 
+                          accuracy_p_uniroot[df_accuracy_limited$outbreak_R0 == 1.7])), 
          probs = c(0.95))
 
+df_accuracy_limited$subrate_label[df_accuracy_limited$outbreak_subrate == 0.002] = "0.002 subs/site/yr"
+df_accuracy_limited$R0_label[df_accuracy_limited$outbreak_R0 == 1.05] = "R0 = 1.05"
+df_accuracy_limited$subrate_label[df_accuracy_limited$outbreak_subrate == 2e-04] = "0.0002 subs/site/yr"
+df_accuracy_limited$R0_label[df_accuracy_limited$outbreak_R0 == 1.7] = "R0 = 1.7"
 
+ggplot(data = df_accuracy_limited, aes(x = as.numeric(proportion_seqd_all), 
+                            y = as.numeric(accuracy_ratio_uniroot),
+                            colour = as.numeric(trueSize_all)))+
+  geom_hline(yintercept = 1, linetype = "dashed") + 
+  geom_point(alpha = 0.6, size = 2)+
+  facet_grid(R0_label ~ subrate_label)+
+  xlab("True proportion sequenced")+ ylab("Accuracy (ratio, log scaled)")+
+  scale_y_continuous(trans = log_trans(),
+                     breaks = c(1/4,1/2,1,2,4),
+                     limits = c(1/4, 4),
+                     labels = scales::comma)+
+  scale_color_viridis_c(trans = "log10", direction = -1,
+                        breaks = c(1500, 3000, 6000, 12000),
+                        name = "Outbreak size") +
+  theme_bw()
+
+#the old data
 accuracy$subrate_label[accuracy$outbreak_subrate == 0.002] = "0.002 subs/site/yr"
 accuracy$R0_label[accuracy$outbreak_R0 == 1.05] = "R0 = 1.05"
 accuracy$subrate_label[accuracy$outbreak_subrate == 2e-04] = "0.0002 subs/site/yr"
