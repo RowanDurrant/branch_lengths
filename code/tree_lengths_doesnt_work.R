@@ -8,7 +8,6 @@ f = function(p, m = MR,
 ## Everyone agrees, and this is the robust, simple version
 f2 = function(p, m = MR, 
              S = tips, T = treelength){
-  ## L - (m*((S/p)-1)*sqrt(p))
   T*sqrt(p) - m*(S-p)
 }
 

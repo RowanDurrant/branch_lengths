@@ -5,11 +5,11 @@ library(distplyr)
 
 estimate_Size = function(tree, MR, accuracy_data){
   if(length(MR) == 1){
-    mean_branchlength = mean(tree$edge.length)
+    treelength = sum(tree$edge.length)
     tips = length(tree$tip.label)
     f = function(p, m = MR, 
-                 S = tips, L = mean_branchlength){
-      2*L*sqrt(p) - (m*(S-p)/(S-1))
+                 S = tips, TL = treelength){
+      TL*sqrt(p) - m*(S-p)
     }
     prop_ests = tryCatch(uniroot(f, c(0,1.5))$root, error=function(err) NA)
     print(prop_ests)
@@ -28,7 +28,7 @@ estimate_Size = function(tree, MR, accuracy_data){
     p_2.5_50_97.5 = df$estimate_seqd_meanbranch_uniroot*ci_2.5_50_97.5
     N_2.5_50_97.5 = tips/p_2.5_50_97.5
     
-    df$mean_branch_length = mean_branchlength
+    df$treelength = treelength
     
     df$mean_estimate_p = p_2.5_50_97.5[2]
     df$lower_estimate_p = p_2.5_50_97.5[1]
@@ -42,7 +42,7 @@ estimate_Size = function(tree, MR, accuracy_data){
     return(df)
   }
   else{
-    mean_branchlength = mean(tree$edge.length)
+    treelength = sum(tree$edge.length)
     tips = length(tree$tip.label)
     gtfit <- glmmTMB((1/accuracy_ratio_uniroot)~bs(estimate_seqd_meanbranch_uniroot, 4)
                      , dispformula = ~bs(estimate_seqd_meanbranch_uniroot, 4)
@@ -52,8 +52,8 @@ estimate_Size = function(tree, MR, accuracy_data){
     prop_ests = c()
     for(i in 1:length(MR)){
       f = function(p, m = MR[i], 
-                   S = tips, L = mean_branchlength){
-        2*L*sqrt(p) - (m*(S-p)/(S-1))
+                   S = tips, TL = treelength){
+        TL*sqrt(p) - m*(S-p)
       }
       prop_ests[i] = tryCatch(uniroot(f, c(0,1.5))$root, error=function(err) NA)
     }
@@ -73,7 +73,7 @@ estimate_Size = function(tree, MR, accuracy_data){
     p_2.5_50_97.5 = eval_quantile(combined_dists, c(0.025, 0.5, 0.975))
     N_2.5_50_97.5 = tips/p_2.5_50_97.5
     
-    df2 = data.frame(mean_branch_length = mean_branchlength,
+    df2 = data.frame(tree_length = treelength,
                     mean_estimate_p = p_2.5_50_97.5[2],
                     lower_estimate_p = p_2.5_50_97.5[1],
                     upper_estimate_p = p_2.5_50_97.5[3],
