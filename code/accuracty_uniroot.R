@@ -3,6 +3,7 @@ library(ggplot2)
 library(ggpubr)
 library(ape)
 library(scales)
+
 set.seed(745)
 
 #how many different proportions of cases to sequence 
@@ -61,25 +62,21 @@ for(k in seeds){
                 }
                 
                 estimate_uniroot = tryCatch(uniroot(f, c(0,1.5))$root, error=function(err) NA)
+                
                 estimate_p_uniroot = append(estimate_p_uniroot, estimate_uniroot)
                 estimate_N_uniroot = append(estimate_N_uniroot, 
-                                                     tips/estimate_uniroot)
-
+                                            tips/estimate_uniroot)
+                
                 outbreak_subrate = append(outbreak_subrate, perTimeRate)
                 outbreak_R0 = append(outbreak_R0, r)
-                tips = append(tips, tips)
-                
-                print(paste0(r,"_",k,"_",perTimeRate,"_",g))
+                print(estimate_uniroot)
+                }
               }
             }
-          
-            
           }
-
       }
     }
   }
-}
 
 accuracy_p_uniroot = log(estimate_p_uniroot/proportion_seqd_all)
 accuracy_ratio_uniroot = estimate_p_uniroot/proportion_seqd_all
@@ -103,7 +100,7 @@ df_accuracy = data.frame(cbind(outbreak_id,
 `%!in%` = Negate(`%in%`)
 
 
-write.csv(df_accuracy, "output/accuracy_uniroot.csv", row.names = F)
+#write.csv(df_accuracy, "output/accuracy_uniroot.csv", row.names = F)
 
 accuracy = read.csv("output/accuracy.csv")
 

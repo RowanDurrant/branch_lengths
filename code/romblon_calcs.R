@@ -3,7 +3,7 @@ library("plotrix")
 library(data.table)
 library(castor)
 source("code/estimate_function.R")
-accuracy_df = read.csv("output/accuracy.csv")
+accuracy_df = read.csv("output/accuracy_glmmtmb.csv")
 
 tmtree_consensus = read.csv("romblon_data/links_consensus_consistent.csv")
 SI = mean(tmtree_consensus$t_diff_median_days, na.rm=T)/365  #95CI 27.32037 30.07385
@@ -29,5 +29,5 @@ estimate_Size(tree, MR_BEAST, accuracy_df)
 
 45/128 #0.352
 
-system.time(estimate_Size(tree, MR_mean, accuracy_df)) #0.2 seconds
-system.time(estimate_Size(tree, MR_BEAST, accuracy_df)) #57 seconds
+system.time(estimate_Size(tree, MR_mean, accuracy_df)) #0.048 seconds
+system.time(estimate_Size(tree, MR_BEAST, accuracy_df)) #0.295 seconds
