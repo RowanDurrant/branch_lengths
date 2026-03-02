@@ -3,15 +3,17 @@ library(splines)
 library(distionary)
 library(distplyr)
 
+est_p <- function(mu, Tp, S){
+  rho <- (-Tp + sqrt(Tp^2+4*mu^2*S))/(2*mu)
+  return (rho^2)
+}
+
 estimate_Size = function(tree, MR, accuracy_data){
   if(length(MR) == 1){
     treelength = sum(tree$edge.length)
     tips = length(tree$tip.label)
-    f = function(p, m = MR,
-                 S = tips, TL = treelength){
-      TL*sqrt(p) - m*(S-p)
-    }
-    prop_ests = tryCatch(uniroot(f, c(0,1.5))$root, error=function(err) NA)
+
+    prop_ests = est_p(MR, treelength, tips)
     print(prop_ests)
 
     #bring in uncertainty from method itself
@@ -48,11 +50,7 @@ estimate_Size = function(tree, MR, accuracy_data){
 
     prop_ests = c()
     for(i in 1:length(MR)){
-      f = function(p, m = MR[i],
-                   S = tips, TL = treelength){
-        TL*sqrt(p) - m*(S-p)
-      }
-      prop_ests[i] = tryCatch(uniroot(f, c(0,1.5))$root, error=function(err) NA)
+      prop_ests[i] = est_p(MR[i], treelength, tips)
     }
 
     df = data.frame(estimate_seqd = prop_ests)

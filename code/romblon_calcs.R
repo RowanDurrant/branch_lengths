@@ -30,4 +30,4 @@ estimate_Size(tree, MR_BEAST, accuracy_df)
 45/128 #0.352
 
 system.time(estimate_Size(tree, MR_mean, accuracy_df)) #0.048 seconds
-system.time(estimate_Size(tree, MR_BEAST, accuracy_df)) #0.295 seconds
+system.time(estimate_Size(tree, MR_BEAST, accuracy_df)) #0.095 seconds
