@@ -11,6 +11,10 @@ f2 = function(p, m = MR,
   T*sqrt(p) - m*(S-p)
 }
 
+q <- function(mu, T, S){
+	rho <- (-T + sqrt(T^2+4*mu^2*S))/(2*mu)
+	return (rho^2)
+}
 
 tree = read.tree("romblon_data/romblon_n14.nwk")
 
@@ -23,3 +27,5 @@ tips = length(tree$tip.label)
 
 tryCatch(uniroot(f, c(0,1.5))$root, error=function(err) NA)
 tryCatch(uniroot(f2, c(0,1.5))$root, error=function(err) NA)
+
+q(MR, treelength, tips)
