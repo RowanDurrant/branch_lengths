@@ -5,6 +5,12 @@ library(ape)
 library(scales)
 set.seed(745)
 
+est_p <- function(mu, Tp, S){
+  rho <- (-Tp + sqrt(Tp^2+4*mu^2*S))/(2*mu)
+  return (rho^2)
+}
+
+
 #how many different proportions of cases to sequence 
 proportions = c(0.01, 0.02, 0.05, 0.07, 0.1,
                 0.15, 0.2, 0.25, 0.3, 0.4, 0.5,
@@ -18,13 +24,10 @@ nbinom_sizes = c(0.5,1,2)
 #set up vectors for df
 trueSize_all = c()
 proportion_seqd_all = c()
-mean_branch_length = c()
+tree_length = c()
 
-estSize_meanbranch_uniroot = c()
-estimate_seqd_meanbranch_uniroot = c()
-
-estSize_meanbranch_simple = c()
-estimate_seqd_meanbranch_simple = c()
+estSize = c()
+estimate_seqd = c()
 
 nbinom_size = c()
 outbreak_id = c()
@@ -41,30 +44,17 @@ no_seqs = c()
             if(file.exists(paste0("output/overdispersion_trees/overdispersion_",R0,"_",s,"_",r,"_",proportion,".fasta.treefile"))){
               
               mytree = read.tree(paste0("output/overdispersion_trees/overdispersion_",R0,"_",s,"_",r,"_",proportion,".fasta.treefile"))
-              no_tips = length(mytree$tip.label)
-              no_seqs = append(no_seqs, no_tips)
+              tips = length(mytree$tip.label)
+              no_seqs = append(no_seqs, tips)
               outbreak_id = append(outbreak_id, paste0(r,"_",s))
               trueSize_all = append(trueSize_all, nrow(epidata))
-              proportion_seqd_all = append(proportion_seqd_all, no_tips/nrow(epidata))
-              mean_branchlength = mean(mytree$edge.length)
-              mean_branch_length = append(mean_branch_length, mean_branchlength)
+              proportion_seqd_all = append(proportion_seqd_all, tips/nrow(epidata))
+              treelength = sum(mytree$edge.length)
+              tree_length = append(tree_length, treelength)
               
-              f = function(p, m = MR, 
-                           S = no_tips, L = mean_branchlength){
-                2*L*sqrt(p) - (m*(S-p)/(S-1))
-                
-              }
-              
-              estimate_meanbranch_uniroot = tryCatch(uniroot(f, c(0,1.5))$root, error=function(err) NA)
-              estimate_seqd_meanbranch_uniroot = append(estimate_seqd_meanbranch_uniroot, estimate_meanbranch_uniroot)
-              estSize_meanbranch_uniroot = append(estSize_meanbranch_uniroot, 
-                                                  no_tips/estimate_meanbranch_uniroot)
-              
-              estimate_meanbranch_simple = (MR / (2*mean_branchlength))^2
-              estimate_seqd_meanbranch_simple = append(estimate_seqd_meanbranch_simple, estimate_meanbranch_simple)
-              estSize_meanbranch_simple = append(estSize_meanbranch_simple, 
-                                                 no_tips/estimate_meanbranch_simple)
-              
+              estimate = est_p(MR, treelength, tips)
+              estimate_seqd = append(estimate_seqd, estimate)
+              estSize = append(estSize, tips/estimate)
               nbinom_size = append(nbinom_size, s)
               
               print(paste0(r,"_",perTimeRate,"_", s))
@@ -78,28 +68,19 @@ no_seqs = c()
     }
 
 
-accuracy_seqd_meanbranch_uniroot = log(estimate_seqd_meanbranch_uniroot/proportion_seqd_all)
-accuracy_ratio_uniroot = estimate_seqd_meanbranch_uniroot/proportion_seqd_all
-percent_seqd_meanbranch_uniroot = ((estimate_seqd_meanbranch_uniroot-proportion_seqd_all)/proportion_seqd_all)*100
-
-accuracy_seqd_meanbranch_simple = log(estimate_seqd_meanbranch_simple/proportion_seqd_all)
-accuracy_ratio_simple = estimate_seqd_meanbranch_simple/proportion_seqd_all
-percent_seqd_meanbranch_simple = ((estimate_seqd_meanbranch_simple-proportion_seqd_all)/proportion_seqd_all)*100
-
+accuracy_seqd = log(estimate_seqd/proportion_seqd_all)
+accuracy_ratio = estimate_seqd/proportion_seqd_all
+accuracy_percent = ((estimate_seqd-proportion_seqd_all)/proportion_seqd_all)*100
 
 df_accuracy = data.frame(cbind(outbreak_id,
                                proportion_seqd_all,
-                               estimate_seqd_meanbranch_uniroot,
-                               estimate_seqd_meanbranch_simple,
-                               accuracy_seqd_meanbranch_uniroot,
-                               accuracy_seqd_meanbranch_simple,
-                               percent_seqd_meanbranch_uniroot,
-                               percent_seqd_meanbranch_simple,
-                               accuracy_ratio_uniroot,
-                               accuracy_ratio_simple,
+                               estimate_seqd,
+                               accuracy_seqd,
+                               accuracy_percent,
+                               accuracy_ratio,
                                trueSize_all,
                                nbinom_size,
-                               mean_branch_length,
+                               tree_length,
                                no_seqs))
 
 
@@ -108,16 +89,15 @@ df_accuracy_limited = na.omit(df_accuracy)
 df_accuracy_limited = df_accuracy_limited[as.numeric(df_accuracy_limited$trueSize_all) > 500,]
 
 p2 = ggplot(df_accuracy_limited, aes(x = as.numeric(proportion_seqd_all),
-                                     y = as.numeric(accuracy_ratio_uniroot),
+                                     y = as.numeric(accuracy_ratio),
                                      colour = as.factor(nbinom_size)))+
   scale_color_viridis_d()+
-  geom_hline(yintercept = 1) + 
+  geom_hline(yintercept = 1, linetype = "dashed") + 
   geom_point(alpha = 0.6, size = 2) + theme_bw() +
   scale_y_continuous(trans = log_trans(), 
                      breaks = c(1/8,1/4,1/2,1,2,4,8,16),
                      labels = scales::comma
   )+
-  geom_smooth(method = "gam", se = F)+
   xlab("True proportion sequenced") + ylab("Accuracy (ratio, log scaled)")+ 
   labs(colour = "Negative binomial\nsize parameter")+
   theme(legend.position = "none")
