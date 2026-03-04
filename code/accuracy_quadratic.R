@@ -162,7 +162,7 @@ accuracy$subrate_label[accuracy$outbreak_subrate == 2e-04] = "0.0002 subs/site/y
 accuracy$R0_label[accuracy$outbreak_R0 == 1.7] = "R0 = 1.7"
 
 ggplot(data = accuracy, aes(x = as.numeric(proportion_seqd_all), 
-                            y = as.numeric(accuracy_ratio),
+                            y = as.numeric(accuracy_ratio_uniroot),
                             colour = trueSize_all))+
   geom_hline(yintercept = 1, linetype = "dashed") + 
   geom_point(alpha = 0.6, size = 2)+
