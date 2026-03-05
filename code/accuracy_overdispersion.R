@@ -3,6 +3,7 @@ library(ggplot2)
 library(ggpubr)
 library(ape)
 library(scales)
+library(egg)
 set.seed(745)
 
 est_p <- function(mu, Tp, S){
@@ -88,21 +89,6 @@ df_accuracy = data.frame(cbind(outbreak_id,
 df_accuracy_limited = na.omit(df_accuracy)
 df_accuracy_limited = df_accuracy_limited[as.numeric(df_accuracy_limited$trueSize_all) > 500,]
 
-p2 = ggplot(df_accuracy_limited, aes(x = as.numeric(proportion_seqd_all),
-                                     y = as.numeric(accuracy_ratio),
-                                     colour = as.factor(nbinom_size)))+
-  scale_color_viridis_d()+
-  geom_hline(yintercept = 1, linetype = "dashed") + 
-  geom_point(alpha = 0.8, size = 2) + theme_bw() +
-  scale_y_continuous(trans = log_trans(),
-                     breaks = c(1/8,1/4,1/2,1,2,4,8,16),
-                     labels = scales::comma
-  )+
-  xlab("True proportion sequenced") + ylab("Accuracy (ratio, log scaled)")+ 
-  labs(colour = "Negative binomial\nsize parameter")+
-  theme(legend.position = "none")
-
-
 dat <- data.frame(offspring = 0:10,
                   cond = factor(rep(c("0.25","0.5","1","2"), each=11)), 
                   rating = c(dnbinom(0:10, size = 0.25, mu = 1.7),
@@ -116,6 +102,38 @@ p3 = ggplot(dat, aes(x=offspring, y = rating, colour = cond)) +
   scale_colour_viridis_d(name = "Size parameter")+
   theme_bw()+
   xlab("No. secondary cases")+
-  ylab("Density")
+  ylab("Density")+
+  theme(legend.position = "bottom")
 
-ggarrange(p3,p2, labels = "AUTO", common.legend = T, legend = "bottom")
+p2 = ggplot(df_accuracy_limited, aes(x = as.numeric(proportion_seqd_all),
+                                     y = as.numeric(accuracy_ratio),
+                                     colour = as.factor(nbinom_size)))+
+  scale_color_viridis_d()+
+  geom_hline(yintercept = 1, linetype = "dashed") + 
+  geom_point(alpha = 0.7, size = 2) + theme_bw() +
+  scale_y_continuous(trans = log_trans(),
+                     breaks = c(1/8,1/4,1/2,1,2,4,8,16),
+                     labels = scales::comma
+  )+
+  xlab("True proportion sequenced") + ylab("Accuracy (ratio, log scaled)")+ 
+  labs(colour = "Negative binomial\nsize parameter")+
+  theme(legend.position = "none")
+
+ggpubr::ggarrange(p3,p2, labels = "AUTO", common.legend = T, legend = "bottom")
+
+p4 = ggplot(data = df_accuracy_limited, aes(x = as.factor(nbinom_size),
+                                            y = as.numeric(accuracy_ratio),
+                                            colour = as.numeric(proportion_seqd_all)))+
+  geom_hline(yintercept = 1, linetype = "dashed") + 
+  geom_boxplot(outlier.size = 0)+
+  geom_jitter(width = 0.2, height = 0)+
+  scale_color_continuous(name = "Proportion of cases sequenced")+
+  scale_y_continuous(trans = log_trans(),
+                     breaks = c(1/8,1/4,1/2,1,2,4,8,16),
+                     labels = scales::comma
+  )+
+  xlab("Dispersion parameter") + ylab("Accuracy (ratio, log scaled)")+
+  theme_bw()+
+  theme(legend.position = "bottom")
+
+egg::ggarrange(p3,p4, nrow = 1, labels = c("A", "B"))
