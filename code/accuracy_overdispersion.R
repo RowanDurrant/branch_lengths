@@ -19,7 +19,7 @@ proportions = c(0.01, 0.02, 0.05, 0.07, 0.1,
 #variables
 R0 = 1.7
 perTimeRate = 2e-04
-nbinom_sizes = c(0.5,1,2)
+nbinom_sizes = c(0.25,0.5,1,2)
 
 #set up vectors for df
 trueSize_all = c()

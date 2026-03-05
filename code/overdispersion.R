@@ -1,7 +1,7 @@
 library(seqinr)
 
 R0 = 1.7
-nbinom_sizes = c(0.5,1,2)
+nbinom_sizes = c(0.25,0.5,1,2)
 reps = 5
 
 max = 5000 #no. cases reached at generation that simulation cuts off at
