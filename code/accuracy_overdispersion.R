@@ -93,8 +93,8 @@ p2 = ggplot(df_accuracy_limited, aes(x = as.numeric(proportion_seqd_all),
                                      colour = as.factor(nbinom_size)))+
   scale_color_viridis_d()+
   geom_hline(yintercept = 1, linetype = "dashed") + 
-  geom_point(alpha = 0.6, size = 2) + theme_bw() +
-  scale_y_continuous(trans = log_trans(), 
+  geom_point(alpha = 0.8, size = 2) + theme_bw() +
+  scale_y_continuous(trans = log_trans(),
                      breaks = c(1/8,1/4,1/2,1,2,4,8,16),
                      labels = scales::comma
   )+
@@ -104,8 +104,9 @@ p2 = ggplot(df_accuracy_limited, aes(x = as.numeric(proportion_seqd_all),
 
 
 dat <- data.frame(offspring = 0:10,
-                  cond = factor(rep(c("0.5","1","2"), each=11)), 
-                  rating = c(dnbinom(0:10, size = 0.5, mu = 1.7),
+                  cond = factor(rep(c("0.25","0.5","1","2"), each=11)), 
+                  rating = c(dnbinom(0:10, size = 0.25, mu = 1.7),
+                             dnbinom(0:10, size = 0.5, mu = 1.7),
                              dnbinom(0:10, size = 1, mu = 1.7),
                              dnbinom(0:10, size = 2, mu = 1.7)))
 
