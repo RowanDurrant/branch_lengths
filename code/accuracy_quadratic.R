@@ -100,9 +100,7 @@ df_accuracy = data.frame(cbind(outbreak_id,
 `%!in%` = Negate(`%in%`)
 
 
-#write.csv(df_accuracy, "output/accuracy_quadratic.csv", row.names = F)
-
-accuracy = read.csv("output/accuracy.csv")
+write.csv(df_accuracy, "output/accuracy_quadratic.csv", row.names = F)
 
 df_accuracy_limited = df_accuracy[as.numeric(df_accuracy$trueSize_all) > 500,]
 
@@ -149,28 +147,6 @@ ggplot(data = df_accuracy_limited, aes(x = as.numeric(proportion_seqd_all),
   scale_y_continuous(trans = log_trans(),
                      breaks = c(1/3, 1/2,1/1.5,1/1.25,1,1.25,1.5,2,3),
                      limits = c(1/3, 3),
-                     labels = scales::comma)+
-  scale_color_viridis_c(trans = "log10", direction = -1,
-                        breaks = c(1500, 3000, 6000, 12000),
-                        name = "Outbreak size") +
-  theme_bw()
-
-#the old data
-accuracy$subrate_label[accuracy$outbreak_subrate == 0.002] = "0.002 subs/site/yr"
-accuracy$R0_label[accuracy$outbreak_R0 == 1.05] = "R0 = 1.05"
-accuracy$subrate_label[accuracy$outbreak_subrate == 2e-04] = "0.0002 subs/site/yr"
-accuracy$R0_label[accuracy$outbreak_R0 == 1.7] = "R0 = 1.7"
-
-ggplot(data = accuracy, aes(x = as.numeric(proportion_seqd_all), 
-                            y = as.numeric(accuracy_ratio_uniroot),
-                            colour = trueSize_all))+
-  geom_hline(yintercept = 1, linetype = "dashed") + 
-  geom_point(alpha = 0.6, size = 2)+
-  facet_grid(R0_label ~ subrate_label)+
-  xlab("True proportion sequenced")+ ylab("Accuracy (ratio, log scaled)")+
-  scale_y_continuous(trans = log_trans(), 
-                     breaks = c(1/4,1/2,1,2,4),
-                     limits = c(1/4, 4),
                      labels = scales::comma)+
   scale_color_viridis_c(trans = "log10", direction = -1,
                         breaks = c(1500, 3000, 6000, 12000),
