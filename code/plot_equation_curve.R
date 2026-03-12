@@ -82,37 +82,3 @@ ggplot(data = df_curve,
                         breaks = c(1500, 3000, 6000, 12000)) +
   theme_bw()+
   facet_grid(R0_label ~ subrate_label)
-
-accuracy = read.csv("output/accuracy.csv")
-accuracy$subrate_label[accuracy$outbreak_subrate == 0.002] = "0.002 subs/site/yr"
-accuracy$R0_label[accuracy$outbreak_R0 == 1.05] = "R0 = 1.05"
-accuracy$subrate_label[accuracy$outbreak_subrate == 2e-04] = "0.0002 subs/site/yr"
-accuracy$R0_label[accuracy$outbreak_R0 == 1.7] = "R0 = 1.7"
-
-accuracy$tree_length = accuracy$mean_branch_length * (2*accuracy$no_seqs - 2)
-accuracy$full_tree_length = accuracy$trueSize_all * (accuracy$outbreak_subrate * (28/365))
-accuracy$prop_treelength = accuracy$tree_length/accuracy$full_tree_length
-
-ggplot(data = accuracy, 
-       aes(x = proportion_seqd_all, y = prop_treelength, colour = trueSize_all))+
-  stat_function(fun = function(x) (sqrt(x)), 
-                colour = "black", linetype = "dashed")+ 
-  geom_point(alpha = 0.9) + 
-  ylab("Tree length (proportion of fully observed)") + xlab("Proportion of cases sequenced") +
-  labs(colour = "Outbreak size")+
-  scale_color_viridis_c(trans = "log10", direction = -1,
-                        breaks = c(1500, 3000, 6000, 12000)) +
-  theme_bw()+
-  facet_grid(R0_label ~ subrate_label)
-
-ggplot(data = accuracy, 
-       aes(x = proportion_seqd_all, y = mean_branch_length, colour = trueSize_all))+
-  # stat_function(fun = function(x) (sqrt(x)), 
-  #               colour = "black", linetype = "dashed")+ 
-  geom_point(alpha = 0.9) + 
-  ylab("Mean branch length") + xlab("Proportion of cases sequenced") +
-  labs(colour = "Outbreak size")+
-  scale_color_viridis_c(trans = "log10", direction = -1,
-                        breaks = c(1500, 3000, 6000, 12000)) +
-  theme_bw()+
-  facet_wrap(R0_label ~ subrate_label, scales = "free")

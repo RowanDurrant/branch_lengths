@@ -145,8 +145,8 @@ ggplot(data = df_accuracy_limited, aes(x = as.numeric(proportion_seqd_all),
   facet_grid(R0_label ~ subrate_label)+
   xlab("True proportion sequenced")+ ylab("Accuracy (ratio, log scaled)")+
   scale_y_continuous(trans = log_trans(),
-                     breaks = c(1/3, 1/2,1/1.5,1/1.25,1,1.25,1.5,2,3),
-                     limits = c(1/3, 3),
+                     breaks = c(1/3, 1/2,1/1.5,1/1.2,1,1.2,1.5,2,3),
+                     #limits = c(1/3, 2.3),
                      labels = scales::comma)+
   scale_color_viridis_c(trans = "log10", direction = -1,
                         breaks = c(1500, 3000, 6000, 12000),
