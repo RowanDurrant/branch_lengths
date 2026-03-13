@@ -17,17 +17,17 @@ estimate_Size = function(tree, MR, accuracy_data){
     print(prop_ests)
 
     #bring in uncertainty from method itself
-    gtfit <- glmmTMB((1/accuracy_ratio)~bs(estimate_seqd, 4)
-                     , dispformula = ~bs(estimate_seqd, 4)
+    gtfit <- glmmTMB((1/accuracy_ratio)~bs(estimate_p, 4)
+                     , dispformula = ~bs(estimate_p, 4)
                      , data = accuracy_data
     )
 
-    df = data.frame(estimate_seqd = prop_ests)
+    df = data.frame(estimate_p = prop_ests)
     df$error_sd = predict(gtfit, df, type = "disp")
     df$error_mean = predict(gtfit, df)
 
     ci_2.5_50_97.5 = qnorm(c(0.025, 0.5, 0.975), mean = df$error_mean, sd = df$error_sd)
-    p_2.5_50_97.5 = df$estimate_seqd*ci_2.5_50_97.5
+    p_2.5_50_97.5 = df$estimate_p*ci_2.5_50_97.5
     N_2.5_50_97.5 = tips/p_2.5_50_97.5
     
     df2 = c(tree_length = treelength,
@@ -43,8 +43,8 @@ estimate_Size = function(tree, MR, accuracy_data){
   else{
     treelength = sum(tree$edge.length)
     tips = length(tree$tip.label)
-    gtfit <- glmmTMB((1/accuracy_ratio)~bs(estimate_seqd, 4)
-                     , dispformula = ~bs(estimate_seqd, 4)
+    gtfit <- glmmTMB((1/accuracy_ratio)~bs(estimate_p, 4)
+                     , dispformula = ~bs(estimate_p, 4)
                      , data = accuracy_data
     )
 
@@ -53,13 +53,13 @@ estimate_Size = function(tree, MR, accuracy_data){
       prop_ests[i] = est_p(MR[i], treelength, tips)
     }
 
-    df = data.frame(estimate_seqd = prop_ests)
+    df = data.frame(estimate_p = prop_ests)
     df$error_sd = predict(gtfit, df, type = "disp")
     df$error_mean = predict(gtfit, df)
 
     combined_dists = c()
     for(j in 1:nrow(df)){
-      combined_dists[j] = df$estimate_seqd[j]*rnorm(1, mean = df$error_mean[j],
+      combined_dists[j] = df$estimate_p[j]*rnorm(1, mean = df$error_mean[j],
                                                                        sd = df$error_sd[j])
     }
 
