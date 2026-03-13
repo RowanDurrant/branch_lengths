@@ -103,34 +103,32 @@ df_accuracy = data.frame(cbind(outbreak_id,
 write.csv(df_accuracy, "output/accuracy_quadratic.csv", row.names = F)
 
 df_accuracy_limited = df_accuracy[as.numeric(df_accuracy$trueSize_all) > 500,]
-
 nrow(df_accuracy_limited[is.na(df_accuracy_limited$estimate_seqd_meanbranch) ==T,])/
   nrow(df_accuracy)*100 #PERCENT!!!
-
 df_accuracy_limited = na.omit(df_accuracy_limited)
 
-sqrt(mean(as.numeric(df_accuracy_limited$accuracy_p)^2, na.rm = T))
-mean(as.numeric(df_accuracy_limited$accuracy_p), na.rm = T)
 quantile(abs(as.numeric(df_accuracy_limited$accuracy_p)), 
          probs = c(0.95))
-
-sqrt(mean(as.numeric(df_accuracy_limited$
-                       accuracy_p[df_accuracy_limited$outbreak_R0 == 1.05])^2, 
-          na.rm = T))
-mean(as.numeric(df_accuracy_limited$
-                  accuracy_p[df_accuracy_limited$outbreak_R0 == 1.05]), na.rm = T)
 quantile(abs(as.numeric(df_accuracy_limited$
                           accuracy_p[df_accuracy_limited$outbreak_R0 == 1.05])), 
          probs = c(0.95))
-
-sqrt(mean(as.numeric(df_accuracy_limited$
-                       accuracy_p[df_accuracy_limited$outbreak_R0 == 1.7])^2, 
-          na.rm = T))
-mean(as.numeric(df_accuracy_limited$
-                  accuracy_p[df_accuracy_limited$outbreak_R0 == 1.7]), na.rm = T)
 quantile(abs(as.numeric(df_accuracy_limited$
                           accuracy_p[df_accuracy_limited$outbreak_R0 == 1.7])), 
          probs = c(0.95))
+
+sqrt(mean(as.numeric(df_accuracy_limited$accuracy_p)^2, na.rm = T))
+sqrt(mean(as.numeric(df_accuracy_limited$
+                       accuracy_p[df_accuracy_limited$outbreak_R0 == 1.05])^2, 
+          na.rm = T))
+sqrt(mean(as.numeric(df_accuracy_limited$
+                       accuracy_p[df_accuracy_limited$outbreak_R0 == 1.7])^2, 
+          na.rm = T))
+
+mean(as.numeric(df_accuracy_limited$accuracy_p), na.rm = T)
+mean(as.numeric(df_accuracy_limited$
+                  accuracy_p[df_accuracy_limited$outbreak_R0 == 1.05]), na.rm = T)
+mean(as.numeric(df_accuracy_limited$
+                  accuracy_p[df_accuracy_limited$outbreak_R0 == 1.7]), na.rm = T)
 
 df_accuracy_limited$subrate_label[df_accuracy_limited$outbreak_subrate == 0.002] = "0.002 subs/site/yr"
 df_accuracy_limited$R0_label[df_accuracy_limited$outbreak_R0 == 1.05] = "R0 = 1.05"
