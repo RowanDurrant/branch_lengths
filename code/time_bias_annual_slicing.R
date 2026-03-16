@@ -15,7 +15,8 @@ proportions = c(0.01, 0.02, 0.05, 0.07, 0.1,
                 0.6, 0.7, 0.8, 0.9)
 
 summary_df = data.frame(R0 = NA, subrate = NA, seed = NA,
-                        p = NA, year = NA, no_seqs = NA, true_N = NA, est_N = NA)
+                        p = NA, year = NA, no_seqs = NA, true_N = NA, est_N = NA,
+                        upper_N = NA, lower_N = NA)
 
 for(seed in seeds){
   for(p in proportions){
@@ -25,12 +26,10 @@ for(seed in seeds){
       
       meta = read.csv(paste0("output/simulation_subsampled/csv_files/simSubsampled_",r0,"_1_",subrate,"_",seed,"_",p,".csv"))
       full_meta = read.csv(paste0("output/simulation_output/simFullCases_perTime_",r0,"_1_",subrate,"_",seed,".csv"))
-      
-      print(max(meta$transD)/365)
 
       years = 1:floor(max(meta$transD)/365)
       
-      if(length(years) >= 2 & sum(years) != 1){
+      if(length(years) >= 2 & sum(years) != 1 & nrow(full_meta) >= 500){
         mutation_rate = subrate*mean(meta$transD - meta$infD)/365
         
         years_df = data.frame(year = years, n_seqs = NA, 
@@ -84,7 +83,9 @@ for(seed in seeds){
                               year = years_df$year, 
                               no_seqs = years_df$n_seqs,
                               true_N = years_df$real_N, 
-                              est_N = years_df$annual_mean)
+                              est_N = years_df$annual_mean,
+                              upper_N = years_df$annual_upper,
+                              lower_N = years_df$annual_lower)
         
         summary_df = rbind(summary_df, short_df)
         
@@ -95,16 +96,18 @@ for(seed in seeds){
 
 summary_df$ratio = summary_df$est_N/summary_df$true_N
 summary_df$accuracy = log(summary_df$ratio)
+nrow(summary_df[summary_df$ratio <= 0,]) #5
 summary_df = na.omit(summary_df)
-summary_df = summary_df[summary_df$ratio > 0,]
+summary_df = summary_df[summary_df$accuracy != Inf & summary_df$accuracy != -Inf,]
 
 ggplot(data = summary_df, aes(x = year, y = ratio, group = year))+
   geom_boxplot(outlier.size = 0)+
   geom_hline(yintercept = 1, linetype = "dashed")+
+  geom_hline(yintercept = 0)+
   geom_jitter( alpha = 0.5, height = 0, width = 0.3,
                aes(colour = p))+
   scale_colour_viridis_c(name = "Proportion\nof cases\nsequenced") +
-  xlab("Year")+ ylab("Accuracy (ratio, log scaled)")+
+  xlab("Year")+ ylab("Accuracy (ratio)")+
   theme_bw() +
   scale_y_continuous(trans = log_trans(),
                      breaks = c(4,2,1,1/2,1/4,1/8,1/16,1/32,1/64),
@@ -120,3 +123,20 @@ sqrt(mean(as.numeric(summary_excl_1$accuracy)^2, na.rm = T))
 mean(as.numeric(summary_excl_1$accuracy), na.rm = T)
 quantile(abs(as.numeric(summary_excl_1$accuracy)), 
          probs = c(0.95))
+
+summary_df_small = summary_df[summary_df$seed == 9 
+                             & summary_df$p %in% c(0.05, 0.1, 0.25, 0.5)
+                          ,]
+ggplot(data = summary_df_small, aes(x = year, y = est_N/true_N,
+                                    colour = as.factor(p)))+
+  geom_hline(yintercept = 1, linetype = "dashed")+
+  geom_point(position = position_dodge(0.2))+
+  geom_errorbar(aes(ymin=lower_N/true_N, ymax=upper_N/true_N), 
+                width=.1, 
+                position=position_dodge(0.2)) +
+  scale_colour_viridis_d(name = "Proportion\nof cases\nsequenced")+
+  theme_bw()+
+  scale_y_continuous(trans = log_trans(),
+                     breaks = c(4,2,1,1/2,1/4,1/8,1/16,1/32,1/64),
+                     labels = scales::comma)+
+  ylab("Accuracy (ratio, log scaled)")

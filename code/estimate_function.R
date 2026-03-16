@@ -17,7 +17,7 @@ estimate_Size = function(tree, MR, accuracy_data){
     print(prop_ests)
 
     #bring in uncertainty from method itself
-    gtfit <- glmmTMB((1/accuracy_ratio)~bs(estimate_p, 4)
+    gtfit <- glmmTMB(accuracy_p~bs(estimate_p, 4)
                      , dispformula = ~bs(estimate_p, 4)
                      , data = accuracy_data
     )
@@ -26,24 +26,25 @@ estimate_Size = function(tree, MR, accuracy_data){
     df$error_sd = predict(gtfit, df, type = "disp")
     df$error_mean = predict(gtfit, df)
 
-    ci_2.5_50_97.5 = qnorm(c(0.025, 0.5, 0.975), mean = df$error_mean, sd = df$error_sd)
-    p_2.5_50_97.5 = df$estimate_p*ci_2.5_50_97.5
+    ci_2.5_50_97.5 = exp(qnorm(c(0.025, 0.5, 0.975), mean = df$error_mean, sd = df$error_sd))
+    p_2.5_50_97.5 = df$estimate_p*(1/ci_2.5_50_97.5)
     N_2.5_50_97.5 = tips/p_2.5_50_97.5
     
     df2 = c(tree_length = treelength,
            mean_estimate_p = unname(p_2.5_50_97.5[2]),
-            lower_estimate_p = unname(p_2.5_50_97.5[1]),
-            upper_estimate_p = unname(p_2.5_50_97.5[3]),
+            lower_estimate_p = unname(p_2.5_50_97.5[3]),
+            upper_estimate_p = unname(p_2.5_50_97.5[1]),
             mean_estimate_N = unname(N_2.5_50_97.5[2]),
-            lower_estimate_N = unname(N_2.5_50_97.5[3]),
-            upper_estimate_N = unname(N_2.5_50_97.5[1]))
+            lower_estimate_N = unname(N_2.5_50_97.5[1]),
+            upper_estimate_N = unname(N_2.5_50_97.5[3]))
     
     return(df2)
   }
   else{
     treelength = sum(tree$edge.length)
     tips = length(tree$tip.label)
-    gtfit <- glmmTMB((1/accuracy_ratio)~bs(estimate_p, 4)
+    
+    gtfit <- glmmTMB(accuracy_p~bs(estimate_p, 4)
                      , dispformula = ~bs(estimate_p, 4)
                      , data = accuracy_data
     )
@@ -59,8 +60,8 @@ estimate_Size = function(tree, MR, accuracy_data){
 
     combined_dists = c()
     for(j in 1:nrow(df)){
-      combined_dists[j] = df$estimate_p[j]*rnorm(1, mean = df$error_mean[j],
-                                                                       sd = df$error_sd[j])
+      combined_dists[j] = df$estimate_p[j]*(1/exp(rnorm(1, mean = df$error_mean[j],
+                                                                       sd = df$error_sd[j])))
     }
 
     p_2.5_50_97.5 = quantile(combined_dists, c(0.025, 0.5, 0.975))

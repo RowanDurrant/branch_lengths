@@ -99,13 +99,12 @@ df_accuracy = data.frame(cbind(outbreak_id,
 
 `%!in%` = Negate(`%in%`)
 
+df_accuracy_limited = df_accuracy[as.numeric(df_accuracy$trueSize_all) > 500,]
 
 write.csv(df_accuracy, "output/accuracy_quadratic.csv", row.names = F)
 
-df_accuracy_limited = df_accuracy[as.numeric(df_accuracy$trueSize_all) > 500,]
 nrow(df_accuracy_limited[is.na(df_accuracy_limited$estimate_seqd_meanbranch) ==T,])/
   nrow(df_accuracy)*100 #PERCENT!!!
-df_accuracy_limited = na.omit(df_accuracy_limited)
 
 quantile(abs(as.numeric(df_accuracy_limited$accuracy_p)), 
          probs = c(0.95))
