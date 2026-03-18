@@ -24,33 +24,29 @@ p = ggtree(cluster1_sub$subtree) +
   
 p
 
-condition = c("Cluster 1:\nsequenced", "Cluster 1:\nestimated",
-              "Full outbreak:\nsequenced", "Full outbreak:\nestimated",
-              "Full outbreak:\ndetected")
-value = c(14, 75, 24, 128, 29)
-ci_high = c(NA, 102, NA, 174, NA)
-ci_low = c(NA, 57, NA, 98, NA)
+group = c("Cluster 1", "Cluster 1", "Full outbreak", "Full outbreak", "Full outbreak")
+condition = c("Sequenced", "Estimated",
+              "Sequenced", "Detected", "Estimated")
+value = c(14, 61, 24, 29, 105)
+ci_high = c(NA, 136, NA, NA, 233)
+ci_low = c(NA, 28, NA, NA, 48)
 
-df = as.data.frame(cbind(condition, value, ci_high, ci_low))
-df$condition = factor(df$condition, c("Cluster 1:\nsequenced", "Cluster 1:\nestimated",
-                                      "Full outbreak:\nsequenced", "Full outbreak:\nestimated",
-                                      "Full outbreak:\ndetected"))
+df = as.data.frame(cbind(group, condition, value, ci_high, ci_low))
+df$condition = factor(df$condition, levels = c("Sequenced", "Detected", "Estimated"))
 
-p1 = ggplot(data = df, aes(x = condition, y = as.numeric(value),
+p1 = ggplot(data = df, aes(x = group, y = as.numeric(value),
                            fill = condition)) +
-  geom_col()+ 
-  scale_fill_manual(values = c("#ffcf20FF", "#219aa0FF",
-                               "#ffcf20FF", "#219aa0FF",
-                               "#73D055FF"),
-                     labels = c("Cluster 1:\nsequenced", "Cluster 1:\nestimated",
-                                "Full outbreak:\nsequenced", "Full outbreak:\nestimated",
-                                "Full outbreak:\ndetected"))  +
-  geom_errorbar(data = df, aes(x=condition, ymin = as.numeric(ci_low),
-                                ymax = as.numeric(ci_high)),
-                width = 0.2) +
-  theme_bw() + ylab("No. cases") +
-  theme(legend.position = "none", axis.title.x=element_blank())
+  scale_fill_discrete(palette = c("#ffcf20FF", "#73D055FF", "#219aa0FF"),
+                      name = "")+
+  geom_bar(position = position_dodge(preserve = "single"), 
+           stat = "identity")+ 
+  geom_errorbar(aes(ymin = as.numeric(ci_low),
+                ymax = as.numeric(ci_high)),
+                position = position_dodge(preserve = "single")) +
+  theme_classic() + ylab("No. cases")+ 
+  theme(axis.title.x=element_blank(),
+        legend.position=c(.25,.85)
+  )
+p1
 
 ggarrange(p, p1, labels = c("A", "B"))
-
-p1

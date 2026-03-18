@@ -20,14 +20,14 @@ tree = read.tree("romblon_data/romblon_n14.nwk")
 
 estimate_Size(tree, MR_mean, accuracy_df)
 estimate_Size(tree, MR_BEAST, accuracy_df)
-#N 75 (57, 102)
-#p 0.187 (0.138, 0.245)
+#N 61 (28, 136)
+#p 0.228 (0.102, 0.505)
 
-24/0.1870749 #128
-24/0.137802 #174
-24/0.24532 #98
+24/0.2280073 #105
+24/0.1028032 #233
+24/0.5046270 #46
 
-45/128 #0.352
+29/105 #0.276
 
-system.time(estimate_Size(tree, MR_mean, accuracy_df)) #0.048 seconds
-system.time(estimate_Size(tree, MR_BEAST, accuracy_df)) #0.095 seconds
+system.time(estimate_Size(tree, MR_mean, accuracy_df)) #0.142 seconds
+system.time(estimate_Size(tree, MR_BEAST, accuracy_df)) #0.193 seconds
