@@ -43,7 +43,6 @@ for(seed in seeds){
           seqs_subset = full_tree$tip.label[full_tree$tip.label %in% meta$caseID[as.numeric(meta$transD) > years_df$year[i]*365]]
           subtree = drop.tip(full_tree, seqs_subset)
           ests = estimate_Size(subtree, mutation_rate, accuracy_df)
-          
           years_df$n_seqs[i] = length(subtree$tip.label)
           
           years_df$cumulative_mean[i] = ests["mean_estimate_N"]
@@ -104,13 +103,14 @@ ggplot(data = summary_df, aes(x = year, y = ratio, group = year))+
   geom_boxplot(outlier.size = 0)+
   geom_hline(yintercept = 1, linetype = "dashed")+
   geom_hline(yintercept = 0)+
-  geom_jitter( alpha = 0.5, height = 0, width = 0.3,
+  geom_jitter( alpha = 0.4, height = 0, width = 0.3,
                aes(colour = p))+
   scale_colour_viridis_c(name = "Proportion\nof cases\nsequenced") +
   xlab("Year")+ ylab("Accuracy (ratio)")+
   theme_bw() +
   scale_y_continuous(trans = log_trans(),
-                     breaks = c(4,2,1,1/2,1/4,1/8,1/16,1/32,1/64),
+                     breaks = c(256, 128, 64,32,16,8,4,2,1,
+                                1/2,1/4,1/8,1/16,1/32,1/64),
                      labels = scales::comma)
 
 sqrt(mean(as.numeric(summary_df$accuracy)^2, na.rm = T))

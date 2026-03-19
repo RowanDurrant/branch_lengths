@@ -27,9 +27,9 @@ p
 group = c("Cluster 1", "Cluster 1", "Full outbreak", "Full outbreak", "Full outbreak")
 condition = c("Sequenced", "Estimated",
               "Sequenced", "Detected", "Estimated")
-value = c(14, 61, 24, 29, 105)
-ci_high = c(NA, 136, NA, NA, 233)
-ci_low = c(NA, 28, NA, NA, 48)
+value = c(14, 75, 24, 29, 129)
+ci_high = c(NA, 101, NA, NA, 173)
+ci_low = c(NA, 57, NA, NA, 97)
 
 df = as.data.frame(cbind(group, condition, value, ci_high, ci_low))
 df$condition = factor(df$condition, levels = c("Sequenced", "Detected", "Estimated"))
@@ -43,7 +43,7 @@ p1 = ggplot(data = df, aes(x = group, y = as.numeric(value),
   geom_errorbar(aes(ymin = as.numeric(ci_low),
                 ymax = as.numeric(ci_high)),
                 position = position_dodge(preserve = "single")) +
-  theme_classic() + ylab("No. cases")+ 
+  theme_bw() + ylab("No. cases")+ 
   theme(axis.title.x=element_blank(),
         legend.position=c(.25,.85)
   )

@@ -101,7 +101,7 @@ df_accuracy = data.frame(cbind(outbreak_id,
 
 df_accuracy_limited = df_accuracy[as.numeric(df_accuracy$trueSize_all) > 500,]
 
-write.csv(df_accuracy, "output/accuracy_quadratic.csv", row.names = F)
+write.csv(df_accuracy_limited, "output/accuracy_quadratic.csv", row.names = F)
 
 nrow(df_accuracy_limited[is.na(df_accuracy_limited$estimate_seqd_meanbranch) ==T,])/
   nrow(df_accuracy)*100 #PERCENT!!!
