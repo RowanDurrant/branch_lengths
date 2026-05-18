@@ -1,8 +1,9 @@
 set.seed(3903)
 
 library(ape)
-source("code/estimate_function.R")
-accuracy_df = read.csv("output/accuracy_quadratic.csv")
+library(poser)
+library(ggplot2)
+library(scales)
 
 r0 = 1.7
 subrate = 0.0002
@@ -20,6 +21,7 @@ for(seed in seeds){
       
       full_tree = read.tree(paste0("output/simulation_trees/simSubsampled_",r0,"_1_",subrate,"_",seed,"_",p,".fasta.treefile"))
       meta = read.csv(paste0("output/simulation_subsampled/csv_files/simSubsampled_",r0,"_1_",subrate,"_",seed,"_",p,".csv"))
+      full_meta = read.csv(paste0("output/simulation_output/simFullCases_perTime_",r0,"_1_",subrate,"_",seed,".csv"))
       
       max(meta$transD)/365
       years = (1:ceiling(max(meta$transD)/365))
@@ -30,22 +32,16 @@ for(seed in seeds){
         years_df = data.frame(year = c(0,years), n_seqs = c(0,rep(NA, length(years))), 
                               R = c(0,rep(NA, length(years))),
                               cumulative_mean = c(0,rep(NA, length(years))), 
-                              cumulative_lower = c(0,rep(NA, length(years))), 
-                              cumulative_upper = c(0,rep(NA, length(years))),
-                              annual_mean = c(0,rep(NA, length(years))), 
-                              annual_lower = c(0,rep(NA, length(years))), 
-                              annual_upper = c(0,rep(NA, length(years))))
+                              annual_mean = c(0,rep(NA, length(years))))
         
         for(i in years){
           seqs_subset = full_tree$tip.label[full_tree$tip.label %in% meta$caseID[as.numeric(meta$transD) > i*365]]
           subtree = drop.tip(full_tree, seqs_subset)
-          ests = tryCatch(estimate_Size(subtree, mutation_rate, accuracy_df), error=function(err) NA)
+          ests = tryCatch(poser::estimate_Size(subtree, mutation_rate, adjusted = F), error=function(err) NA)
           
           if(length(ests) > 1){
             years_df$n_seqs[years_df$year == i] = length(subtree$tip.label)
-            years_df$cumulative_mean[years_df$year == i] = ests["mean_estimate_N"]
-            years_df$cumulative_lower[years_df$year == i] = ests["lower_estimate_N"]
-            years_df$cumulative_upper[years_df$year == i] = ests["upper_estimate_N"]
+            years_df$cumulative_mean[years_df$year == i] = ests["estimate_N"]
             
             years_df$R[years_df$year == i] = mean(table(full_meta$parentID[as.numeric(full_meta$transD) < i*365 &
                                          as.numeric(full_meta$transD) >= (i-1)*365]))
@@ -53,12 +49,7 @@ for(seed in seeds){
           
           for(i in years){
               years_df$annual_mean[years_df$year ==i] = years_df$cumulative_mean[years_df$year ==i] - years_df$cumulative_mean[years_df$year ==i-1]
-              years_df$annual_lower[years_df$year ==i] = years_df$cumulative_lower[years_df$year ==i] - years_df$cumulative_lower[years_df$year ==i-1]
-              years_df$annual_upper[years_df$year ==i] = years_df$cumulative_upper[years_df$year ==i] - years_df$cumulative_upper[years_df$year ==i-1]
-            
           }
-          
-          full_meta = read.csv(paste0("output/simulation_output/simFullCases_perTime_",r0,"_1_",subrate,"_",seed,".csv"))
           
           years_df$real_N = NA
           for(j in years){
@@ -126,8 +117,8 @@ mean(as.numeric(summary_df$accuracy), na.rm = T)
 quantile(abs(as.numeric(summary_df$accuracy)), 
          probs = c(0.95))
 
-1000 * exp(1.28)
-1000 * exp(-1.28)
+1000 * exp(1.246914)
+1000 * exp(-1.246914)
 
 sqrt(mean(as.numeric(summary_df$accuracy[summary_df$year %in% c(2,3,4)])^2, na.rm = T))
 mean(as.numeric(summary_df$accuracy[summary_df$year %in% c(2,3,4)]), na.rm = T)
