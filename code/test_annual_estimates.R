@@ -81,13 +81,14 @@ summary_df = summary_df[!is.infinite(rowSums(summary_df)),]
 
 ggplot(data = summary_df, aes(colour = p, y = ratio, x = as.factor(year)))+
   geom_hline(yintercept = 1, linetype = "dashed")+
-  geom_boxplot(outlier.size = 0.3)+
-  geom_jitter(width  = 0.3, height = 0, alpha= 0.4)+
+  geom_boxplot(outlier.size = 0)+
+  geom_jitter(width  = 0.3, height = 0, size =2,alpha= 0.5, stroke = 0)+
   scale_y_continuous(trans = log_trans(), 
                      breaks = c(1/4096, 1/1024, 1/256, 1/64, 1/16, 1/4,1,
                                 4,16, 64,256),
                      labels = scales::comma)+
-  scale_colour_viridis_c(name = "Proportion\nof cases\nsequenced") +
+  scale_colour_viridis_c(name = "Proportion\nof cases\nsequenced",
+                         direction = -1) +
   xlab("Year")+ ylab("Accuracy (ratio, log scaled)")+
   theme_bw()
 
