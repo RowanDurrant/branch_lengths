@@ -108,6 +108,10 @@ nrow(df_accuracy_limited[is.na(df_accuracy_limited$estimate_seqd_meanbranch) ==T
 
 quantile(abs(as.numeric(df_accuracy_limited$accuracy_p)), 
          probs = c(0.95))
+
+1000 * exp(0.3003)
+1000 * exp(-0.3003)
+
 quantile(abs(as.numeric(df_accuracy_limited$
                           accuracy_p[df_accuracy_limited$outbreak_R0 == 1.05])), 
          probs = c(0.95))
