@@ -1,3 +1,5 @@
+set.seed(24786)
+
 library(ape)
 library("plotrix")
 library(data.table)
@@ -18,16 +20,15 @@ MR_BEAST = clock_posterior*SI
 
 tree = read.tree("romblon_data/romblon_n14.nwk")
 
-estimate_Size(tree, MR_mean, accuracy_df)
 estimate_Size(tree, MR_BEAST, accuracy_df)
-#N 61 (28, 136)
-#p 0.228 (0.102, 0.505)
+#N 75 (57, 102)
+#p 0.186 (0.137, 0.246)
 
-24/0.1862393 #129
-24/0.1387111 #173
-24/0.2463516 #97
+24/0.1859408 #129
+24/0.1371882 #175
+24/0.2457114 #98
 
-29/105 #0.276
+29/129 #0.225
 
-system.time(estimate_Size(tree, MR_mean, accuracy_df)) #0.142 seconds
-system.time(estimate_Size(tree, MR_BEAST, accuracy_df)) #0.193 seconds
+system.time(estimate_Size(tree, MR_mean, accuracy_df)) #0.055 seconds
+system.time(estimate_Size(tree, MR_BEAST, accuracy_df)) #0.088 seconds
