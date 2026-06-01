@@ -1,23 +1,34 @@
 # branch_lengths
+Code and data associated with the manuscript "A simple method of estimating rabies outbreak sizes from phylogenies".
+Authors: Rowan Durrant, Christina Cobbold, Elaine Ferguson, Criselda Bautista, Kirstyn Brunker, Katie Hampson, Jonathan Dushoff.
+
 NOTE: some FASTA and tree files are too big for GitHub!
 
 ## input
-Elaine's simulation output; parameters for site-specific mutation model
+Branching process simulation output (EF); Cosmopolitan AF1b dataset for site-specific rate and transversion rate parameter estimation.
 
 ## code
-Base simulations: either Elaine's output (found in input folder) or an outbreak generated using the weird outbreak generator.R script (this makes the "line" and "star" outbreaks; I will change the name to something sensible at some point) or the deterministic.R script (all cases get the same number of mutations; this script includes the mutation generation step so the next part can be skipped)
+- mutations_function_time_sites.R: simulates viral evolution.
+- simulate_branches_time_sites.R: applies above function to epi model output.
+- subsampling.R: downsamples datasets from full outbreak simulations.
+- make_trees.sh: mass generate phylogenetic trees using IQTREE.
+- plot_equation_curve.R: look at relationship between the sequencing probability and the tree length.
+- estimate_function.R: function to estimate outbreak sizes using our method.
+- accuracy_quadratic.R: see how accurate our method is.
 
-Mutation models: either simulate_branches_time_sites.R, which is used for Elaine's simulation output and introduces mutations per unit time with site-specific rates, or simulate_branches_time_weird.R, which does the same thing but for the "star" and "line outbreaks". Both should use a function defined in mutation_function_time_sites.R; the weird outbreaks script currently used simulate_branches_time.R and needs updating/rerunning.
+- romblon_calcs.R: estimate the size of the ongoing outbreak in Romblon province, Philippines.
+- romblon_figure.R: figure for this section.
 
-Subsampling.R takes the output FASTA file and downsamples the sequences.
-
-make_trees.sh is a shell script that makes trees from all the FASTA files with IQtree.
-
-Analysis: plot_equation_curve.R plots the branch lengths of each subsampled tree against the proposed formula. accuracy.R assesses the accuracy of the method by calculating the proportion of cases sequenced from the branch lengths. star_outbreak.R and line_outbreak.R does the same as plot_equation_curve but for the extreme outbreaks. total_diversity.R plots the tree length of each susbampled tree against a curve with a square root relationship to proportion sequenced.
-
+- overdispersion.R, subsampling_overdispersion.R, accuracy_overdispersion.R: testing the effect of an overdispersed secondary case distribution.
+- subsampling_time_biased.R, accuracy_time_biased.R: testing the effect of sequencing delays.
+- test_annual_estimates.R: can we get annual estimates of case numbers, and are they as accurate as the full outbreak size estimate?
+- z_testing.R: how can we make this method more applicable to other diseases? (not in current manuscript- work in progress!)
+  
 ## output
-- deterministic: stuff to do with the deterministic simulations
-- line_outbreak & star_outbreak: stuff to do with those weird outbreaks
-- simulation_output: FASTA and CSV files generated from Elaine's simulations, pre-subsampling
-- simulation_subsampled: as above but subsampled
-- simulation_trees: the phylogenetic trees generated from the above output.
+Some output files/folders have not been uploaded as their contents are absolutely massive- these will need to be re-generated locally using the scripts above (simulate_branches_time_sites.R and subsampling.R) if you would like to use them. 
+
+Simulation_trees/, time_biased_trees/ and overdispersion_trees/ contains the phylogenies from these simulated outbreaks.
+
+
+## romblon-data
+Contains a Philippines-wide rabies BEAST log file (CB); sequences and phylogenies for Romblon outbreak; transmission tree reconstruction table with estimated generation intervals.
