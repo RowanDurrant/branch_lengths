@@ -73,7 +73,7 @@ for(k in seeds){
 }
 
 accuracy_seqd = log(estimate/proportion_seqd_all)
-accuracy_ratio = estimate_seqd_meanbranch_uniroot/proportion_seqd_all
+accuracy_ratio = estimate_seqd/proportion_seqd_all
 accuracy_percent = ((estimate-proportion_seqd_all)/proportion_seqd_all)*100
 
 df_accuracy = data.frame(cbind(outbreak_id,
@@ -84,7 +84,7 @@ df_accuracy = data.frame(cbind(outbreak_id,
                                accuracy_ratio,
                                trueSize_all,
                                outbreak_year,
-                               mean_branch_length,
+                               tree_length,
                                no_seqs))
 
 
@@ -103,7 +103,7 @@ p1 = ggplot(df_accuracy_limited, aes(x = as.numeric(proportion_seqd_all),
                      limits = c(1/4, 40),
                      labels = scales::comma
   )+
-  xlab("True proportion sequenced") + ylab("Accuracy (ratio, log scaled)")+ 
+  xlab("True proportion sequenced") + ylab("Estimate ratio (log scaled)")+ 
   labs(colour = "Sequencing delay (years)")+
   theme(legend.position = "bottom")
 

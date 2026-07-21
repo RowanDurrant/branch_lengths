@@ -106,32 +106,18 @@ write.csv(df_accuracy_limited, "output/accuracy_quadratic.csv", row.names = F)
 nrow(df_accuracy_limited[is.na(df_accuracy_limited$estimate_seqd_meanbranch) ==T,])/
   nrow(df_accuracy)*100 #PERCENT!!!
 
-quantile(abs(as.numeric(df_accuracy_limited$accuracy_p)), 
-         probs = c(0.95))
+quantile(as.numeric(df_accuracy_limited$accuracy_p), 
+         probs = c(0.025,0.975))
 
-1000 * exp(0.3003)
-1000 * exp(-0.3003)
+1000 * exp(-0.3113949)
+1000 * exp(0.2721910)
 
-quantile(abs(as.numeric(df_accuracy_limited$
+quantile((as.numeric(df_accuracy_limited$
                           accuracy_p[df_accuracy_limited$outbreak_R0 == 1.05])), 
-         probs = c(0.95))
-quantile(abs(as.numeric(df_accuracy_limited$
+         probs = c(0.025,0.975))
+quantile((as.numeric(df_accuracy_limited$
                           accuracy_p[df_accuracy_limited$outbreak_R0 == 1.7])), 
-         probs = c(0.95))
-
-sqrt(mean(as.numeric(df_accuracy_limited$accuracy_p)^2, na.rm = T))
-sqrt(mean(as.numeric(df_accuracy_limited$
-                       accuracy_p[df_accuracy_limited$outbreak_R0 == 1.05])^2, 
-          na.rm = T))
-sqrt(mean(as.numeric(df_accuracy_limited$
-                       accuracy_p[df_accuracy_limited$outbreak_R0 == 1.7])^2, 
-          na.rm = T))
-
-mean(as.numeric(df_accuracy_limited$accuracy_p), na.rm = T)
-mean(as.numeric(df_accuracy_limited$
-                  accuracy_p[df_accuracy_limited$outbreak_R0 == 1.05]), na.rm = T)
-mean(as.numeric(df_accuracy_limited$
-                  accuracy_p[df_accuracy_limited$outbreak_R0 == 1.7]), na.rm = T)
+         probs = c(0.025,0.975))
 
 df_accuracy_limited$subrate_label[df_accuracy_limited$outbreak_subrate == 0.002] = "0.002 subs/site/yr"
 df_accuracy_limited$R0_label[df_accuracy_limited$outbreak_R0 == 1.05] = "R0 = 1.05"
@@ -144,7 +130,7 @@ ggplot(data = df_accuracy_limited, aes(x = as.numeric(proportion_seqd_all),
   geom_hline(yintercept = 1, linetype = "dashed") + 
   geom_point(alpha = 0.6, size = 2)+
   facet_grid(R0_label ~ subrate_label)+
-  xlab("True proportion sequenced")+ ylab("Accuracy (ratio, log scaled)")+
+  xlab("True proportion sequenced")+ ylab("Estimate ratio (log scaled)")+
   scale_y_continuous(trans = log_trans(),
                      breaks = c(1/3, 1/2,1/1.5,1/1.2,1,1.2,1.5,2,3),
                      #limits = c(1/3, 2.3),

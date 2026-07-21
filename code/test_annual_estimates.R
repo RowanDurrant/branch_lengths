@@ -89,7 +89,7 @@ ggplot(data = summary_df, aes(colour = p, y = ratio, x = as.factor(year)))+
                      labels = scales::comma)+
   scale_colour_viridis_c(name = "Proportion\nof cases\nsequenced",
                          direction = -1) +
-  xlab("Year")+ ylab("Accuracy (ratio, log scaled)")+
+  xlab("Year")+ ylab("Estimate ratio (log scaled)")+
   theme_bw()
 
 ggplot(data = summary_df, aes(x = true_N, y = est_N, colour = year))+
@@ -106,25 +106,21 @@ ggplot(data = summary_df, aes(x = p, y = ratio, colour = as.factor(year)))+
   geom_point( alpha = 0.6)+
   scale_colour_viridis_d(name = "Year",
                          direction = -1) +
-  xlab("Proportion of cases sequenced")+ ylab("Accuracy (ratio, log scaled)")+
+  xlab("Proportion of cases sequenced")+ ylab("Estimate ratio (log scaled)")+
   theme_bw() + theme(legend.position = "bottom")+
   scale_y_continuous(trans = log_trans(),
                      breaks = c(1/1024,1/256, 1/64, 1/16, 1/4,1,
                                 4,16, 64),
                      labels = scales::comma)
 
-sqrt(mean(as.numeric(summary_df$accuracy)^2, na.rm = T))
-mean(as.numeric(summary_df$accuracy), na.rm = T)
-quantile(abs(as.numeric(summary_df$accuracy)), 
-         probs = c(0.95))
+quantile((as.numeric(summary_df$accuracy)), 
+         probs = c(0.025, 0.975))
 
-1000 * exp(1.246914)
-1000 * exp(-1.246914)
+1000 * exp(-1.319496)
+1000 * exp(1.223144)
 
-sqrt(mean(as.numeric(summary_df$accuracy[summary_df$year %in% c(2,3,4)])^2, na.rm = T))
-mean(as.numeric(summary_df$accuracy[summary_df$year %in% c(2,3,4)]), na.rm = T)
-quantile(abs(as.numeric(summary_df$accuracy[summary_df$year %in% c(2,3,4)])), 
-         probs = c(0.95))
+quantile((as.numeric(summary_df$accuracy[summary_df$year %in% c(2,3,4)])), 
+         probs = c(0.025, 0.975))
 
 
 ggplot(data = summary_df, aes(x = as.factor(year), y = R))+

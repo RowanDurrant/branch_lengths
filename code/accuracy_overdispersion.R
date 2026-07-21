@@ -90,7 +90,7 @@ df_accuracy_limited = na.omit(df_accuracy)
 df_accuracy_limited = df_accuracy_limited[as.numeric(df_accuracy_limited$trueSize_all) > 500,]
 
 dat <- data.frame(offspring = 0:10,
-                  cond = factor(rep(c("0.25","0.5","1","2"), each=11)), 
+                  cond = factor(rep(c("4","2","1","0.5"), each=11)), 
                   rating = c(dnbinom(0:10, size = 0.25, mu = 1.7),
                              dnbinom(0:10, size = 0.5, mu = 1.7),
                              dnbinom(0:10, size = 1, mu = 1.7),
@@ -99,11 +99,13 @@ dat <- data.frame(offspring = 0:10,
 p3 = ggplot(dat, aes(x=offspring, y = rating, colour = cond)) +
   geom_line()+
   geom_point()+
-  scale_colour_viridis_d(name = "Size parameter")+
+  scale_colour_viridis_d(name = "Overdispersion")+
   theme_bw()+
   xlab("No. secondary cases")+
   ylab("Density")+
   theme(legend.position = "bottom")
+
+df_accuracy_limited$nbinom_size = 1/as.numeric(df_accuracy_limited$nbinom_size)
 
 p2 = ggplot(df_accuracy_limited, aes(x = as.numeric(proportion_seqd_all),
                                      y = as.numeric(accuracy_ratio),
@@ -115,25 +117,9 @@ p2 = ggplot(df_accuracy_limited, aes(x = as.numeric(proportion_seqd_all),
                      breaks = c(1/8,1/4,1/2,1,2,4,8,16),
                      labels = scales::comma
   )+
-  xlab("True proportion sequenced") + ylab("Accuracy (ratio, log scaled)")+ 
+  xlab("True proportion sequenced") + ylab("Estimate ratio (log scaled)")+ 
   labs(colour = "Negative binomial\nsize parameter")+
   theme(legend.position = "none")
 
 ggpubr::ggarrange(p3,p2, labels = "AUTO", common.legend = T, legend = "bottom")
 
-p4 = ggplot(data = df_accuracy_limited, aes(x = as.factor(nbinom_size),
-                                            y = as.numeric(accuracy_ratio),
-                                            colour = as.numeric(proportion_seqd_all)))+
-  geom_hline(yintercept = 1, linetype = "dashed") + 
-  geom_boxplot(outlier.size = 0)+
-  geom_jitter(width = 0.2, height = 0)+
-  scale_color_continuous(name = "Proportion of cases sequenced")+
-  scale_y_continuous(trans = log_trans(),
-                     breaks = c(1/8,1/4,1/2,1,2,4,8,16),
-                     labels = scales::comma
-  )+
-  xlab("Dispersion parameter") + ylab("Accuracy (ratio, log scaled)")+
-  theme_bw()+
-  theme(legend.position = "bottom")
-
-egg::ggarrange(p3,p4, nrow = 1, labels = c("A", "B"))

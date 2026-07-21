@@ -1,8 +1,8 @@
 `%!in%` = Negate(`%in%`)
 library(seqinr)
 
-R0 = c(1.5, 2, 3)
-nbinom_sizes = c(0.75,1.5,3)
+R0 = c(1.5, 2, 3, 5, 8)
+nbinom_sizes = c(0.5, 0.75, 1, 1.5, 3)
 
 max = 3000 #no. cases reached at generation that simulation cuts off at
 min = 1000 #minimum number of cases in outbreak
@@ -98,6 +98,8 @@ for(s in nbinom_sizes){
 }
 
 ##RUN TREES IN IQTREE
+library(ape)
+
 probs = c(0.01, 0.02, 0.05, 0.07, 0.1,
       0.15, 0.2, 0.25, 0.3, 0.4, 0.5,
       0.6, 0.7, 0.8, 0.9)
@@ -134,18 +136,26 @@ for(s in nbinom_sizes){
 }
 
 df = as.data.frame(cbind(k_param, r_param, p_samp, tree_length, z_param))
-df$k_label = paste("Dispersion =", df$k_param)
+df$kappa = 1/df$k_param
+df$k_label = paste("κ =", round(df$kappa, 2))
 df$r_label = paste("R0 =", df$r_param)
 
 dat_text <- data.frame(
-  label = paste("z =", round(unique(df$z_param),3)),
-  r_label   = rep(c("R0 = 1.5", "R0 = 2", "R0 = 3"), 3),
-  k_label = c(rep("Dispersion = 0.75", 3), rep("Dispersion = 1.5", 3),
-              rep("Dispersion = 3", 3)),
-  x     = c(0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75),
-  y     = c(0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25)
+  label = paste("z =", round(unique(df$z_param),2)),
+  r_label   = rep(c("R0 = 1.5", "R0 = 2", "R0 = 3", "R0 = 5", "R0 = 8"), 5),
+  k_label = c(rep("κ = 2", 5), rep("κ = 1.33", 5), 
+              rep("κ = 1", 5), rep("κ = 0.67", 5),
+              rep("κ = 0.33", 5)),
+  x     = c(0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,
+            0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,
+            0.75,0.75,0.75,0.75,0.75,0.75,0.75),
+  y     = c(0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,
+            0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,
+            0.25,0.25,0.25,0.25,0.25,0.25,0.25)
 )
 
+
+library(ggplot2)
 ggplot(data = df, aes(x = p_samp, y = tree_length))+
   stat_function(fun = function(x) (sqrt(x)), 
                 colour = "darkgrey", linetype = "dashed")+
