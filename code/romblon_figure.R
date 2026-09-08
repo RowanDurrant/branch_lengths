@@ -27,9 +27,9 @@ p
 group = c("Cluster 1", "Cluster 1", "Full outbreak", "Full outbreak", "Full outbreak")
 condition = c("Sequenced", "Estimated",
               "Sequenced", "Detected", "Estimated")
-value = c(14, 75, 24, 29, 129)
-ci_high = c(NA, 101, NA, NA, 173)
-ci_low = c(NA, 57, NA, NA, 97)
+value = c(14, 75, 24, 29, 128)
+ci_high = c(NA, 109, NA, NA, 186)
+ci_low = c(NA, 52, NA, NA, 90)
 
 df = as.data.frame(cbind(group, condition, value, ci_high, ci_low))
 df$condition = factor(df$condition, levels = c("Sequenced", "Detected", "Estimated"))

@@ -10,7 +10,7 @@ proportions = c(0.01, 0.02, 0.05, 0.07, 0.1,
                 0.6, 0.7, 0.8, 0.9)
 
 #which simulated outbreaks to use
-seeds = 1
+seeds = 1:4
 branches = 1:273
 
 #variables
@@ -79,6 +79,6 @@ ggplot(data = df_curve,
   ylab("Tree length (proportion of fully observed)") + xlab("Proportion of cases sequenced") +
   labs(colour = "Outbreak size")+
   scale_color_viridis_c(trans = "log10", direction = -1,
-                        breaks = c(1500, 3000, 6000, 12000)) +
+                        breaks = c(750,1500, 3000, 6000, 12000)) +
   theme_bw()+
   facet_grid(R0_label ~ subrate_label)

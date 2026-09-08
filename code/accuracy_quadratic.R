@@ -12,7 +12,7 @@ proportions = c(0.01, 0.02, 0.05, 0.07, 0.1,
                 0.6, 0.7, 0.8, 0.9)
 
 #which simulated outbreaks to use
-seeds = 1
+seeds = 1:4
 branches = 1:273
 
 #variables
@@ -103,14 +103,19 @@ df_accuracy_limited = df_accuracy[as.numeric(df_accuracy$trueSize_all) > 500,]
 
 write.csv(df_accuracy_limited, "output/accuracy_quadratic.csv", row.names = F)
 
-nrow(df_accuracy_limited[is.na(df_accuracy_limited$estimate_seqd_meanbranch) ==T,])/
-  nrow(df_accuracy)*100 #PERCENT!!!
+length(unique(df_accuracy_limited$outbreak_id[df_accuracy_limited$outbreak_R0 == 1.05]))
+length(unique(df_accuracy_limited$outbreak_id[df_accuracy_limited$outbreak_R0 == 1.7]))
+
+min(as.numeric(df_accuracy_limited$trueSize_all))
+max(as.numeric(df_accuracy_limited$trueSize_all))
 
 quantile(as.numeric(df_accuracy_limited$accuracy_p), 
          probs = c(0.025,0.975))
 
-1000 * exp(-0.3113949)
-1000 * exp(0.2721910)
+1000 * exp(quantile(as.numeric(df_accuracy_limited$accuracy_p), 
+                    probs = c(0.025)))
+1000 * exp(quantile(as.numeric(df_accuracy_limited$accuracy_p), 
+                    probs = c(0.975)))
 
 quantile((as.numeric(df_accuracy_limited$
                           accuracy_p[df_accuracy_limited$outbreak_R0 == 1.05])), 
@@ -132,11 +137,11 @@ ggplot(data = df_accuracy_limited, aes(x = as.numeric(proportion_seqd_all),
   facet_grid(R0_label ~ subrate_label)+
   xlab("True proportion sequenced")+ ylab("Estimate ratio (log scaled)")+
   scale_y_continuous(trans = log_trans(),
-                     breaks = c(1/3, 1/2,1/1.5,1/1.2,1,1.2,1.5,2,3),
+                     breaks = c(1/4, 1/2,1,2,4),
                      #limits = c(1/3, 2.3),
                      labels = scales::comma)+
   scale_color_viridis_c(trans = "log10", direction = -1,
-                        breaks = c(1500, 3000, 6000, 12000),
+                        breaks = c(750, 1500, 3000, 6000, 12000),
                         name = "Outbreak size") +
   theme_bw()
 

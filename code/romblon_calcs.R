@@ -21,12 +21,12 @@ MR_BEAST = clock_posterior*SI
 tree = read.tree("romblon_data/romblon_n14.nwk")
 
 estimate_Size(tree, MR_BEAST, accuracy_df)
-#N 75 (57, 102)
-#p 0.186 (0.137, 0.246)
+#N 75 (52, 109)
+#p 0.187 (0.129, 0.267)
 
-24/0.1859408 #129
-24/0.1371882 #175
-24/0.2457114 #98
+24/0.1873645 #128
+24/0.1287463 #186
+24/0.2670885 #90
 
 29/129 #0.225
 

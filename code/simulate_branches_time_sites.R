@@ -9,12 +9,12 @@ set.seed(758)
 
 #which simulated outbreaks to use
 #each outbreak is seeded by 273 introductions, so I split them up into 273 chains
-seeds = 1
+seeds = 1:4
 branches = 1:273
 
 #variables
 perTimeRates = c(2*10^-3, 2*10^-4, 2*10^-6) #subs/site/year
-R0s = c(1.05, 1.7)
+R0s = c(1.05)
 
 #site-specific substitution rates calculated in IQtree
 tab=read.table('input/AL_Cosmopolitan_AF1b_whole_genome_nucleotide_alignment.fasta.rate',header=TRUE)
