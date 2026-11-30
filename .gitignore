@@ -44,3 +44,5 @@ output/z_testing/z_testing5_0.75.csv
 output/z_testing/z_testing5_0.5.csv
 output/z_testing/z_testing3_1.csv
 output/z_testing/z_testing3_0.5.csv
+
+output/archive/*
